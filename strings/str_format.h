@@ -23,16 +23,6 @@
 #include <sstream>
 
 namespace sparrow {
-
-// just like function 'printf', if print fail return empty string
-std::string Asprintf(const char *format, ...);
-
-// Convert lowercase letter to uppercase
-std::string ToUpper(const std::string &input);
-
-// Convert uppercase letter to lowercase
-std::string ToLower(const std::string &input);
-
 namespace internal {
 
 inline void __format_printf(std::stringstream &ss, const char *text) { ss << text; }
@@ -56,11 +46,13 @@ inline void __format_printf(std::stringstream &ss, const char *format, T value, 
         ss << *format;
     }
 }
+extern const char kToUpper[256];
+extern const char kToLower[256];
 } // namespace internal
 
 // Format()
 //
-// return formatted string
+// Simple formatting output, return formatted string
 //
 // Example:
 //
@@ -73,5 +65,25 @@ inline std::string Format(const char *format, ARGS... args) {
     return text.str();
 }
 
+// just like function 'printf', if print fail return empty string
+std::string Asprintf(const char *format, ...);
+
+// Convert lowercase letter to uppercase
+std::string ToUpper(const std::string &input);
+
+// Convert uppercase letter to lowercase
+std::string ToLower(const std::string &input);
+
+// ToUpper()
+//
+// Returns the ASCII character, converting to upper-case if lower-case is
+// passed. Note that characters values > 127 are simply returned.
+inline char ascii_toupper(unsigned char c) { return internal::kToUpper[c]; }
+
+// ToLower()
+//
+// Returns an ASCII character, converting to lowercase if uppercase is
+// passed. Note that character values > 127 are simply returned.
+inline char ascii_tolower(unsigned char c) { return internal::kToLower[c]; }
 } // namespace sparrow
 #endif // SPARROW_STRINGS_STR_FORMAT_H_
