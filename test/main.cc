@@ -1,10 +1,12 @@
-#include "strings/str_split.h"
-#include "strings/strip.h"
-#include "strings/str_format.h"
 #include <assert.h>
 #include <stdarg.h>
 #include <time.h>
 #include <iostream>
+
+#include "strings/str_split.h"
+#include "strings/strip.h"
+#include "strings/str_format.h"
+#include "date/dt_format.h"
 
 using namespace sparrow;
 void test_str_split() {
@@ -50,9 +52,21 @@ void test_format() {
     std::cout << "format:[" << f << "]" << std::endl;
 }
 
+void test_date_time() {
+    std::cout << DateTimeString() << std::endl;
+    std::cout << FixTimeStampString() << std::endl;
+    std::cout << UTCTimeString() << std::endl;
+    std::cout << DateTimeFriendlyString() << std::endl;
+    std::cout << ShortDateString() << std::endl;
+    std::cout << ShortDateString2() << std::endl;
+    std::cout << ShortTimeString() << std::endl;
+    std::cout << ShortTimeString2() << std::endl;
+}
+
 int main() {
     test_str_split();
     test_strip();
     test_format();
+    test_date_time();
     return 0;
 }
