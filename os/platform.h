@@ -19,9 +19,12 @@
 #ifdef _WIN32
 #include <Windows.h>
 #include <processthreadsapi.h>
+#include <sys/types.h>
+#include <sys/timeb.h>
 #else
 #include <unistd.h>
 #include <sys/syscall.h>
 #include <sys/time.h>
+#include <time.h>
 #endif
 #endif // SPARROW_OS_PLATFORM_H_

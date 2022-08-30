@@ -10,9 +10,9 @@ set(CMAKE_C_EXTENSIONS OFF)
 set(CMAKE_CXX_STANDARD 11)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
-
-aux_source_directory(${PROJECT_SOURCE_DIR}/strings STRINGS_SRC)
+aux_source_directory(${PROJECT_SOURCE_DIR}/algorithm ALGORITHM_SRC)
 aux_source_directory(${PROJECT_SOURCE_DIR}/date DATETIME_SRC)
+aux_source_directory(${PROJECT_SOURCE_DIR}/strings STRINGS_SRC)
 
 add_executable(test "")
 target_sources(test
@@ -20,6 +20,7 @@ PRIVATE
     ${PROJECT_SOURCE_DIR}/test/main.cc
     ${STRINGS_SRC}
     ${DATETIME_SRC}
+    ${ALGORITHM_SRC}
 )
 
 target_include_directories(test
@@ -30,5 +31,5 @@ PRIVATE
 target_compile_options(test
 PRIVATE
     -Wall
-    #-g
+    -g
 )

@@ -1,12 +1,12 @@
 #include <assert.h>
 #include <stdarg.h>
-#include <time.h>
 #include <iostream>
 
 #include "strings/str_split.h"
 #include "strings/strip.h"
 #include "strings/str_format.h"
 #include "date/dt_format.h"
+#include "strings/hex.h"
 
 using namespace sparrow;
 void test_str_split() {
@@ -63,10 +63,27 @@ void test_date_time() {
     std::cout << ShortTimeString2() << std::endl;
 }
 
+void test_hex() {
+    std::string input;
+    input.resize(3);
+    input[0] = 0x23;
+    input[1] = 0x4e;
+    input[2] = 0xAC;
+
+    std::string output = hex(input);
+    std::cout << "hex_encode:" << output << std::endl;
+    assert(output == "234EAC");
+    std::string res = unhex(output);
+    std::cout << "hex_decode:" << Format("{}:{}:{}", (int)res[0], (int)res[1], (int)res[2])
+              << std::endl;
+    assert(input == res);
+}
+
 int main() {
     test_str_split();
     test_strip();
     test_format();
     test_date_time();
+    test_hex();
     return 0;
 }
