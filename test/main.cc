@@ -2,9 +2,9 @@
 #include <stdarg.h>
 #include <iostream>
 
-#include "strings/str_split.h"
+#include "strings/split.h"
 #include "strings/strip.h"
-#include "strings/str_format.h"
+#include "strings/format.h"
 #include "date/dt_format.h"
 #include "strings/hex.h"
 
@@ -30,10 +30,10 @@ void test_strip() {
     std::cout << "StripSuffix:[" << e << "]" << std::endl;
 
     std::string s("   AbdcDEF ");
-    std::string ss = StringTrim(s);
-    std::cout << "StringTrim:[" << ss << "]" << std::endl;
-    StrTrim(s);
-    std::cout << "StrTrim:[" << s << "]" << std::endl;
+    std::string ss = StrTrim(s);
+    std::cout << "StrTrim:[" << ss << "]" << std::endl;
+    Trim(s);
+    std::cout << "Trim:[" << s << "]" << std::endl;
     std::cout << "ToUpper:[" << ToUpper(ss) << "]" << std::endl;
     std::cout << "ToLower:[" << ToLower(ss) << "]" << std::endl;
 }
@@ -78,6 +78,11 @@ void test_hex() {
               << std::endl;
     assert(input == res);
 }
+void test_str_cat() {
+    std::string str = StrCat("Hello", 1, 2, 3, 'a', 13.14);
+    assert(str == "Hello123a13.14");
+    std::cout << "StrCat:" << str << std::endl;
+}
 
 int main() {
     test_str_split();
@@ -85,5 +90,6 @@ int main() {
     test_format();
     test_date_time();
     test_hex();
+    test_str_cat();
     return 0;
 }

@@ -59,7 +59,7 @@ bool ConsumeSuffix(std::string *input, const std::string &suffix) {
     return true;
 }
 
-std::string StringTrim(const std::string &input) {
+std::string StrTrim(const std::string &input) {
     if (input.empty()) return input;
 
     const char *first = input.data();
@@ -85,11 +85,6 @@ std::string StringTrim(const std::string &input) {
     }
 
     return input.substr(first - input.data(), last - first + 1);
-}
-
-void StrTrim(std::string &input) {
-    auto result = StringTrim(input);
-    std::swap(input, result);
 }
 
 } // namespace sparrow

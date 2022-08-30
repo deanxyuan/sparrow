@@ -22,7 +22,7 @@
 #include <algorithm>
 
 namespace sparrow {
-namespace internal {
+namespace {
 const char kToLower[256] = {
     '\x00', '\x01', '\x02', '\x03', '\x04', '\x05', '\x06', '\x07', '\x08', '\x09', '\x0a', '\x0b',
     '\x0c', '\x0d', '\x0e', '\x0f', '\x10', '\x11', '\x12', '\x13', '\x14', '\x15', '\x16', '\x17',
@@ -72,6 +72,10 @@ const char kToUpper[256] = {
     '\xf0', '\xf1', '\xf2', '\xf3', '\xf4', '\xf5', '\xf6', '\xf7', '\xf8', '\xf9', '\xfa', '\xfb',
     '\xfc', '\xfd', '\xfe', '\xff',
 };
+} // namespace
+namespace internal {
+char __toupper(unsigned char c) { return kToUpper[c]; }
+char __tolower(unsigned char c) { return kToLower[c]; }
 } // namespace internal
 std::string Asprintf(const char *format, ...) {
     va_list args;
@@ -130,13 +134,13 @@ std::string Asprintf(const char *format, ...) {
 
 std::string ToUpper(const std::string &input) {
     std::string result(input.size(), '\0');
-    std::transform(input.begin(), input.end(), result.begin(), ascii_toupper);
+    std::transform(input.begin(), input.end(), result.begin(), internal::__toupper);
     return result;
 }
 
 std::string ToLower(const std::string &input) {
     std::string result(input.size(), '\0');
-    std::transform(input.begin(), input.end(), result.begin(), ascii_tolower);
+    std::transform(input.begin(), input.end(), result.begin(), internal::__tolower);
     return result;
 }
 

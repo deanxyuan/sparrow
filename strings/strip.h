@@ -64,13 +64,16 @@ bool ConsumeSuffix(std::string *input, const std::string &suffix);
 //
 // Returns a string has been removed all leading and
 // trailing spaces from the input.
-std::string StringTrim(const std::string &input);
+std::string StrTrim(const std::string &input);
 
 // StrTrim()
 //
 // Remove all leading and trailing spaces from the input.
 // The input sequence is modified in-place.
-void StrTrim(std::string &input);
+inline void Trim(std::string &input) {
+    auto result = StrTrim(input);
+    std::swap(input, result);
+}
 
 } // namespace sparrow
 #endif // SPARROW_STRINGS_STRIP_H_
