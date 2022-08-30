@@ -14,8 +14,8 @@
 // limitations under the License.
 //
 
-#ifndef SPARROW_STRINGS_STR_FORMAT_H_
-#define SPARROW_STRINGS_STR_FORMAT_H_
+#ifndef SPARROW_STRINGS_FORMAT_H_
+#define SPARROW_STRINGS_FORMAT_H_
 
 #include <string.h>
 
@@ -86,4 +86,4 @@ inline char ascii_toupper(unsigned char c) { return internal::kToUpper[c]; }
 // passed. Note that character values > 127 are simply returned.
 inline char ascii_tolower(unsigned char c) { return internal::kToLower[c]; }
 } // namespace sparrow
-#endif // SPARROW_STRINGS_STR_FORMAT_H_
+#endif // SPARROW_STRINGS_FORMAT_H_

@@ -14,7 +14,7 @@
 // limitations under the License.
 //
 
-#include "strings/str_split.h"
+#include "strings/split.h"
 
 #include <string.h>
 

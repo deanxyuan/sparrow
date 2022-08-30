@@ -14,8 +14,8 @@
 // limitations under the License.
 //
 
-#ifndef SPARROW_STRINGS_STR_SPLIT_H_
-#define SPARROW_STRINGS_STR_SPLIT_H_
+#ifndef SPARROW_STRINGS_SPLIT_H_
+#define SPARROW_STRINGS_SPLIT_H_
 
 #include <string>
 #include <vector>
@@ -32,4 +32,4 @@ int StrSplit(const std::string &input, std::function<bool(char)> predicate,
 std::vector<std::string> StrSplit(const std::string &input, std::function<bool(char)> predicate);
 
 } // namespace sparrow
-#endif // SPARROW_STRINGS_STR_SPLIT_H_
+#endif // SPARROW_STRINGS_SPLIT_H_
