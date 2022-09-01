@@ -2,13 +2,12 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include "base64/base64url.h"
+#include "sparrow/base64.h"
 
 #include <stddef.h>
 #include <algorithm>
 
-#include "base64/base64.h"
-#include "base64/modp_b64.h"
+#include "modp_b64.h"
 
 namespace sparrow {
 

@@ -16,7 +16,7 @@
  *
  */
 
-#include "hash/grpc_hash.h"
+#include "sparrow/hash.h"
 
 #include <string.h>
 
