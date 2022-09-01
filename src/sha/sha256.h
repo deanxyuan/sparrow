@@ -5,6 +5,7 @@
 
 #define SHA256_DIGEST_SIZE 32
 
+#include <stddef.h>
 #include <stdint.h>
 
 typedef struct {

@@ -2,11 +2,11 @@
 #include <stdarg.h>
 #include <iostream>
 
-#include "strings/split.h"
-#include "strings/strip.h"
-#include "strings/format.h"
-#include "date/dt_format.h"
-#include "strings/hex.h"
+#include "sparrow/base64.h"
+#include "sparrow/date.h"
+#include "sparrow/hash.h"
+#include "sparrow/sha.h"
+#include "sparrow/strings.h"
 
 using namespace sparrow;
 void test_str_split() {
