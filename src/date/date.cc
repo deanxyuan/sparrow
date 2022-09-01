@@ -15,6 +15,8 @@
 //
 #include "sparrow/date.h"
 
+#include <time.h>
+
 namespace sparrow {
 namespace internal {
 std::string __str_format_time(const char *format) {
