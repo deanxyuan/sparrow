@@ -14,7 +14,7 @@
 // limitations under the License.
 //
 
-#include "strings/split.h"
+#include "sparrow/strings.h"
 
 #include <string.h>
 

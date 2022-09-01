@@ -14,7 +14,7 @@
 // limitations under the License.
 //
 
-#include "strings/hex.h"
+#include "sparrow/strings.h"
 
 namespace sparrow {
 namespace {
