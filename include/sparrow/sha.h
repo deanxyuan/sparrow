@@ -14,17 +14,17 @@
 // limitations under the License.
 //
 
-#ifndef SPARROW_SHA_HELPER_H_
-#define SPARROW_SHA_HELPER_H_
+#ifndef SPARROW_SHA_H_
+#define SPARROW_SHA_H_
 
 #include <stddef.h>
 #include <string>
 
 namespace sparrow {
-class SHA256Impl;
+
 class SHA256 final {
 public:
-    static constexpr const int OUTPUT_SIZE = 32;
+    static const int OUTPUT_SIZE = 32;
 
     SHA256();
     ~SHA256();
@@ -35,19 +35,35 @@ public:
     SHA256 &Write(const void *data, size_t len);
 
     void Finalize(char hash[OUTPUT_SIZE]);
-
-    inline std::string Finalize() {
-        std::string res(OUTPUT_SIZE, '\0');
-        Finalize(const_cast<char *>(res.data()));
-        return res;
-    }
+    std::string Finalize();
 
     SHA256 &Reset();
 
 private:
-    SHA256Impl *impl_;
+    void *ctx_;
+};
+
+class SHA1 final {
+public:
+    static const int OUTPUT_SIZE = 20;
+
+    SHA1();
+    ~SHA1();
+
+    SHA1(const SHA1 &) = delete;
+    SHA1 &operator=(const SHA1 &) = delete;
+
+    SHA1 &Write(const void *data, size_t len);
+
+    void Finalize(char hash[OUTPUT_SIZE]);
+    std::string Finalize();
+
+    SHA1 &Reset();
+
+private:
+    void *impl_;
 };
 
 } // namespace sparrow
 
-#endif // SPARROW_SHA_HELPER_H_
+#endif // SPARROW_SHA_H_
