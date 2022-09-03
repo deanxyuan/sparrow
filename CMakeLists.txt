@@ -14,6 +14,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 aux_source_directory(${PROJECT_SOURCE_DIR}/src/base64 SP_BASE64_SRC)
 aux_source_directory(${PROJECT_SOURCE_DIR}/src/date SP_DATE_SRC)
 aux_source_directory(${PROJECT_SOURCE_DIR}/src/hash SP_HASH_SRC)
+aux_source_directory(${PROJECT_SOURCE_DIR}/src/json SP_JSON_SRC)
 aux_source_directory(${PROJECT_SOURCE_DIR}/src/sha SP_SHA_SRC)
 aux_source_directory(${PROJECT_SOURCE_DIR}/src/strings SP_STRINGS_SRC)
 
@@ -24,6 +25,7 @@ PRIVATE
     ${SP_BASE64_SRC}
     ${SP_DATE_SRC}
     ${SP_HASH_SRC}
+    ${SP_JSON_SRC}
     ${SP_SHA_SRC}
     ${SP_STRINGS_SRC}
 )
