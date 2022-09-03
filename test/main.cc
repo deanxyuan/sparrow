@@ -54,13 +54,13 @@ void test_format() {
 
 void test_date_time() {
     std::cout << DateTimeString() << std::endl;
-    std::cout << FixTimeStampString() << std::endl;
+    std::cout << FixTimestampString() << std::endl;
     std::cout << UTCTimeString() << std::endl;
     std::cout << DateTimeFriendlyString() << std::endl;
     std::cout << ShortDateString() << std::endl;
-    std::cout << ShortDateString2() << std::endl;
-    std::cout << ShortTimeString() << std::endl;
-    std::cout << ShortTimeString2() << std::endl;
+    std::cout << DateString() << std::endl;
+    std::cout << TimeString24Hour() << std::endl;
+    std::cout << TimeString12Hour() << std::endl;
 }
 
 void test_hex() {

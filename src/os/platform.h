@@ -14,8 +14,8 @@
 // limitations under the License.
 //
 
-#ifndef SPARROW_OS_PLATFORM_H_
-#define SPARROW_OS_PLATFORM_H_
+#ifndef SPARROW_SRC_OS_PLATFORM_H_
+#define SPARROW_SRC_OS_PLATFORM_H_
 #ifdef _WIN32
 #include <Windows.h>
 #include <processthreadsapi.h>
@@ -25,6 +25,5 @@
 #include <unistd.h>
 #include <sys/syscall.h>
 #include <sys/time.h>
-#include <time.h>
 #endif
-#endif // SPARROW_OS_PLATFORM_H_
+#endif // SPARROW_SRC_OS_PLATFORM_H_

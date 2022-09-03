@@ -15,12 +15,12 @@
 //
 #include "sparrow/date.h"
 
-#include <time.h>
+#include <inttypes.h>
 
 namespace sparrow {
 namespace internal {
-std::string __str_format_time(const char *format) {
-    time_t timer = time(NULL);
+std::string __str_format_time(int64_t seconds, const char *format) {
+    time_t timer = static_cast<time_t>(seconds);
 
     struct tm stm;
 
@@ -38,4 +38,24 @@ std::string __str_format_time(const char *format) {
     return std::string(buff, len);
 }
 } // namespace internal
+std::string FixTimestampString() {
+    int64_t current = GetCurrentMilliseconds();
+    std::string res = internal::__str_format_time(current / 1000, "%Y%m%d-%H:%M:%S.");
+
+    char buff[12];
+    int len = snprintf(buff, sizeof(buff), "%03" PRId64, current % 1000);
+    return res + std::string(buff, len);
+}
+std::string UTCTimeString() {
+    int64_t current = GetCurrentMilliseconds();
+    std::string res = internal::__str_format_time(current / 1000, "%FT%T.000%z");
+
+    char buff[12];
+    snprintf(buff, sizeof(buff), "%03" PRId64, current % 1000);
+
+    res[20] = buff[0];
+    res[21] = buff[1];
+    res[22] = buff[2];
+    return res;
+}
 } // namespace sparrow
