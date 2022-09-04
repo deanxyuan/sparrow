@@ -17,6 +17,7 @@
 #ifndef SPARROW_STRINGS_H_
 #define SPARROW_STRINGS_H_
 
+#include <stddef.h>
 #include <string.h>
 
 #include <functional>
@@ -26,13 +27,16 @@
 
 namespace sparrow {
 
+// Just like 'printf'. If an encoding error occurs, a empty string is returned.
+std::string Printf(const char *format, ...);
+
 /*---- format ----*/
 namespace internal {
 
-inline void __format_printf(std::stringstream &ss, const char *text) { ss << text; }
+inline void __format(std::stringstream &ss, const char *text) { ss << text; }
 
 template <typename T, typename... ARGS>
-inline void __format_printf(std::stringstream &ss, const char *format, T value, ARGS... args) {
+inline void __format(std::stringstream &ss, const char *format, T value, ARGS... args) {
 
     for (; *format != '\0'; format++) {
         if (*format == '{') {
@@ -43,7 +47,7 @@ inline void __format_printf(std::stringstream &ss, const char *format, T value, 
 
             if (*(format + 1) == '}') {
                 ss << value;
-                __format_printf(ss, format + 2, args...);
+                __format(ss, format + 2, args...);
                 return;
             }
         }
@@ -62,6 +66,62 @@ inline void __str_cat(std::stringstream &ss, T value, ARGS... args) {
     __str_cat(ss, args...);
 }
 
+template <typename T>
+inline void __printf(std::stringstream &ss, const std::string &format, const T &value) {
+    ss << sparrow::Printf(format.c_str(), value);
+}
+
+template <>
+inline void __printf<std::string>(std::stringstream &ss, const std::string &format,
+                                  const std::string &value) {
+    ss << sparrow::Printf(format.c_str(), value.c_str());
+}
+
+template <typename T, typename... ARGS>
+inline void __printf(std::stringstream &ss, const std::string &format, T value, ARGS... args) {
+    std::string::size_type pos, next;
+
+    // Find the first control character (%)
+    pos = format.find('%');
+    if (pos == std::string::npos) {
+        ss << format;
+        return;
+    }
+
+    // Save the data that before control character (%)
+    if (pos != 0) ss << format.substr(0, pos);
+
+    // Reaching the end
+    if (pos == format.size() - 1) {
+        ss << '%';
+        return;
+    }
+
+    // check double % (%%)
+    if (format[pos + 1] == '%') {
+        ss << '%';
+        if (pos + 1 < format.size() - 1) {
+            __printf(ss, format.substr(pos + 2), value, args...);
+        }
+        return;
+    }
+
+    // Find the next control character (%)
+    next = format.find('%', pos + 1);
+    if (next == std::string::npos) {
+
+        // Not found, means this is the last string containing control characters
+        __printf(ss, format.substr(pos), value);
+
+    } else {
+
+        // Found it, print the part of format[pos, next) using parameter 'value'
+        __printf(ss, format.substr(pos, next - pos), value);
+
+        // Print the remainder
+        __printf(ss, format.substr(next), args...);
+    }
+}
 // __toupper()
 //
 // Returns the ASCII character, converting to upper-case if lower-case is
@@ -83,10 +143,27 @@ char __tolower(unsigned char c);
 //
 //   std::string s = Format("{} world{} {}", "Hello", '!', 123);
 //   EXPECT_EQ(s, "Hello world! 123");
+//
 template <typename... ARGS>
 inline std::string Format(const char *format, ARGS... args) {
     std::stringstream ss;
-    internal::__format_printf(ss, format, std::forward<ARGS>(args)...);
+    internal::__format(ss, format, std::forward<ARGS>(args)...);
+    return ss.str();
+}
+
+// Asprintf()
+//
+// Just like 'printf'. But for %s, it is acceptable to use std::string type parameters.
+//
+// Example:
+//
+// std::string ip("127.0.0.1"); int port = 9527;
+// std::string s = Asprintf("address is %s:%d", ip, port);
+//
+template <typename... ARGS>
+inline std::string Asprintf(const std::string &format, ARGS... args) {
+    std::stringstream ss;
+    internal::__printf(ss, format, std::forward<ARGS>(args)...);
     return ss.str();
 }
 
@@ -101,9 +178,6 @@ inline std::string StrCat(const std::string &dest, ARGS... args) {
     internal::__str_cat(ss, dest, std::forward<ARGS>(args)...);
     return ss.str();
 }
-
-// Just like 'printf'. If an encoding error occurs, a empty string is returned.
-std::string Asprintf(const char *format, ...);
 
 // Convert lowercase letter to uppercase
 std::string ToUpper(const std::string &input);

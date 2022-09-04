@@ -176,8 +176,8 @@ Json *JsonReader::CreateAndLinkValue() {
                 if (errors_.size() == GRPC_JSON_MAX_ERRORS) {
                     truncated_errors_ = true;
                 } else {
-                    errors_.push_back(Asprintf("duplicate key \"%s\" at index %" PRIuPTR,
-                                               key_.data(), CurrentIndex()));
+                    errors_.push_back(
+                        Asprintf("duplicate key \"%s\" at index %" PRIuPTR, key_, CurrentIndex()));
                 }
             }
             value = &(*parent->mutable_object())[std::move(key_)];

@@ -41,8 +41,8 @@ void test_strip() {
 void test_format() {
     auto s   = "Austin";
     int age  = 10;
-    auto str = Asprintf("My name is %s, i am %d years old", s, age);
-    std::cout << "Asprintf:[" << str << "]" << std::endl;
+    auto str = Printf("My name is %s, i am %d years old", s, age);
+    std::cout << "Printf:[" << str << "]" << std::endl;
 
     std::string f = Format("{} world{} {}", "Hello", '!', 123);
     assert(f == "Hello world! 123");
@@ -50,6 +50,9 @@ void test_format() {
     assert(Format("abc:{   {}  !", "Hello", '!', 123) == "abc:{   Hello  !");
 
     std::cout << "format:[" << f << "]" << std::endl;
+    std::string ip = "127.0.0.1";
+    int port       = 9527;
+    std::cout << "Asprintf:" << Asprintf("address=>%s:%d", ip, port) << std::endl;
 }
 
 void test_date_time() {

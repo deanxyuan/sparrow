@@ -77,7 +77,7 @@ namespace internal {
 char __toupper(unsigned char c) { return kToUpper[c]; }
 char __tolower(unsigned char c) { return kToLower[c]; }
 } // namespace internal
-std::string Asprintf(const char *format, ...) {
+std::string Printf(const char *format, ...) {
     va_list args;
     int ret;
     size_t strp_buflen;
