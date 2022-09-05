@@ -14,11 +14,11 @@
 // limitations under the License.
 //
 
-#include "os/base.h"
+#include "sparrow/sysinfo.h"
 
 #include <stdlib.h>
 
-#include "os/platform.h"
+#include "src/os/platform.h"
 
 namespace sparrow {
 std::string GetWorkDirectory() {

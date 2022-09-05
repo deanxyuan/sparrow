@@ -14,8 +14,8 @@
 // limitations under the License.
 //
 
-#ifndef SPARROW_OS_FILE_H_
-#define SPARROW_OS_FILE_H_
+#ifndef SPARROW_FILE_H_
+#define SPARROW_FILE_H_
 
 #include <stdint.h>
 
@@ -107,10 +107,11 @@ public:
     explicit FileHandleGuard(T fd)
         : fd_(fd) {}
 
-    ~FileHandleGuard() { ::sparrow::closeFile(fd_); }
+    ~FileHandleGuard() { ::sparrow::Close(fd_); }
 
-    FileHandleGuard<T>(const FileHandleGuard<T> &) = delete;
-    FileHandleGuard<T> &operator=(cosnt FileHandleGuard<T> &) = delete;
+    FileHandleGuard(const FileHandleGuard &) = delete;
+
+    FileHandleGuard &operator=(const FileHandleGuard &) = delete;
 
     T get() const { return fd_; }
     operator T() { return fd_; }
@@ -121,4 +122,4 @@ private:
 using FileDescriptor = FileHandleGuard<::sparrow::Handle>;
 } // namespace sparrow
 
-#endif // SPARROW_OS_FILE_H_
+#endif // SPARROW_FILE_H_

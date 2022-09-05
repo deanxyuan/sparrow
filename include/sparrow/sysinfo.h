@@ -14,8 +14,8 @@
 // limitations under the License.
 //
 
-#ifndef SPARROW_OS_BASE_H_
-#define SPARROW_OS_BASE_H_
+#ifndef SPARROW_SYSINFO_H_
+#define SPARROW_SYSINFO_H_
 #include <string>
 
 namespace sparrow {
@@ -37,4 +37,4 @@ bool DeleteEnv(const std::string &name);
 
 // get evn
 
-#endif // SPARROW_OS_BASE_H_
+#endif // SPARROW_SYSINFO_H_
