@@ -68,13 +68,13 @@ inline void __str_cat(std::stringstream &ss, T value, ARGS... args) {
 
 template <typename T>
 inline void __printf(std::stringstream &ss, const std::string &format, const T &value) {
-    ss << sparrow::Printf(format.c_str(), value);
+    ss << ::sparrow::Printf(format.c_str(), value);
 }
 
 template <>
 inline void __printf<std::string>(std::stringstream &ss, const std::string &format,
                                   const std::string &value) {
-    ss << sparrow::Printf(format.c_str(), value.c_str());
+    ss << ::sparrow::Printf(format.c_str(), value.c_str());
 }
 
 template <typename T, typename... ARGS>

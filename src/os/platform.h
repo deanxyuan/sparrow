@@ -28,4 +28,10 @@
 #include <sys/time.h>
 #include <fcntl.h>
 #endif
+
+#if defined(__APPLE__) || defined(__FreeBSD__)
+#include <sys/sysctl.h>
+#include <sys/thr.h>
+#endif
+
 #endif // SPARROW_SRC_OS_PLATFORM_H_

@@ -61,8 +61,12 @@ uint32_t GetTID() {
     return ::GetCurrentThreadId();
 #elif defined(__linux__)
     return ::syscall(SYS_gettid);
+#elif defined(__FreeBSD__)
+    long tid = 0;
+    ::thr_self(&tid);
+    return tid;
 #else
-    reutnr gettid();
+    return ::gettid();
 #endif
 }
 
