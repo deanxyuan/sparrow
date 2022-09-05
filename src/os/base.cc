@@ -21,7 +21,7 @@
 #include "os/platform.h"
 
 namespace sparrow {
-std::string CurrentDirectory() {
+std::string GetWorkDirectory() {
     uint32_t length = 260;
     std::string result;
     do {
@@ -47,20 +47,30 @@ std::string CurrentDirectory() {
     } while (true);
     return result;
 }
-uint32_t CurrentProcessId() {
+uint32_t GetPID() {
 #ifdef _WIN32
     return ::GetCurrentProcessId();
-#else
+#elif defined(__linux__)
     return ::syscall(SYS_getpid);
+#else
+    return getpid();
 #endif
 }
-uint32_t CurrentThreadId() {
+uint32_t GetTID() {
 #ifdef _WIN32
     return ::GetCurrentThreadId();
-#else
+#elif defined(__linux__)
     return ::syscall(SYS_gettid);
+#else
+    reutnr gettid();
 #endif
 }
+
+uint32_t GetCachedTID() {
+    static thread_local uint32_t thread_id = GetTID();
+    return thread_id;
+}
+
 std::string GetEnv(const std::string &name) {
 #ifdef _WIN32
     uint32_t buff_size = 260;

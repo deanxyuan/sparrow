@@ -23,7 +23,9 @@
 #include <sys/timeb.h>
 #else
 #include <unistd.h>
+#include <sys/stat.h>
 #include <sys/syscall.h>
 #include <sys/time.h>
+#include <fcntl.h>
 #endif
 #endif // SPARROW_SRC_OS_PLATFORM_H_

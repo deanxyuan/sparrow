@@ -20,13 +20,15 @@
 
 namespace sparrow {
 // returns the current working directory
-std::string CurrentDirectory();
+std::string GetWorkDirectory();
 
 // returns the current process id
-uint32_t CurrentProcessId();
+uint32_t GetPID();
 
 // returns the current thread id
-uint32_t CurrentThreadId();
+uint32_t GetTID();
+
+uint32_t GetCachedTID();
 
 std::string GetEnv(const std::string &name);
 bool SetEnv(const std::string &name, const std::string &value, bool overwrite);
