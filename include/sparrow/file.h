@@ -23,6 +23,7 @@
 #include <string>
 
 namespace sparrow {
+namespace api {
 
 #ifdef _WIN32
 using Handle = void *;
@@ -30,17 +31,18 @@ using Handle = void *;
 using Handle = int;
 #endif
 
-namespace Option {
+constexpr Handle INVALID_FILE_DESCRIPTOR = (Handle)-1;
+
+namespace option {
 constexpr int READ_ONLY     = 1;
 constexpr int WRITE_ONLY    = 1 << 1;
 constexpr int READ_WRITE    = 1 << 2;
 constexpr int CREATE        = 1 << 3;
 constexpr int TRUNCATE      = 1 << 4;
 constexpr int OPEN_EXISTING = 1 << 5;
-}; // namespace Option
+}; // namespace option
 
-enum Where : int { BEGIN, CURRENT, END };
-
+enum where : int { BEGIN, CURRENT, END };
 Handle NewFile(const std::string &path, int option, bool share_read);
 int32_t Read(Handle fd, void *buff, int32_t size, int64_t offset);
 int32_t Read(Handle fd, void *buff, int32_t size);
@@ -50,7 +52,7 @@ int32_t Write(Handle fd, const void *buff, int32_t size);
 bool Close(Handle fd);
 
 int64_t GetPosition(Handle fd);
-bool SetPosition(Handle fd, int64_t offset, Where where);
+bool SetPosition(Handle fd, int64_t offset, where where);
 
 // allocate file space
 bool ReserveFileSpace(Handle fd, int64_t length);
@@ -63,9 +65,26 @@ int64_t GetFileSize(Handle fd);
 // truncate file
 bool ResizeFile(Handle fd, int64_t size);
 
-constexpr Handle INVALID_FILE_DESCRIPTOR = (Handle)-1;
+} // namespace api
 
-#define IsValidFileHandle(fd) (fd != INVALID_FILE_DESCRIPTOR)
+#define IsValidFileHandle(fd) (fd != api::INVALID_FILE_DESCRIPTOR)
+
+// ----------------------------------
+class FileHandleGuard final {
+public:
+    explicit FileHandleGuard(api::Handle fd)
+        : fd_(fd) {}
+    ~FileHandleGuard() { api::Close(fd_); }
+    FileHandleGuard(const FileHandleGuard &) = delete;
+    FileHandleGuard &operator=(const FileHandleGuard &) = delete;
+    api::Handle get() const { return fd_; }
+    operator api::Handle() { return fd_; }
+
+private:
+    api::Handle fd_;
+};
+
+// ----------------------------------
 
 int64_t GetFileSize(const std::string &p);
 bool DeleteFile(const std::string &p);
@@ -75,16 +94,14 @@ bool CreateDirectory(const std::string &dir);
 bool DeleteDirectory(const std::string &dir);
 
 // ------------------------
-
-class BinaryFile final {
+// Base class for file operations
+class BaseFile final {
 
 public:
-    BinaryFile();
-    ~BinaryFile();
+    BaseFile();
+    ~BaseFile();
 
-    inline bool Init(const std::string &name) {
-        return Init(name, Option::READ_WRITE | Option::CREATE | Option::TRUNCATE, true);
-    }
+    bool Init(const std::string &name);
 
     /**
      * @brief create or open a file
@@ -95,7 +112,7 @@ public:
      */
     bool Init(const std::string &name, int option, bool share_read);
 
-    inline bool IsGood() const { return IsValidFileHandle(fd_); }
+    inline bool IsValid() const { return IsValidFileHandle(fd_); }
 
     int32_t Read(void *buff, int32_t size);
     int32_t Read(void *buff, int32_t size, int64_t offset);
@@ -103,36 +120,17 @@ public:
     int32_t Write(const void *buff, int32_t size, int64_t offset);
 
     int64_t GetPosition();
-    bool SetPosition(int64_t offset, Where where);
+    bool SetPosition(int64_t offset, api::where where);
 
     bool Reserve(int64_t length);
 
     /* Close the file if it is opened */
-    void Close();
+    void Reset();
 
 private:
-    Handle fd_;
+    api::Handle fd_;
 };
 
-template <typename T>
-class FileHandleGuard {
-public:
-    explicit FileHandleGuard(T fd)
-        : fd_(fd) {}
-
-    ~FileHandleGuard() { ::sparrow::Close(fd_); }
-
-    FileHandleGuard(const FileHandleGuard &) = delete;
-
-    FileHandleGuard &operator=(const FileHandleGuard &) = delete;
-
-    T get() const { return fd_; }
-    operator T() { return fd_; }
-
-private:
-    T fd_;
-};
-using FileDescriptor = FileHandleGuard<::sparrow::Handle>;
 } // namespace sparrow
 
 #endif // SPARROW_FILE_H_

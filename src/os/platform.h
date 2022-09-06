@@ -27,6 +27,7 @@
 #include <sys/syscall.h>
 #include <sys/time.h>
 #include <fcntl.h>
+#include <errno.h>
 #endif
 
 #if defined(__APPLE__) || defined(__FreeBSD__)

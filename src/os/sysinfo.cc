@@ -17,12 +17,30 @@
 #include "sparrow/sysinfo.h"
 
 #include <stdlib.h>
+#include <cstring>
 #include <chrono>
 #include <thread>
+#include <sstream>
 
 #include "src/os/platform.h"
 
 namespace sparrow {
+#ifdef _WIN32
+static std::string WindowsErrorMessage(DWORD error_code) {
+    std::string message;
+    char *error_text       = NULL;
+    size_t error_text_size = ::FormatMessageA(
+        FORMAT_MESSAGE_FROM_SYSTEM | FORMAT_MESSAGE_ALLOCATE_BUFFER | FORMAT_MESSAGE_IGNORE_INSERTS,
+        NULL, error_code, MAKELANGID(LANG_NEUTRAL, SUBLANG_DEFAULT),
+        reinterpret_cast<char *>(&error_text), 0, NULL);
+    if (!error_text) {
+        return message;
+    }
+    message.assign(error_text, error_text_size);
+    ::LocalFree(error_text);
+    return message;
+}
+#endif
 std::string GetWorkDirectory() {
     uint32_t length = 260;
     std::string result;
@@ -122,5 +140,22 @@ void SleepForMicroseconds(int micros) {
 #else
     ::usleep(micros);
 #endif
+}
+std::string ErrorDescription(const std::string &prefix) {
+#ifdef _WIN32
+    DWORD error_code = ::GetLastError();
+    std::string desc = WindowsErrorMessage(error_code);
+#else
+    int error_code = errno;
+    std::string desc(std::strerror(error_code));
+#endif
+    std::stringstream ss;
+    if (prefix.empty()) {
+        ss << "error";
+    } else {
+        ss << prefix;
+    }
+    ss << ": " << error_code << " [" << desc << "]";
+    return ss.str();
 }
 } // namespace sparrow

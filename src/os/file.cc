@@ -22,20 +22,21 @@
 namespace sparrow {
 
 #ifdef _WIN32
-Handle NewFile(const std::string &path, int option, bool share_read) {
+namespace api {
+Handle NewFile(const std::string &path, int op, bool share_read) {
     DWORD dwDesiredAccess = 0;
-    if (option & Option::READ_ONLY) {
+    if (op & option::READ_ONLY) {
         dwDesiredAccess = GENERIC_READ;
-    } else if (option & Option::WRITE_ONLY) {
+    } else if (op & option::WRITE_ONLY) {
         dwDesiredAccess = GENERIC_WRITE;
-    } else if (option & Option::READ_WRITE) {
+    } else if (op & option::READ_WRITE) {
         dwDesiredAccess = GENERIC_READ | GENERIC_WRITE;
     }
 
     DWORD dwCreationDisposition = 0;
-    if (option & Option::CREATE) {
+    if (op & option::CREATE) {
         dwCreationDisposition = OPEN_ALWAYS;
-    } else if (option & Option::TRUNCATE) {
+    } else if (op & option::TRUNCATE) {
         dwCreationDisposition = TRUNCATE_EXISTING;
     } else {
         dwCreationDisposition = OPEN_EXISTING;
@@ -95,13 +96,13 @@ int64_t GetPosition(Handle fd) {
     return -1;
 }
 
-bool SetPosition(Handle fd, int64_t offset, Where where) {
+bool SetPosition(Handle fd, int64_t offset, where wh) {
     DWORD dwMoveMethod = 0;
-    switch (where) {
-    case Where::BEGIN:
+    switch (wh) {
+    case where::BEGIN:
         dwMoveMethod = FILE_BEGIN;
         break;
-    case Where::CURRENT:
+    case where::CURRENT:
         dwMoveMethod = FILE_CURRENT;
         break;
     default:
@@ -139,6 +140,8 @@ int64_t GetFileSize(Handle fd) {
 }
 
 bool ResizeFile(Handle fd, int64_t size) { return ReserveFileSpace(fd, size); }
+} // namespace api
+
 int64_t GetFileSize(const std::string &p) {
     WIN32_FILE_ATTRIBUTE_DATA fad;
     if (!GetFileAttributesExA(p.c_str(), GetFileExInfoStandard, &fad)) {
@@ -186,21 +189,21 @@ bool DeleteDirectory(const std::string &dir) {
     return true;
 }
 #else
-
-Handle NewFile(const std::string &path, int option, bool share_read) {
+namespace api {
+Handle NewFile(const std::string &path, int op, bool share_read) {
     int flags = 0;
 
-    if (option & Option::READ_ONLY) {
+    if (op & option::READ_ONLY) {
         flags |= O_RDONLY;
-    } else if (option & Option::WRITE_ONLY) {
+    } else if (op & option::WRITE_ONLY) {
         flags |= O_WRONLY;
-    } else if (option & Option::READ_WRITE) {
+    } else if (op & option::READ_WRITE) {
         flags |= O_RDWR;
     }
 
-    if (option & Option::CREATE) {
+    if (op & option::CREATE) {
         flags |= O_CREAT;
-    } else if (option & Option::TRUNCATE) {
+    } else if (op & option::TRUNCATE) {
         flags |= O_TRUNC;
     }
 
@@ -228,13 +231,13 @@ int32_t Write(Handle fd, const void *buff, int32_t size) {
 bool Close(Handle fd) { return ::close(fd) == 0; }
 int64_t GetPosition(Handle fd) { return static_cast<int64_t>(::lseek(fd, 0, SEEK_CUR)); }
 
-bool SetPosition(Handle fd, int64_t offset, int32_t where) {
+bool SetPosition(Handle fd, int64_t offset, where wh) {
     int move_method = 0;
-    switch (where) {
-    case Where::BEGIN:
+    switch (wh) {
+    case where::BEGIN:
         move_method = SEEK_SET;
         break;
-    case Where::CURRENT:
+    case where::CURRENT:
         move_method = SEEK_CUR;
         break;
     default:
@@ -252,15 +255,16 @@ bool ReserveFileSpace(Handle fd, int64_t offset, int64_t length) {
 
 int64_t GetFileSize(Handle fd) {
     int64_t backup = GetPosition(fd);
-    if (backup == -1 || !SetPosition(fd, 0, SEEK_END)) {
+    if (backup == -1 || !SetPosition(fd, 0, api::where::END)) {
         return -1;
     }
     int64_t size = GetPosition(fd);
-    SetPosition(fd, backup, SEEK_SET);
+    SetPosition(fd, backup, api::where::BEGIN);
     return size;
 }
 
 bool ResizeFile(Handle fd, int64_t size) { return ::ftruncate(fd, size) == 0; }
+} // namespace api
 
 int64_t GetFileSize(const std::string &p) {
     struct stat path_stat;
@@ -283,43 +287,45 @@ bool DeleteDirectory(const std::string &dir) { return ::rmdir(dir.c_str()) == 0;
 #endif
 
 // ------------------------
-BinaryFile::BinaryFile()
-    : fd_(INVALID_FILE_DESCRIPTOR) {}
+BaseFile::BaseFile()
+    : fd_(api::INVALID_FILE_DESCRIPTOR) {}
 
-BinaryFile::~BinaryFile() {
+BaseFile::~BaseFile() {
     if (IsValidFileHandle(fd_)) {
-        ::sparrow::Close(fd_);
+        api::Close(fd_);
     }
 }
 
-bool BinaryFile::Init(const std::string &name, int option, bool share_read) {
-    this->Close();
-    fd_ = ::sparrow::NewFile(name, option, share_read);
+bool BaseFile::Init(const std::string &name) {
+    return Init(name, api::option::READ_WRITE | api::option::CREATE | api::option::TRUNCATE, true);
+}
+
+bool BaseFile::Init(const std::string &name, int option, bool share_read) {
+    this->Reset();
+    fd_ = api::NewFile(name, option, share_read);
     return IsValidFileHandle(fd_);
 }
 
-int32_t BinaryFile::Read(void *buff, int32_t len) { return ::sparrow::Read(fd_, buff, len); }
-int32_t BinaryFile::Read(void *buff, int32_t size, int64_t offset) {
-    return ::sparrow::Read(fd_, buff, size, offset);
+int32_t BaseFile::Read(void *buff, int32_t len) { return api::Read(fd_, buff, len); }
+int32_t BaseFile::Read(void *buff, int32_t size, int64_t offset) {
+    return api::Read(fd_, buff, size, offset);
 }
-int32_t BinaryFile::Write(const void *buff, int32_t len) {
-    return ::sparrow::Write(fd_, buff, len);
+int32_t BaseFile::Write(const void *buff, int32_t len) { return api::Write(fd_, buff, len); }
+int32_t BaseFile::Write(const void *buff, int32_t len, int64_t offset) {
+    return api::Write(fd_, buff, len, offset);
 }
-int32_t BinaryFile::Write(const void *buff, int32_t len, int64_t offset) {
-    return ::sparrow::Write(fd_, buff, len, offset);
-}
-int64_t BinaryFile::GetPosition() { return ::sparrow::GetPosition(fd_); }
+int64_t BaseFile::GetPosition() { return api::GetPosition(fd_); }
 
-bool BinaryFile::SetPosition(int64_t offset, Where where) {
-    return ::sparrow::SetPosition(fd_, offset, where);
+bool BaseFile::SetPosition(int64_t offset, api::where where) {
+    return api::SetPosition(fd_, offset, where);
 }
 
-bool BinaryFile::Reserve(int64_t length) { return ::sparrow::ReserveFileSpace(fd_, length); }
+bool BaseFile::Reserve(int64_t length) { return api::ReserveFileSpace(fd_, length); }
 
-void BinaryFile::Close() {
+void BaseFile::Reset() {
     if (IsValidFileHandle(fd_)) {
-        ::sparrow::Close(fd_);
-        fd_ = INVALID_FILE_DESCRIPTOR;
+        api::Close(fd_);
+        fd_ = api::INVALID_FILE_DESCRIPTOR;
     }
 }
 

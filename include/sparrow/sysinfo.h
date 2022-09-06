@@ -37,6 +37,9 @@ bool SetEnv(const std::string &name, const std::string &value, bool overwrite);
 bool DeleteEnv(const std::string &name);
 
 void SleepForMicroseconds(int micros);
+
+// Return error description, error code from errno or getlasterror
+std::string ErrorDescription(const std::string &prefix = std::string());
 } // namespace sparrow
 
 // get evn
