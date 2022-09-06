@@ -42,8 +42,11 @@ constexpr int OPEN_EXISTING = 1 << 5;
 enum Where : int { BEGIN, CURRENT, END };
 
 Handle NewFile(const std::string &path, int option, bool share_read);
-int32_t Read(Handle fd, void *buf, int32_t size);
-int32_t Write(Handle fd, const void *buf, int32_t size);
+int32_t Read(Handle fd, void *buff, int32_t size, int64_t offset);
+int32_t Read(Handle fd, void *buff, int32_t size);
+
+int32_t Write(Handle fd, const void *buff, int32_t size, int64_t offset);
+int32_t Write(Handle fd, const void *buff, int32_t size);
 bool Close(Handle fd);
 
 int64_t GetPosition(Handle fd);
@@ -56,7 +59,6 @@ bool ReserveFileSpace(Handle fd, int64_t offset, int64_t length);
 // after calling this function
 // the file pointer position maybe changed on unix systems
 int64_t GetFileSize(Handle fd);
-int64_t GetFileSize(const std::string &p);
 
 // truncate file
 bool ResizeFile(Handle fd, int64_t size);
@@ -64,6 +66,13 @@ bool ResizeFile(Handle fd, int64_t size);
 constexpr Handle INVALID_FILE_DESCRIPTOR = (Handle)-1;
 
 #define IsValidFileHandle(fd) (fd != INVALID_FILE_DESCRIPTOR)
+
+int64_t GetFileSize(const std::string &p);
+bool DeleteFile(const std::string &p);
+bool FileExists(const std::string &p);
+bool RenameFile(const std::string &src, const std::string &target);
+bool CreateDirectory(const std::string &dir);
+bool DeleteDirectory(const std::string &dir);
 
 // ------------------------
 
@@ -88,14 +97,18 @@ public:
 
     inline bool IsGood() const { return IsValidFileHandle(fd_); }
 
-    int32_t Read(void *buf, int32_t size);
-    int32_t Write(const void *buf, int32_t size);
+    int32_t Read(void *buff, int32_t size);
+    int32_t Read(void *buff, int32_t size, int64_t offset);
+    int32_t Write(const void *buff, int32_t size);
+    int32_t Write(const void *buff, int32_t size, int64_t offset);
 
     int64_t GetPosition();
     bool SetPosition(int64_t offset, Where where);
 
     bool Reserve(int64_t length);
-    void Reset();
+
+    /* Close the file if it is opened */
+    void Close();
 
 private:
     Handle fd_;

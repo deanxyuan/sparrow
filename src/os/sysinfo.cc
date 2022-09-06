@@ -17,6 +17,8 @@
 #include "sparrow/sysinfo.h"
 
 #include <stdlib.h>
+#include <chrono>
+#include <thread>
 
 #include "src/os/platform.h"
 
@@ -111,6 +113,14 @@ bool DeleteEnv(const std::string &name) {
     return SetEnvironmentVariableA(name.c_str(), NULL);
 #else
     return 0 == unsetenv(name.c_str());
+#endif
+}
+
+void SleepForMicroseconds(int micros) {
+#ifdef _WIN32
+    std::this_thread::sleep_for(std::chrono::microseconds(micros));
+#else
+    ::usleep(micros);
 #endif
 }
 } // namespace sparrow

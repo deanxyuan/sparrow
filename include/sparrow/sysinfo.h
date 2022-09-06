@@ -16,6 +16,8 @@
 
 #ifndef SPARROW_SYSINFO_H_
 #define SPARROW_SYSINFO_H_
+#include <stdint.h>
+
 #include <string>
 
 namespace sparrow {
@@ -33,6 +35,8 @@ uint32_t GetCachedTID();
 std::string GetEnv(const std::string &name);
 bool SetEnv(const std::string &name, const std::string &value, bool overwrite);
 bool DeleteEnv(const std::string &name);
+
+void SleepForMicroseconds(int micros);
 } // namespace sparrow
 
 // get evn

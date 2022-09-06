@@ -1,13 +1,23 @@
-/*
- * Copyright (c) 2018—2020 MIDU.Co.Ltd. All rights reserved.
- *
- * Description:  file operation unit
- *
- */
+//
+// Copyright 2022 The Sparrow Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      https://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
 
 #include "sparrow/file.h"
-
 #include "src/os/platform.h"
+
+#include <stdio.h>
 
 namespace sparrow {
 
@@ -34,16 +44,42 @@ Handle NewFile(const std::string &path, int option, bool share_read) {
                        dwCreationDisposition, FILE_ATTRIBUTE_NORMAL, NULL);
 }
 
-int32_t Read(Handle fd, void *buf, int32_t size) {
+int32_t Read(Handle fd, void *buff, int32_t size) {
     DWORD numberOfBytesRead = 0;
-    if (!::ReadFile(fd, buf, size, &numberOfBytesRead, NULL) && numberOfBytesRead == 0) {
+    if (!::ReadFile(fd, buff, size, &numberOfBytesRead, NULL) && numberOfBytesRead == 0) {
         return -1;
     }
     return static_cast<int32_t>(numberOfBytesRead);
 }
-int32_t Write(Handle fd, const void *buf, int32_t size) {
+
+int32_t Read(Handle fd, void *buff, int32_t size, int64_t offset) {
+    DWORD numberOfBytesRead = 0;
+    OVERLAPPED overlapped   = {0};
+    overlapped.OffsetHigh   = static_cast<DWORD>(offset >> 32);
+    overlapped.Offset       = static_cast<DWORD>(offset);
+
+    if (!::ReadFile(fd, buff, size, &numberOfBytesRead, &overlapped)) {
+        DWORD error = ::GetLastError();
+        if (error != ERROR_HANDLE_EOF) {
+            return -1;
+        }
+    }
+    return static_cast<int32_t>(numberOfBytesRead);
+}
+
+int32_t Write(Handle fd, const void *buff, int32_t size, int64_t offset) {
     DWORD NumberOfBytesWritten = 0;
-    if (!::WriteFile(fd, buf, size, &NumberOfBytesWritten, NULL) && NumberOfBytesWritten == 0) {
+    OVERLAPPED overlapped      = {0};
+    overlapped.OffsetHigh      = static_cast<DWORD>(offset >> 32);
+    overlapped.Offset          = static_cast<DWORD>(offset);
+    if (!::WriteFile(fd, buff, size, &NumberOfBytesWritten, &overlapped)) {
+        return -1;
+    }
+    return static_cast<int32_t>(NumberOfBytesWritten);
+}
+int32_t Write(Handle fd, const void *buff, int32_t size) {
+    DWORD NumberOfBytesWritten = 0;
+    if (!::WriteFile(fd, buff, size, &NumberOfBytesWritten, NULL) && NumberOfBytesWritten == 0) {
         return -1;
     }
     return static_cast<int32_t>(NumberOfBytesWritten);
@@ -102,6 +138,7 @@ int64_t GetFileSize(Handle fd) {
     return -1;
 }
 
+bool ResizeFile(Handle fd, int64_t size) { return ReserveFileSpace(fd, size); }
 int64_t GetFileSize(const std::string &p) {
     WIN32_FILE_ATTRIBUTE_DATA fad;
     if (!GetFileAttributesExA(p.c_str(), GetFileExInfoStandard, &fad)) {
@@ -114,8 +151,40 @@ int64_t GetFileSize(const std::string &p) {
            fad.nFileSizeLow;
 }
 
-bool ResizeFile(Handle fd, int64_t size) { return ReserveFileSpace(fd, size); }
+bool DeleteFile(const std::string &p) {
+    if (!::DeleteFileA(p.c_str())) {
+        return false;
+    }
+    return true;
+}
 
+bool FileExists(const std::string &p) {
+    return GetFileAttributesA(p.c_str()) != INVALID_FILE_ATTRIBUTES;
+}
+bool RenameFile(const std::string &src, const std::string &target) {
+    if (::MoveFileA(src.c_str(), target.c_str())) {
+        return true;
+    }
+
+    if (::ReplaceFileA(target.c_str(), src.c_str(), NULL, REPLACEFILE_IGNORE_MERGE_ERRORS, NULL,
+                       NULL)) {
+        return true;
+    }
+    return false;
+}
+
+bool CreateDirectory(const std::string &dir) {
+    if (!::CreateDirectoryA(dir.c_str(), NULL)) {
+        return false;
+    }
+    return true;
+}
+bool DeleteDirectory(const std::string &dir) {
+    if (!::RemoveDirectoryA(dir.c_str())) {
+        return false;
+    }
+    return true;
+}
 #else
 
 Handle NewFile(const std::string &path, int option, bool share_read) {
@@ -144,13 +213,18 @@ Handle NewFile(const std::string &path, int option, bool share_read) {
     return open(path.c_str(), flags, prms);
 }
 
-int32_t Read(Handle fd, void *buf, int32_t size) {
-    return static_cast<int32_t>(::read(fd, buf, size));
+int32_t Read(Handle fd, void *buff, int32_t size, int64_t offset) {
+    return static_cast<int32_t>(::pread(fd, buff, size, offset));
 }
-int32_t Write(Handle fd, const void *buf, int32_t size) {
-    return static_cast<int32_t>(::write(fd, buf, size));
+int32_t Read(Handle fd, void *buff, int32_t size) {
+    return static_cast<int32_t>(::read(fd, buff, size));
 }
-
+int32_t Write(Handle fd, const void *buff, int32_t size, int64_t offset) {
+    return static_cast<int32_t>(::pwrite(fd, buff, size, offset));
+}
+int32_t Write(Handle fd, const void *buff, int32_t size) {
+    return static_cast<int32_t>(::write(fd, buff, size));
+}
 bool Close(Handle fd) { return ::close(fd) == 0; }
 int64_t GetPosition(Handle fd) { return static_cast<int64_t>(::lseek(fd, 0, SEEK_CUR)); }
 
@@ -186,6 +260,8 @@ int64_t GetFileSize(Handle fd) {
     return size;
 }
 
+bool ResizeFile(Handle fd, int64_t size) { return ::ftruncate(fd, size) == 0; }
+
 int64_t GetFileSize(const std::string &p) {
     struct stat path_stat;
     if (::stat(p.c_str(), &path_stat) != 0) {
@@ -196,8 +272,14 @@ int64_t GetFileSize(const std::string &p) {
     }
     return static_cast<int64_t>(path_stat.st_size);
 }
-bool ResizeFile(Handle fd, int64_t size) { return ::ftruncate(fd, size) == 0; }
+bool DeleteFile(const std::string &p) { return ::unlink(p.c_str()) == 0; }
 
+bool FileExists(const std::string &p) { return ::access(p.c_str(), F_OK) == 0; }
+bool RenameFile(const std::string &src, const std::string &target) {
+    return std::rename(src.c_str(), target.c_str()) == 0;
+}
+bool CreateDirectory(const std::string &dir) { return ::mkdir(dir.c_str(), 0755) == 0; }
+bool DeleteDirectory(const std::string &dir) { return ::rmdir(dir.c_str()) == 0; }
 #endif
 
 // ------------------------
@@ -211,31 +293,30 @@ BinaryFile::~BinaryFile() {
 }
 
 bool BinaryFile::Init(const std::string &name, int option, bool share_read) {
-    if (IsValidFileHandle(fd_)) {
-        ::sparrow::Close(fd_);
-    }
+    this->Close();
     fd_ = ::sparrow::NewFile(name, option, share_read);
     return IsValidFileHandle(fd_);
 }
 
-int32_t BinaryFile::Read(void *buf, int32_t len) { return ::sparrow::Read(fd_, buf, len); }
-
-int32_t BinaryFile::Write(const void *buf, int32_t len) { return ::sparrow::Write(fd_, buf, len); }
-
+int32_t BinaryFile::Read(void *buff, int32_t len) { return ::sparrow::Read(fd_, buff, len); }
+int32_t BinaryFile::Read(void *buff, int32_t size, int64_t offset) {
+    return ::sparrow::Read(fd_, buff, size, offset);
+}
+int32_t BinaryFile::Write(const void *buff, int32_t len) {
+    return ::sparrow::Write(fd_, buff, len);
+}
+int32_t BinaryFile::Write(const void *buff, int32_t len, int64_t offset) {
+    return ::sparrow::Write(fd_, buff, len, offset);
+}
 int64_t BinaryFile::GetPosition() { return ::sparrow::GetPosition(fd_); }
 
 bool BinaryFile::SetPosition(int64_t offset, Where where) {
     return ::sparrow::SetPosition(fd_, offset, where);
 }
 
-bool BinaryFile::Reserve(int64_t length) {
-    if (IsValidFileHandle(fd_)) {
-        return ::sparrow::ReserveFileSpace(fd_, length);
-    }
-    return false;
-}
+bool BinaryFile::Reserve(int64_t length) { return ::sparrow::ReserveFileSpace(fd_, length); }
 
-void BinaryFile::Reset() {
+void BinaryFile::Close() {
     if (IsValidFileHandle(fd_)) {
         ::sparrow::Close(fd_);
         fd_ = INVALID_FILE_DESCRIPTOR;
