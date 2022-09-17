@@ -19,12 +19,13 @@
 
 #include <stdint.h>
 #include <time.h>
-
+#include <functional>
 #include <string>
 
 namespace sparrow {
 namespace internal {
 std::string __str_format_time(int64_t seconds, const char *format);
+int __init_timezone(std::function<void(const char *name, const char *location)> fn);
 } // namespace internal
 
 // format '2022-08-29 19:46:09'
@@ -61,5 +62,17 @@ int64_t GetRealTimeNanoseconds();
 
 // Returns the nanoseconds time of steady clock
 int64_t GetMonotonicNanoseconds();
+
+/**
+ * @brief Init TimeZone Table
+ * @param table must be map, multimap, unordered_map, unordered_multimap
+ * @return number of timezone count
+ */
+template <typename TABLE>
+inline int InitTimeZone(TABLE *table) {
+    return internal::__init_timezone([table](const char *name, const char *location) {
+        table->insert({name, location});
+    });
+}
 } // namespace sparrow
 #endif // SPARROW_DATE_H_
