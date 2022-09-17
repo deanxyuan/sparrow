@@ -25,7 +25,14 @@
 namespace sparrow {
 namespace internal {
 std::string __str_format_time(int64_t seconds, const char *format);
-int __init_timezone(std::function<void(const char *name, const char *location)> fn);
+
+/**
+ * @brief Get full time zone information
+ * @param fn callback for output time zone information item by item
+ * @return number of timezone count
+ */
+int __get_time_zone_info(
+    std::function<void((const char *abbreviation, const char *utc, const char *timezone))> fn);
 } // namespace internal
 
 // format '2022-08-29 19:46:09'
@@ -69,10 +76,18 @@ int64_t GetMonotonicNanoseconds();
  * @return number of timezone count
  */
 template <typename TABLE>
-inline int InitTimeZone(TABLE *table) {
-    return internal::__init_timezone([table](const char *name, const char *location) {
-        table->insert({name, location});
-    });
+inline int InitTimeZoneName(TABLE *table) {
+    return internal::__get_time_zone_info(
+        [table](const char *abbreviation, const char *utc, const char *timezone) {
+            table->insert({abbreviation, timezone});
+        });
+}
+template <typename TABLE>
+inline int InitTimeZoneUTCOffset(TABLE *table) {
+    return internal::__get_time_zone_info(
+        [table](const char *abbreviation, const char *utc, const char *timezone) {
+            table->insert({timezone, utc});
+        });
 }
 } // namespace sparrow
 #endif // SPARROW_DATE_H_
