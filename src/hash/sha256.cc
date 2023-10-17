@@ -1,4 +1,4 @@
-#include "sha256.h"
+#include "sparrow/hash/sha256.h"
 
 #include <stdint.h>
 #include <stdio.h>
@@ -59,14 +59,14 @@ static const uint32_t K[64] = {
 #define sg1(x) (rotr32(x, 17) ^ rotr32(x, 19) ^ (x >> 10))
 
 void sha256_init(sha256_context *ctx) {
-    ctx->H[0]  = 0x6a09e667; // Set the initial hash value.
-    ctx->H[1]  = 0xbb67ae85;
-    ctx->H[2]  = 0x3c6ef372;
-    ctx->H[3]  = 0xa54ff53a;
-    ctx->H[4]  = 0x510e527f;
-    ctx->H[5]  = 0x9b05688c;
-    ctx->H[6]  = 0x1f83d9ab;
-    ctx->H[7]  = 0x5be0cd19;
+    ctx->H[0] = 0x6a09e667; // Set the initial hash value.
+    ctx->H[1] = 0xbb67ae85;
+    ctx->H[2] = 0x3c6ef372;
+    ctx->H[3] = 0xa54ff53a;
+    ctx->H[4] = 0x510e527f;
+    ctx->H[5] = 0x9b05688c;
+    ctx->H[6] = 0x1f83d9ab;
+    ctx->H[7] = 0x5be0cd19;
     ctx->Count = 0; // Processed data counter.
 }
 
@@ -81,14 +81,14 @@ static void sha256_transform(sha256_context *ctx) {
         W[I] = sg1(W[I - 2]) + W[I - 7] + sg0(W[I - 15]) + W[I - 16];
 
     uint32_t *H = ctx->H;
-    v[0]        = H[0];
-    v[1]        = H[1];
-    v[2]        = H[2];
-    v[3]        = H[3];
-    v[4]        = H[4];
-    v[5]        = H[5];
-    v[6]        = H[6];
-    v[7]        = H[7];
+    v[0] = H[0];
+    v[1] = H[1];
+    v[2] = H[2];
+    v[3] = H[3];
+    v[4] = H[4];
+    v[5] = H[5];
+    v[6] = H[6];
+    v[7] = H[7];
 
     for (uint_t I = 0; I < 64; I++) {
         uint_t T1 = v[7] + Sg1(v[4]) + Ch(v[4], v[5], v[6]) + K[I] + W[I];
@@ -122,7 +122,7 @@ static void sha256_transform(sha256_context *ctx) {
 
 void sha256_process(sha256_context *ctx, const void *Data, size_t Size) {
     const uint8_t *Src = (const uint8_t *)Data;
-    size_t BufPos      = (uint_t)ctx->Count & 0x3f;
+    size_t BufPos = (uint_t)ctx->Count & 0x3f;
     ctx->Count += Size;
     while (Size > 0) {
         size_t BufSpace = sizeof(ctx->Buffer) - BufPos;
@@ -141,8 +141,8 @@ void sha256_process(sha256_context *ctx, const void *Data, size_t Size) {
 }
 
 void sha256_done(sha256_context *ctx, uint8_t *Digest) {
-    uint64_t BitLength    = ctx->Count * 8;
-    uint_t BufPos         = (uint_t)ctx->Count & 0x3f;
+    uint64_t BitLength = ctx->Count * 8;
+    uint_t BufPos = (uint_t)ctx->Count & 0x3f;
     ctx->Buffer[BufPos++] = 0x80; // Padding the message with "1" bit.
 
     if (BufPos != 56) // We need 56 bytes block followed by 8 uint8_t length.
