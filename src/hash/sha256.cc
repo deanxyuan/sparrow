@@ -1,3 +1,19 @@
+//
+// Copyright 2023 The Sparrow Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      https://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+
 #include "sparrow/hash/sha256.h"
 
 #include <stdint.h>
@@ -58,7 +74,7 @@ static const uint32_t K[64] = {
 #define sg0(x) (rotr32(x, 7) ^ rotr32(x, 18) ^ (x >> 3))
 #define sg1(x) (rotr32(x, 17) ^ rotr32(x, 19) ^ (x >> 10))
 
-void sha256_init(sha256_context *ctx) {
+extern "C" void sha256_init(struct sha256_ctx *ctx) {
     ctx->H[0] = 0x6a09e667; // Set the initial hash value.
     ctx->H[1] = 0xbb67ae85;
     ctx->H[2] = 0x3c6ef372;
@@ -70,7 +86,7 @@ void sha256_init(sha256_context *ctx) {
     ctx->Count = 0; // Processed data counter.
 }
 
-static void sha256_transform(sha256_context *ctx) {
+static void sha256_transform(struct sha256_ctx *ctx) {
     uint32_t W[64]; // Words of message schedule.
     uint32_t v[8];  // FIPS a, b, c, d, e, f, g, h working variables.
 
@@ -120,7 +136,7 @@ static void sha256_transform(sha256_context *ctx) {
     H[7] += v[7];
 }
 
-void sha256_process(sha256_context *ctx, const void *Data, size_t Size) {
+extern "C" void sha256_process(struct sha256_ctx *ctx, const void *Data, size_t Size) {
     const uint8_t *Src = (const uint8_t *)Data;
     size_t BufPos = (uint_t)ctx->Count & 0x3f;
     ctx->Count += Size;
@@ -140,7 +156,7 @@ void sha256_process(sha256_context *ctx, const void *Data, size_t Size) {
     }
 }
 
-void sha256_done(sha256_context *ctx, uint8_t *Digest) {
+extern "C" uint8_t *sha256_done(struct sha256_ctx *ctx, uint8_t *Digest) {
     uint64_t BitLength = ctx->Count * 8;
     uint_t BufPos = (uint_t)ctx->Count & 0x3f;
     ctx->Buffer[BufPos++] = 0x80; // Padding the message with "1" bit.
@@ -170,5 +186,5 @@ void sha256_done(sha256_context *ctx, uint8_t *Digest) {
     RawPutBE4(ctx->H[6], Digest + 24);
     RawPutBE4(ctx->H[7], Digest + 28);
 
-    sha256_init(ctx);
+    return Digest;
 }
