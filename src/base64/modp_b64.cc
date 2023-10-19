@@ -43,20 +43,20 @@
  */
 
 /* public header */
-#include "modp_b64.h"
+#include "src/base64/modp_b64.h"
 
 /*
  * If you are ripping this out of the library, comment out the next
  * line and uncomment the next lines as approrpiate
  */
-//#include "config.h"
+// #include "config.h"
 
 /* if on motoral, sun, ibm; uncomment this */
 /* #define WORDS_BIGENDIAN 1 */
 /* else for Intel, Amd; uncomment this */
 /* #undef WORDS_BIGENDIAN */
 
-#include "modp_b64_data.h"
+#include "src/base64/modp_b64_data.h"
 
 #define BADCHAR 0x01FFFFFF
 
@@ -78,7 +78,7 @@
 #endif
 
 size_t modp_b64_encode(char *dest, const char *str, size_t len) {
-    size_t i   = 0;
+    size_t i = 0;
     uint8_t *p = (uint8_t *)dest;
 
     /* unsigned here is important! */
@@ -101,15 +101,15 @@ size_t modp_b64_encode(char *dest, const char *str, size_t len) {
     case 0:
         break;
     case 1:
-        t1   = str[i];
+        t1 = str[i];
         *p++ = e0[t1];
         *p++ = e1[(t1 & 0x03) << 4];
         *p++ = CHARPAD;
         *p++ = CHARPAD;
         break;
     default: /* case 2 */
-        t1   = str[i];
-        t2   = str[i + 1];
+        t1 = str[i];
+        t2 = str[i + 1];
         *p++ = e0[t1];
         *p++ = e1[((t1 & 0x03) << 4) | ((t2 >> 4) & 0x0F)];
         *p++ = e2[(t2 & 0x0F) << 2];
@@ -138,14 +138,14 @@ int modp_b64_decode(char *dest, const char *src, int len) {
 #endif /* DOPAD */
 
     size_t i;
-    int leftover  = len % 4;
+    int leftover = len % 4;
     size_t chunks = (leftover == 0) ? len / 4 - 1 : len / 4;
 
-    uint8_t *p        = (uint8_t *)dest;
-    uint32_t x        = 0;
+    uint8_t *p = (uint8_t *)dest;
+    uint32_t x = 0;
     uint32_t *destInt = (uint32_t *)p;
-    uint32_t *srcInt  = (uint32_t *)src;
-    uint32_t y        = *srcInt++;
+    uint32_t *srcInt = (uint32_t *)src;
+    uint32_t y = *srcInt++;
     for (i = 0; i < chunks; ++i) {
         x = d0[y >> 24 & 0xff] | d1[y >> 16 & 0xff] | d2[y >> 8 & 0xff] | d3[y & 0xff];
 
@@ -153,7 +153,7 @@ int modp_b64_decode(char *dest, const char *src, int len) {
         *destInt = x << 8;
         p += 3;
         destInt = (uint32_t *)p;
-        y       = *srcInt++;
+        y = *srcInt++;
     }
 
     switch (leftover) {
@@ -162,20 +162,20 @@ int modp_b64_decode(char *dest, const char *src, int len) {
         if (x >= BADCHAR) return MODP_B64_ERROR;
         *p++ = ((uint8_t *)&x)[1];
         *p++ = ((uint8_t *)&x)[2];
-        *p   = ((uint8_t *)&x)[3];
+        *p = ((uint8_t *)&x)[3];
         return (chunks + 1) * 3;
     case 1:
-        x  = d3[y >> 24];
+        x = d3[y >> 24];
         *p = (uint8_t)x;
         break;
     case 2:
-        x  = d3[y >> 24] * 64 + d3[(y >> 16) & 0xff];
+        x = d3[y >> 24] * 64 + d3[(y >> 16) & 0xff];
         *p = (uint8_t)(x >> 4);
         break;
     default: /* case 3 */
-        x    = (d3[y >> 24] * 64 + d3[(y >> 16) & 0xff]) * 64 + d3[(y >> 8) & 0xff];
+        x = (d3[y >> 24] * 64 + d3[(y >> 16) & 0xff]) * 64 + d3[(y >> 8) & 0xff];
         *p++ = (uint8_t)(x >> 10);
-        *p   = (uint8_t)(x >> 2);
+        *p = (uint8_t)(x >> 2);
         break;
     }
 
@@ -204,11 +204,11 @@ size_t modp_b64_decode(char *dest, const char *src, size_t len) {
 #endif
 
     size_t i;
-    int leftover  = len % 4;
+    int leftover = len % 4;
     size_t chunks = (leftover == 0) ? len / 4 - 1 : len / 4;
 
-    uint8_t *p       = (uint8_t *)dest;
-    uint32_t x       = 0;
+    uint8_t *p = (uint8_t *)dest;
+    uint32_t x = 0;
     const uint8_t *y = (uint8_t *)src;
     for (i = 0; i < chunks; ++i, y += 4) {
         x = d0[y[0]] | d1[y[1]] | d2[y[2]] | d3[y[3]];
@@ -225,21 +225,21 @@ size_t modp_b64_decode(char *dest, const char *src, size_t len) {
         if (x >= BADCHAR) return MODP_B64_ERROR;
         *p++ = ((uint8_t *)(&x))[0];
         *p++ = ((uint8_t *)(&x))[1];
-        *p   = ((uint8_t *)(&x))[2];
+        *p = ((uint8_t *)(&x))[2];
         return (chunks + 1) * 3;
         break;
     case 1: /* with padding this is an impossible case */
-        x  = d0[y[0]];
+        x = d0[y[0]];
         *p = *((uint8_t *)(&x)); // i.e. first char/byte in int
         break;
     case 2: // * case 2, 1  output byte */
-        x  = d0[y[0]] | d1[y[1]];
+        x = d0[y[0]] | d1[y[1]];
         *p = *((uint8_t *)(&x)); // i.e. first char
         break;
-    default:                                   /* case 3, 2 output bytes */
-        x    = d0[y[0]] | d1[y[1]] | d2[y[2]]; /* 0x3c */
+    default:                                /* case 3, 2 output bytes */
+        x = d0[y[0]] | d1[y[1]] | d2[y[2]]; /* 0x3c */
         *p++ = ((uint8_t *)(&x))[0];
-        *p   = ((uint8_t *)(&x))[1];
+        *p = ((uint8_t *)(&x))[1];
         break;
     }
 

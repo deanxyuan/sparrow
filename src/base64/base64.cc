@@ -6,34 +6,33 @@
 
 #include <stddef.h>
 
-#include "modp_b64.h"
+#include "src/base64/modp_b64.h"
 
-namespace sparrow {
-
-void Base64Encode(const std::string &input, std::string *output) {
-    std::string temp;
-    temp.resize(modp_b64_encode_len(input.size())); // makes room for null byte
+extern "C" {
+void Base64Encode(const void *input, int input_size, struct FlexibleArray **output) {
+    struct FlexibleArray *temp =
+        FlexibleArrayInit(modp_b64_encode_len(input_size)); // makes room for null byte
 
     // modp_b64_encode_len() returns at least 1, so output[0] is safe to use.
     const size_t output_size =
-        modp_b64_encode(&(temp[0]), reinterpret_cast<const char *>(input.data()), input.size());
+        modp_b64_encode(&temp->data[0], reinterpret_cast<const char *>(input), input_size);
 
-    temp.resize(output_size);
-    output->swap(temp);
+    temp->length = output_size;
+    *output = temp;
 }
 
-bool Base64Decode(const std::string &input, std::string *output) {
-    std::string temp;
-    temp.resize(modp_b64_decode_len(input.size()));
+int Base64Decode(const void *input, int input_size, struct FlexibleArray **output) {
+    struct FlexibleArray *temp = FlexibleArrayInit(modp_b64_decode_len(input_size));
 
     // does not null terminate result since result is binary data!
-    size_t input_size  = input.size();
-    size_t output_size = modp_b64_decode(&(temp[0]), input.data(), input_size);
-    if (output_size == MODP_B64_ERROR) return false;
-
-    temp.resize(output_size);
-    output->swap(temp);
-    return true;
+    size_t output_size =
+        modp_b64_decode(&temp->data[0], static_cast<const char *>(input), input_size);
+    if (output_size == MODP_B64_ERROR) {
+        *output = NULL;
+        return -1;
+    }
+    temp->length = output_size;
+    *output = temp;
+    return 0;
 }
-
-} // namespace sparrow
+} // extern "C"
