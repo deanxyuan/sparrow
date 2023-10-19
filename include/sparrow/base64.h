@@ -1,23 +1,38 @@
-// Copyright (c) 2011 The Chromium Authors. All rights reserved.
-// Use of this source code is governed by a BSD-style license that can be
-// found in the LICENSE file.
+//
+// Copyright 2023 The Sparrow Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      https://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
 
-#ifndef SPARROW_BASE64_H_
-#define SPARROW_BASE64_H_
+#ifndef SPARROW_INCLUDE_HASH_BASE64_H_
+#define SPARROW_INCLUDE_HASH_BASE64_H_
 
-#include <string>
+#ifdef __cplusplus
+extern "C" {
+#endif
 
-namespace sparrow {
+#include "sparrow/export.h"
+#include "sparrow/types.h"
 
 // Encodes the input string in base64.
-void Base64Encode(const std::string &input, std::string *output);
+SPARROW_API void Base64Encode(const void *input, int input_size, struct FlexibleArray **output);
 
-// Decodes the base64 input string.  Returns true if successful and false
-// otherwise. The output string is only modified if successful. The decoding can
+// Decodes the base64 input string.  Returns 0 if successful and -1 otherwise.
+// The output string is only modified if successful. The decoding can
 // be done in-place.
-bool Base64Decode(const std::string &input, std::string *output);
+SPARROW_API int Base64Decode(const void *input, int input_size, struct FlexibleArray **output);
 
-enum class Base64UrlEncodePolicy {
+enum Base64UrlEncodePolicy {
     // Include the trailing padding in the output, when necessary.
     INCLUDE_PADDING,
 
@@ -29,10 +44,11 @@ enum class Base64UrlEncodePolicy {
 // https://tools.ietf.org/html/rfc4648#section-5
 //
 // The |policy| defines whether padding should be included or omitted from the
-// encoded |*output|. |input| and |*output| may reference the same storage.
-void Base64UrlEncode(const std::string &input, Base64UrlEncodePolicy policy, std::string *output);
+// encoded |*output|.
+SPARROW_API void Base64UrlEncode(const void *input, int input_size, Base64UrlEncodePolicy policy,
+                                 struct FlexibleArray **output);
 
-enum class Base64UrlDecodePolicy {
+enum Base64UrlDecodePolicy {
     // Require inputs contain trailing padding if non-aligned.
     REQUIRE_PADDING,
 
@@ -47,9 +63,11 @@ enum class Base64UrlDecodePolicy {
 // https://tools.ietf.org/html/rfc4648#section-5
 //
 // The |policy| defines whether padding will be required, ignored or disallowed
-// altogether. |input| and |*output| may reference the same storage.
-bool Base64UrlDecode(const std::string &input, Base64UrlDecodePolicy policy, std::string *output);
+// altogether. Returns 0 if successful and -1 otherwise.
+SPARROW_API int Base64UrlDecode(const void *input, int input_size, Base64UrlDecodePolicy policy,
+                                struct FlexibleArray **output);
 
-} // namespace sparrow
-
-#endif // SPARROW_BASE64_H_
+#ifdef __cplusplus
+} /* end extern "C" */
+#endif
+#endif // SPARROW_INCLUDE_HASH_BASE64_H_

@@ -11,6 +11,11 @@ set(CMAKE_CXX_STANDARD 11)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
+option(BUILD_SHARED_LIBRARY "Build sparrow shared library" ON)
+
+include(TestBigEndian)
+test_big_endian(IsBigEndian)
+
 aux_source_directory(${PROJECT_SOURCE_DIR}/src/base64 SP_BASE64_SRC)
 aux_source_directory(${PROJECT_SOURCE_DIR}/src/date SP_DATE_SRC)
 aux_source_directory(${PROJECT_SOURCE_DIR}/src/hash SP_HASH_SRC)
@@ -19,7 +24,11 @@ aux_source_directory(${PROJECT_SOURCE_DIR}/src/json SP_JSON_SRC)
 aux_source_directory(${PROJECT_SOURCE_DIR}/src/sha SP_SHA_SRC)
 aux_source_directory(${PROJECT_SOURCE_DIR}/src/strings SP_STRINGS_SRC)
 
-add_library(sparrow STATIC "")
+if(BUILD_SHARED_LIBRARY)
+    add_library(sparrow SHARED "")
+else()
+    add_library(sparrow STATIC "")
+endif()
 
 target_sources(sparrow
 PRIVATE
@@ -38,29 +47,29 @@ PRIVATE
     ${PROJECT_SOURCE_DIR}
 )
 
+if(${IsBigEndian})
+    target_compile_definitions(sparrow
+    PRIVATE
+        WORDS_BIGENDIAN=1
+    )
+    message(STATUS "System is big endian")
+else()
+    message(STATUS "System is little endian")
+endif()
+
+if(BUILD_SHARED_LIBRARY)
+    target_compile_definitions(sparrow
+    PRIVATE
+        SPARROW_SHARED_LIBRARY=1
+    )
+endif(BUILD_SHARED_LIBRARY)
+
+target_compile_definitions(sparrow
+PRIVATE
+    SPARROW_COMPILE_LIBRARY=1
+)
+
 target_compile_options(sparrow
-PRIVATE
-    -Wall
-    -g
-)
-
-add_executable(test "")
-target_sources(test
-PRIVATE
-    ${PROJECT_SOURCE_DIR}/test/main.cc
-)
-
-target_include_directories(test
-PRIVATE
-    ${PROJECT_SOURCE_DIR}/include
-)
-
-target_link_libraries(test
-PRIVATE
-    sparrow
-)
-
-target_compile_options(test
 PRIVATE
     -Wall
     -g
