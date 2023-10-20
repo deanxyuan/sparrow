@@ -1,5 +1,5 @@
 //
-// Copyright 2022 The Sparrow Authors.
+// Copyright 2023 The Sparrow Authors.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,17 +14,36 @@
 // limitations under the License.
 //
 
-#ifndef SPARROW_HASH_H_
-#define SPARROW_HASH_H_
+#ifndef SPARROW_INCLUDE_HASH_H_
+#define SPARROW_INCLUDE_HASH_H_
 
 #include <stddef.h>
 #include <stdint.h>
+#include <string.h>
 
+#include <array>
+#include <string>
+
+#include "sparrow/hash/murmur_hash.h"
 namespace sparrow {
 
 /* compute the hash of key (length len) */
-uint32_t grpc_hash(const void *key, size_t len, uint32_t seed);
-uint32_t leveldb_hash(const char *data, size_t n, uint32_t seed);
-
+inline uint32_t hash32(const void *key, int32_t len, uint32_t seed = 0) {
+    return murmur_hash_32(key, len, seed);
+}
+inline uint32_t hash32(const char *data, uint32_t seed = 0) {
+    return murmur_hash_32(data, strlen(data), seed);
+}
+inline uint32_t hash32(const std::string &s, uint32_t seed = 0) {
+    return murmur_hash_32(s.data(), s.size(), seed);
+}
+template <size_t SIZE>
+inline uint32_t hash32(const char (&buff)[SIZE], uint32_t seed = 0) {
+    return murmur_hash_32(&buff[0], SIZE, seed);
+}
+template <size_t SIZE>
+inline uint32_t hash32(const std::array<char, SIZE> &buff, uint32_t seed = 0) {
+    return murmur_hash_32(buff.data(), SIZE, seed);
+}
 } // namespace sparrow
-#endif /* SPARROW_HASH_H_ */
+#endif /* SPARROW_INCLUDE_HASH_H_ */
