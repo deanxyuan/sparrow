@@ -36,8 +36,8 @@
  * }
  *
  */
-#ifndef SPARROW_TEXT_READER_H_
-#define SPARROW_TEXT_READER_H_
+#ifndef SPARROW_INCLUDE_TEXT_READER_H_
+#define SPARROW_INCLUDE_TEXT_READER_H_
 
 #include <stddef.h>
 #include <stdint.h>
@@ -63,11 +63,12 @@ class ALineOfData final {
     friend class TextFileReader;
 
 public:
-    ALineOfData(/* args */);
-    ~ALineOfData();
+    ALineOfData(/* args */)
+        : line_(0) {}
+    ~ALineOfData() {}
 
-    uint32_t Line() const;
-    const std::string &Data() const;
+    uint32_t Line() const { return line_; }
+    const std::string &Data() const { return data_; }
 
 private:
     uint32_t line_;
@@ -77,20 +78,44 @@ private:
 class LineIterator final {
 
 public:
-    LineIterator(/* args */);
-    LineIterator(internal::NextLineInterface *reader, bool eof);
-    LineIterator(internal::NextLineInterface *reader, const ALineOfData &data, bool eof);
+    LineIterator(/* args */)
+        : reader_(nullptr)
+        , end_of_file_(true) {}
+    LineIterator(internal::NextLineInterface *reader, bool eof)
+        : reader_(reader)
+        , end_of_file_(eof) {}
+    LineIterator(internal::NextLineInterface *reader, const ALineOfData &data, bool eof)
+        : reader_(reader)
+        , end_of_file_(eof)
+        , one_line_data_(data) {}
 
-    ~LineIterator();
+    ~LineIterator() {}
 
-    bool operator==(const LineIterator &oth);
+    bool operator==(const LineIterator &oth) {
+        if (reader_ == oth.reader_ && end_of_file_ == oth.end_of_file_ &&
+            one_line_data_.line_ == oth.one_line_data_.line_) {
+            return true;
+        }
+        return false;
+    }
     bool operator!=(const LineIterator &oth) { return !this->operator==(oth); }
 
-    LineIterator &operator++();
-    const LineIterator operator++(int);
+    LineIterator &operator++() {
+        if (reader_) {
+            end_of_file_ = !reader_->NextLine(&one_line_data_.data_, &one_line_data_.line_);
+        }
+        return *this;
+    }
+    const LineIterator operator++(int) {
+        LineIterator ret = *this;
+        if (reader_) {
+            end_of_file_ = !reader_->NextLine(&one_line_data_.data_, &one_line_data_.line_);
+        }
+        return ret;
+    }
 
-    ALineOfData &operator*();
-    ALineOfData *operator->();
+    ALineOfData &operator*() { return one_line_data_; }
+    ALineOfData *operator->() { return &one_line_data_; }
 
 private:
     internal::NextLineInterface *reader_;
@@ -102,18 +127,38 @@ class TextFileReader final : public internal::NextLineInterface {
     friend class LineIterator;
 
 public:
-    TextFileReader()  = default;
+    TextFileReader() = default;
     ~TextFileReader() = default;
 
     TextFileReader(const TextFileReader &) = delete;
     TextFileReader &operator=(const TextFileReader &) = delete;
 
-    bool open(const std::string &path);
-    LineIterator begin();
-    LineIterator end();
+    bool open(const std::string &path) {
+        stream_.open(path);
+        return stream_.is_open();
+    }
+    LineIterator begin() {
+        ALineOfData data;
+        bool eof = !NextLine(&data.data_, &data.line_);
+        return LineIterator(this, data, eof);
+    }
+    LineIterator end() { return LineIterator(this, true); }
 
 private:
-    bool NextLine(std::string *data, uint32_t *line) override;
+    bool NextLine(std::string *data, uint32_t *line) override {
+        if (!stream_.is_open() || stream_.eof()) {
+            data->clear();
+            *line = 0;
+            return false;
+        }
+
+        (*line)++;
+
+        std::string temp;
+        std::getline(stream_, temp);
+        data->swap(temp);
+        return true;
+    }
     std::ifstream stream_;
 };
 
@@ -121,19 +166,37 @@ class TextDataReader final : public internal::NextLineInterface {
     friend class LineIterator;
 
 public:
-    TextDataReader(const char *data, size_t len);
+    TextDataReader(const char *data, size_t len) { stream_ << std::string(data, len); }
     ~TextDataReader() = default;
 
     TextDataReader(const TextDataReader &) = delete;
     TextDataReader &operator=(const TextDataReader &) = delete;
 
-    LineIterator begin();
-    LineIterator end();
+    LineIterator begin() {
+        ALineOfData data;
+        bool eof = !NextLine(&data.data_, &data.line_);
+        return LineIterator(this, data, eof);
+    }
+    LineIterator end() { return LineIterator(this, true); }
 
 private:
-    bool NextLine(std::string *data, uint32_t *line) override;
+    bool NextLine(std::string *data, uint32_t *line) override {
+        if (stream_.eof()) {
+            data->clear();
+            *line = 0;
+            return false;
+        }
+
+        (*line)++;
+
+        std::string temp;
+        std::getline(stream_, temp);
+        data->swap(temp);
+
+        return true;
+    }
     std::stringstream stream_;
 };
 } // namespace sparrow
 
-#endif // SPARROW_TEXT_READER_H_
+#endif // SPARROW_INCLUDE_TEXT_READER_H_
