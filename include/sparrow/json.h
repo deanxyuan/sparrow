@@ -1,242 +1,334 @@
 /*
- *
- * Copyright 2015 gRPC authors.
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *     http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- *
- */
+  Copyright (c) 2009-2017 Dave Gamble and cJSON contributors
 
-#ifndef SPARROW_JSON_H_
-#define SPARROW_JSON_H_
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in
+  all copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+  THE SOFTWARE.
+*/
+
+#ifndef cJSON__h
+#define cJSON__h
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+#if !defined(__WINDOWS__) &&                                                                       \
+    (defined(WIN32) || defined(WIN64) || defined(_MSC_VER) || defined(_WIN32))
+#define __WINDOWS__
+#endif
+
+#ifdef __WINDOWS__
+
+/* When compiling for windows, we specify a specific calling convention to avoid issues where we are
+being called from a project with a different default calling convention.  For windows you have 3
+define options:
+
+CJSON_HIDE_SYMBOLS - Define this in the case where you don't want to ever dllexport symbols
+CJSON_EXPORT_SYMBOLS - Define this on library build when you want to dllexport symbols (default)
+CJSON_IMPORT_SYMBOLS - Define this if you want to dllimport symbol
+
+For *nix builds that support visibility attribute, you can define similar behavior by
+
+setting default visibility to hidden by adding
+-fvisibility=hidden (for gcc)
+or
+-xldscope=hidden (for sun cc)
+to CFLAGS
+
+then using the CJSON_API_VISIBILITY flag to "export" the same symbols the way CJSON_EXPORT_SYMBOLS
+does
+
+*/
+
+#define CJSON_CDECL   __cdecl
+#define CJSON_STDCALL __stdcall
+
+/* export symbols by default, this is necessary for copy pasting the C and header file */
+#if !defined(CJSON_HIDE_SYMBOLS) && !defined(CJSON_IMPORT_SYMBOLS) && !defined(CJSON_EXPORT_SYMBOLS)
+#define CJSON_EXPORT_SYMBOLS
+#endif
+
+#if defined(CJSON_HIDE_SYMBOLS)
+#define CJSON_PUBLIC(type) type CJSON_STDCALL
+#elif defined(CJSON_EXPORT_SYMBOLS)
+#define CJSON_PUBLIC(type) __declspec(dllexport) type CJSON_STDCALL
+#elif defined(CJSON_IMPORT_SYMBOLS)
+#define CJSON_PUBLIC(type) __declspec(dllimport) type CJSON_STDCALL
+#endif
+#else /* !__WINDOWS__ */
+#define CJSON_CDECL
+#define CJSON_STDCALL
+
+#if (defined(__GNUC__) || defined(__SUNPRO_CC) || defined(__SUNPRO_C)) &&                          \
+    defined(CJSON_API_VISIBILITY)
+#define CJSON_PUBLIC(type) __attribute__((visibility("default"))) type
+#else
+#define CJSON_PUBLIC(type) type
+#endif
+#endif
+
+/* project version */
+#define CJSON_VERSION_MAJOR 1
+#define CJSON_VERSION_MINOR 7
+#define CJSON_VERSION_PATCH 15
 
 #include <stddef.h>
-#include <stdint.h>
-#include <stdlib.h>
 
-#include <map>
-#include <string>
-#include <vector>
+/* cJSON Types: */
+#define cJSON_Invalid (0)
+#define cJSON_Boolean (1 << 0)
+#define cJSON_NULL    (1 << 1)
+#define cJSON_Integer (1 << 2)
+#define cJSON_Number  (1 << 3)
+#define cJSON_String  (1 << 4)
+#define cJSON_Array   (1 << 5)
+#define cJSON_Object  (1 << 6)
+#define cJSON_Raw     (1 << 7) /* raw json */
 
-namespace sparrow {
+#define cJSON_IsReference   256
+#define cJSON_StringIsConst 512
 
-// A JSON value, which can be any one of object, array, string,
-// number, true, false, or null.
-class Json {
-public:
-    // TODO(roth): Currently, numbers are stored internally as strings,
-    // which makes the API a bit cumbersome to use. When we have time,
-    // consider whether there's a better alternative (e.g., maybe storing
-    // each numeric type as the native C++ type and automatically converting
-    // to string as needed).
-    enum class Type { JSON_NULL, JSON_TRUE, JSON_FALSE, NUMBER, STRING, OBJECT, ARRAY };
+/* The cJSON structure: */
+typedef struct cJSON {
+    /* next/prev allow you to walk array/object chains. Alternatively, use
+     * GetArraySize/GetArrayItem/GetObjectItem */
+    struct cJSON *next;
+    struct cJSON *prev;
+    /* An array or object item will have a child pointer pointing to a chain of the items in the
+     * array/object. */
+    struct cJSON *child;
 
-    using Object = std::map<std::string, Json>;
-    using Array  = std::vector<Json>;
+    /* The type of the item, as above. */
+    int type;
 
-    // Parses JSON string from json_str.  On error, sets *error.
-    static inline Json Parse(const std::string &json_str, std::string *error) {
-        return Parse(json_str.data(), json_str.size(), error);
-    }
+    /* The item's string, if type==cJSON_String  and type == cJSON_Raw */
+    char *valuestring;
+    /* The item's value, if type==cJSON_Integer, cJSON_Boolean */
+    long long valueint;
+    /* The item's number, if type==cJSON_Number */
+    double valuedouble;
 
-    // Parses JSON string from buff.  On error, sets *error.
-    static Json Parse(const char *buff, size_t size, std::string *error);
+    /* The item's name string, if this item is the child of, or is in the list of subitems of an
+     * object. */
+    char *string;
+} cJSON;
 
-    Json() = default;
+typedef struct cJSON_Hooks {
+    /* malloc/free are CDECL on Windows regardless of the default calling convention of the
+     * compiler, so ensure the hooks allow passing those functions directly. */
+    void *(CJSON_CDECL *malloc_fn)(size_t sz);
+    void(CJSON_CDECL *free_fn)(void *ptr);
+} cJSON_Hooks;
 
-    // Copyable.
-    Json(const Json &other) { CopyFrom(other); }
-    Json &operator=(const Json &other) {
-        CopyFrom(other);
-        return *this;
-    }
+typedef int cJSON_bool;
 
-    // Moveable.
-    Json(Json &&other) { MoveFrom(std::move(other)); }
-    Json &operator=(Json &&other) {
-        MoveFrom(std::move(other));
-        return *this;
-    }
+/* Limits how deeply nested arrays/objects can be before cJSON rejects to parse them.
+ * This is to prevent stack overflows. */
+#ifndef CJSON_NESTING_LIMIT
+#define CJSON_NESTING_LIMIT 1000
+#endif
 
-    // Construct from copying a string.
-    // If is_number is true, the type will be NUMBER instead of STRING.
-    Json(const std::string &string, bool is_number = false)
-        : type_(is_number ? Type::NUMBER : Type::STRING)
-        , string_value_(string) {}
-    Json &operator=(const std::string &string) {
-        type_         = Type::STRING;
-        string_value_ = string;
-        return *this;
-    }
+/* returns the version of cJSON as a string */
+CJSON_PUBLIC(const char *) cJSON_Version(void);
 
-    // Same thing for C-style strings, both const and mutable.
-    Json(const char *string, bool is_number = false)
-        : Json(std::string(string), is_number) {}
-    Json &operator=(const char *string) {
-        *this = std::string(string);
-        return *this;
-    }
-    Json(char *string, bool is_number = false)
-        : Json(std::string(string), is_number) {}
-    Json &operator=(char *string) {
-        *this = std::string(string);
-        return *this;
-    }
+/* Supply malloc, realloc and free functions to cJSON */
+CJSON_PUBLIC(void) cJSON_InitHooks(cJSON_Hooks *hooks);
 
-    // Construct by moving a string.
-    Json(std::string &&string)
-        : type_(Type::STRING)
-        , string_value_(std::move(string)) {}
-    Json &operator=(std::string &&string) {
-        type_         = Type::STRING;
-        string_value_ = std::move(string);
-        return *this;
-    }
+/* Memory Management: the caller is always responsible to free the results from all variants of
+ * cJSON_Parse (with cJSON_Delete) and cJSON_Print (with stdlib free, cJSON_Hooks.free_fn, or
+ * cJSON_free as appropriate). The exception is cJSON_PrintPreallocated, where the caller has full
+ * responsibility of the buffer. */
+/* Supply a block of JSON, and this returns a cJSON object you can interrogate. */
+CJSON_PUBLIC(cJSON *) cJSON_Parse(const char *value);
+CJSON_PUBLIC(cJSON *) cJSON_ParseWithLength(const char *value, size_t buffer_length);
+/* ParseWithOpts allows you to require (and check) that the JSON is null terminated, and to retrieve
+ * the pointer to the final byte parsed. */
+/* If you supply a ptr in return_parse_end and parsing fails, then return_parse_end will contain a
+ * pointer to the error so will match cJSON_GetErrorPtr(). */
+CJSON_PUBLIC(cJSON *)
+cJSON_ParseWithOpts(const char *value, const char **return_parse_end,
+                    cJSON_bool require_null_terminated);
+CJSON_PUBLIC(cJSON *)
+cJSON_ParseWithLengthOpts(const char *value, size_t buffer_length, const char **return_parse_end,
+                          cJSON_bool require_null_terminated);
 
-    // Construct from bool.
-    Json(bool b)
-        : type_(b ? Type::JSON_TRUE : Type::JSON_FALSE) {}
-    Json &operator=(bool b) {
-        type_ = b ? Type::JSON_TRUE : Type::JSON_FALSE;
-        return *this;
-    }
+/* Render a cJSON entity to text for transfer/storage. */
+CJSON_PUBLIC(char *) cJSON_Print(const cJSON *item);
+/* Render a cJSON entity to text for transfer/storage without any formatting. */
+CJSON_PUBLIC(char *) cJSON_PrintUnformatted(const cJSON *item);
+/* Render a cJSON entity to text using a buffered strategy. prebuffer is a guess at the final size.
+ * guessing well reduces reallocation. fmt=0 gives unformatted, =1 gives formatted */
+CJSON_PUBLIC(char *) cJSON_PrintBuffered(const cJSON *item, int prebuffer, cJSON_bool fmt);
+/* Render a cJSON entity to text using a buffer already allocated in memory with given length.
+ * Returns 1 on success and 0 on failure. */
+/* NOTE: cJSON is not always 100% accurate in estimating how much memory it will use, so to be safe
+ * allocate 5 bytes more than you actually need */
+CJSON_PUBLIC(cJSON_bool)
+cJSON_PrintPreallocated(cJSON *item, char *buffer, const int length, const cJSON_bool format);
+/* Delete a cJSON entity and all subentities. */
+CJSON_PUBLIC(void) cJSON_Delete(cJSON *item);
 
-    // Construct from any numeric type.
-    template <typename NumericType>
-    Json(NumericType number)
-        : type_(Type::NUMBER)
-        , string_value_(std::to_string(number)) {}
-    template <typename NumericType>
-    Json &operator=(NumericType number) {
-        type_         = Type::NUMBER;
-        string_value_ = std::to_string(number);
-        return *this;
-    }
+/* Returns the number of items in an array (or object). */
+CJSON_PUBLIC(int) cJSON_GetArraySize(const cJSON *array);
+/* Retrieve item number "index" from array "array". Returns NULL if unsuccessful. */
+CJSON_PUBLIC(cJSON *) cJSON_GetArrayItem(const cJSON *array, int index);
+/* Get item "string" from object. Case insensitive. */
+CJSON_PUBLIC(cJSON *) cJSON_GetObjectItem(const cJSON *const object, const char *const string);
+CJSON_PUBLIC(cJSON *)
+cJSON_GetObjectItemCaseSensitive(const cJSON *const object, const char *const string);
+CJSON_PUBLIC(cJSON_bool) cJSON_HasObjectItem(const cJSON *object, const char *string);
+/* For analysing failed parses. This returns a pointer to the parse error. You'll probably need to
+ * look a few chars back to make sense of it. Defined when cJSON_Parse() returns 0. 0 when
+ * cJSON_Parse() succeeds. */
+CJSON_PUBLIC(const char *) cJSON_GetErrorPtr(void);
 
-    // Construct by copying object.
-    Json(const Object &object)
-        : type_(Type::OBJECT)
-        , object_value_(object) {}
-    Json &operator=(const Object &object) {
-        type_         = Type::OBJECT;
-        object_value_ = object;
-        return *this;
-    }
+/* Check item type and return its value */
+CJSON_PUBLIC(char *) cJSON_GetStringValue(const cJSON *const item);
+CJSON_PUBLIC(double) cJSON_GetNumberValue(const cJSON *const item);
+CJSON_PUBLIC(long long) cJSON_GetIntegerValue(const cJSON *const item);
 
-    // Construct by moving object.
-    Json(Object &&object)
-        : type_(Type::OBJECT)
-        , object_value_(std::move(object)) {}
-    Json &operator=(Object &&object) {
-        type_         = Type::OBJECT;
-        object_value_ = std::move(object);
-        return *this;
-    }
+/* These functions check the type of an item */
+CJSON_PUBLIC(cJSON_bool) cJSON_IsInvalid(const cJSON *const item);
+CJSON_PUBLIC(cJSON_bool) cJSON_IsBoolean(const cJSON *const item);
+CJSON_PUBLIC(cJSON_bool) cJSON_IsNull(const cJSON *const item);
+CJSON_PUBLIC(cJSON_bool) cJSON_IsInteger(const cJSON *const item);
+CJSON_PUBLIC(cJSON_bool) cJSON_IsNumber(const cJSON *const item);
+CJSON_PUBLIC(cJSON_bool) cJSON_IsString(const cJSON *const item);
+CJSON_PUBLIC(cJSON_bool) cJSON_IsArray(const cJSON *const item);
+CJSON_PUBLIC(cJSON_bool) cJSON_IsObject(const cJSON *const item);
+CJSON_PUBLIC(cJSON_bool) cJSON_IsRaw(const cJSON *const item);
 
-    // Construct by copying array.
-    Json(const Array &array)
-        : type_(Type::ARRAY)
-        , array_value_(array) {}
-    Json &operator=(const Array &array) {
-        type_        = Type::ARRAY;
-        array_value_ = array;
-        return *this;
-    }
+/* These calls create a cJSON item of the appropriate type. */
+CJSON_PUBLIC(cJSON *) cJSON_CreateNull(void);
+CJSON_PUBLIC(cJSON *) cJSON_CreateBoolean(cJSON_bool boolean);
+CJSON_PUBLIC(cJSON *) cJSON_CreateInteger(long long num);
+CJSON_PUBLIC(cJSON *) cJSON_CreateNumber(double num);
+CJSON_PUBLIC(cJSON *) cJSON_CreateString(const char *string);
+/* raw json */
+CJSON_PUBLIC(cJSON *) cJSON_CreateRaw(const char *raw);
+CJSON_PUBLIC(cJSON *) cJSON_CreateArray(void);
+CJSON_PUBLIC(cJSON *) cJSON_CreateObject(void);
 
-    // Construct by moving array.
-    Json(Array &&array)
-        : type_(Type::ARRAY)
-        , array_value_(std::move(array)) {}
-    Json &operator=(Array &&array) {
-        type_        = Type::ARRAY;
-        array_value_ = std::move(array);
-        return *this;
-    }
+/* Create a string where valuestring references a string so
+ * it will not be freed by cJSON_Delete */
+CJSON_PUBLIC(cJSON *) cJSON_CreateStringReference(const char *string);
+/* Create an object/array that only references it's elements so
+ * they will not be freed by cJSON_Delete */
+CJSON_PUBLIC(cJSON *) cJSON_CreateObjectReference(const cJSON *child);
+CJSON_PUBLIC(cJSON *) cJSON_CreateArrayReference(const cJSON *child);
 
-    // Dumps JSON from value to string form.
-    std::string Dump(int indent = 0) const;
+/* These utilities create an Array of count items.
+ * The parameter count cannot be greater than the number of elements in the number array, otherwise
+ * array access will be out of bounds.*/
+CJSON_PUBLIC(cJSON *) cJSON_CreateIntegerArray(const long long *numbers, int count);
+CJSON_PUBLIC(cJSON *) cJSON_CreateFloatArray(const float *numbers, int count);
+CJSON_PUBLIC(cJSON *) cJSON_CreateDoubleArray(const double *numbers, int count);
+CJSON_PUBLIC(cJSON *) cJSON_CreateStringArray(const char *const *strings, int count);
 
-    // Accessor methods.
-    Type type() const { return type_; }
-    const std::string &string_value() const { return string_value_; }
-    std::string *mutable_string_value() { return &string_value_; }
-    const Object &object_value() const { return object_value_; }
-    Object *mutable_object() { return &object_value_; }
-    const Array &array_value() const { return array_value_; }
-    Array *mutable_array() { return &array_value_; }
+/* Append item to the specified array/object. */
+CJSON_PUBLIC(cJSON_bool) cJSON_AddItemToArray(cJSON *array, cJSON *item);
+CJSON_PUBLIC(cJSON_bool) cJSON_AddItemToObject(cJSON *object, const char *string, cJSON *item);
+/* Use this when string is definitely const (i.e. a literal, or as good as), and will definitely
+ * survive the cJSON object. WARNING: When this function was used, make sure to always check that
+ * (item->type & cJSON_StringIsConst) is zero before writing to `item->string` */
+CJSON_PUBLIC(cJSON_bool) cJSON_AddItemToObjectCS(cJSON *object, const char *string, cJSON *item);
+/* Append reference to item to the specified array/object. Use this when you want to add an existing
+ * cJSON to a new cJSON, but don't want to corrupt your existing cJSON. */
+CJSON_PUBLIC(cJSON_bool) cJSON_AddItemReferenceToArray(cJSON *array, cJSON *item);
+CJSON_PUBLIC(cJSON_bool)
+cJSON_AddItemReferenceToObject(cJSON *object, const char *string, cJSON *item);
 
-    bool operator==(const Json &other) const {
-        if (type_ != other.type_) return false;
-        switch (type_) {
-        case Type::NUMBER:
-        case Type::STRING:
-            if (string_value_ != other.string_value_) return false;
-            break;
-        case Type::OBJECT:
-            if (object_value_ != other.object_value_) return false;
-            break;
-        case Type::ARRAY:
-            if (array_value_ != other.array_value_) return false;
-            break;
-        default:
-            break;
-        }
-        return true;
-    }
+/* Remove/Detach items from Arrays/Objects. */
+CJSON_PUBLIC(cJSON *) cJSON_DetachItemViaPointer(cJSON *parent, cJSON *const item);
+CJSON_PUBLIC(cJSON *) cJSON_DetachItemFromArray(cJSON *array, int which);
+CJSON_PUBLIC(void) cJSON_DeleteItemFromArray(cJSON *array, int which);
+CJSON_PUBLIC(cJSON *) cJSON_DetachItemFromObject(cJSON *object, const char *string);
+CJSON_PUBLIC(cJSON *) cJSON_DetachItemFromObjectCaseSensitive(cJSON *object, const char *string);
+CJSON_PUBLIC(void) cJSON_DeleteItemFromObject(cJSON *object, const char *string);
+CJSON_PUBLIC(void) cJSON_DeleteItemFromObjectCaseSensitive(cJSON *object, const char *string);
 
-    bool operator!=(const Json &other) const { return !(*this == other); }
+/* Update array items. */
+CJSON_PUBLIC(cJSON_bool)
+cJSON_InsertItemInArray(cJSON *array, int which,
+                        cJSON *newitem); /* Shifts pre-existing items to the right. */
+CJSON_PUBLIC(cJSON_bool)
+cJSON_ReplaceItemViaPointer(cJSON *const parent, cJSON *const item, cJSON *replacement);
+CJSON_PUBLIC(cJSON_bool) cJSON_ReplaceItemInArray(cJSON *array, int which, cJSON *newitem);
+CJSON_PUBLIC(cJSON_bool)
+cJSON_ReplaceItemInObject(cJSON *object, const char *string, cJSON *newitem);
+CJSON_PUBLIC(cJSON_bool)
+cJSON_ReplaceItemInObjectCaseSensitive(cJSON *object, const char *string, cJSON *newitem);
 
-private:
-    void CopyFrom(const Json &other) {
-        type_ = other.type_;
-        switch (type_) {
-        case Type::NUMBER:
-        case Type::STRING:
-            string_value_ = other.string_value_;
-            break;
-        case Type::OBJECT:
-            object_value_ = other.object_value_;
-            break;
-        case Type::ARRAY:
-            array_value_ = other.array_value_;
-            break;
-        default:
-            break;
-        }
-    }
+/* Duplicate a cJSON item */
+CJSON_PUBLIC(cJSON *) cJSON_Duplicate(const cJSON *item, cJSON_bool recurse);
+/* Duplicate will create a new, identical cJSON item to the one you pass, in new memory that will
+ * need to be released. With recurse!=0, it will duplicate any children connected to the item.
+ * The item->next and ->prev pointers are always zero on return from Duplicate. */
+/* Recursively compare two cJSON items for equality. If either a or b is NULL or invalid, they will
+ * be considered unequal. case_sensitive determines if object keys are treated case sensitive (1) or
+ * case insensitive (0) */
+CJSON_PUBLIC(cJSON_bool)
+cJSON_Compare(const cJSON *const a, const cJSON *const b, const cJSON_bool case_sensitive);
 
-    void MoveFrom(Json &&other) {
-        type_       = other.type_;
-        other.type_ = Type::JSON_NULL;
-        switch (type_) {
-        case Type::NUMBER:
-        case Type::STRING:
-            string_value_ = std::move(other.string_value_);
-            break;
-        case Type::OBJECT:
-            object_value_ = std::move(other.object_value_);
-            break;
-        case Type::ARRAY:
-            array_value_ = std::move(other.array_value_);
-            break;
-        default:
-            break;
-        }
-    }
+/* Minify a strings, remove blank characters(such as ' ', '\t', '\r', '\n') from strings.
+ * The input pointer json cannot point to a read-only address area, such as a string constant,
+ * but should point to a readable and writable address area. */
+CJSON_PUBLIC(void) cJSON_Minify(char *json);
 
-    Type type_ = Type::JSON_NULL;
-    std::string string_value_;
-    Object object_value_;
-    Array array_value_;
-};
-} // namespace sparrow
-#endif /* SPARROW_JSON_H_ */
+/* Helper functions for creating and adding items to an object at the same time.
+ * They return the added item or NULL on failure. */
+CJSON_PUBLIC(cJSON *) cJSON_AddNullToObject(cJSON *const object, const char *const name);
+CJSON_PUBLIC(cJSON *) cJSON_AddTrueToObject(cJSON *const object, const char *const name);
+CJSON_PUBLIC(cJSON *) cJSON_AddFalseToObject(cJSON *const object, const char *const name);
+CJSON_PUBLIC(cJSON *)
+cJSON_AddBoolToObject(cJSON *const object, const char *const name, const cJSON_bool boolean);
+CJSON_PUBLIC(cJSON *)
+cJSON_AddIntegerToObject(cJSON *const object, const char *const name, const long long number);
+CJSON_PUBLIC(cJSON *)
+cJSON_AddNumberToObject(cJSON *const object, const char *const name, const double number);
+CJSON_PUBLIC(cJSON *)
+cJSON_AddStringToObject(cJSON *const object, const char *const name, const char *const string);
+CJSON_PUBLIC(cJSON *)
+cJSON_AddRawToObject(cJSON *const object, const char *const name, const char *const raw);
+CJSON_PUBLIC(cJSON *) cJSON_AddObjectToObject(cJSON *const object, const char *const name);
+CJSON_PUBLIC(cJSON *) cJSON_AddArrayToObject(cJSON *const object, const char *const name);
+
+/* When assigning an integer value, it needs to be propagated to valuedouble too. */
+#define cJSON_SetIntegerValue(object, number)                                                      \
+    ((object != NULL) ? (object)->valueint = (number) : (number))
+/* helper for the cJSON_SetNumberValue macro */
+#define cJSON_SetNumberValue(object, number)                                                       \
+    ((object != NULL) ? (object)->valuedouble = (number) : (number))
+/* Change the valuestring of a cJSON_String object, only takes effect when type of object is
+ * cJSON_String */
+CJSON_PUBLIC(char *) cJSON_SetValuestring(cJSON *object, const char *valuestring);
+
+/* Macro for iterating over an array or object */
+#define cJSON_ArrayForEach(element, array)                                                         \
+    for (element = (array != NULL) ? (array)->child : NULL; element != NULL;                       \
+         element = element->next)
+
+/* malloc/free objects using the malloc/free functions that have been set with cJSON_InitHooks */
+CJSON_PUBLIC(void *) cJSON_malloc(size_t size);
+CJSON_PUBLIC(void) cJSON_free(void *object);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif
