@@ -20,14 +20,14 @@
   THE SOFTWARE.
 */
 
-#ifndef cJSON__h
-#define cJSON__h
+#ifndef SPARROW_IMPL_CJSON_H_
+#define SPARROW_IMPL_CJSON_H_
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-#include "sparrow/export.h"
+#include "sparrow/impl/export.h"
 
 #define CJSON_PUBLIC(type) SPARROW_API type
 
@@ -277,7 +277,7 @@ CJSON_PUBLIC(void *) cJSON_malloc(size_t size);
 CJSON_PUBLIC(void) cJSON_free(void *object);
 
 #ifdef __cplusplus
-}
+} // extern "C"
 #endif
 
-#endif
+#endif // SPARROW_IMPL_CJSON_H_

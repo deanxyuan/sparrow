@@ -14,11 +14,11 @@
 // limitations under the License.
 //
 
-#include "sparrow/strings.h"
+#include "sparrow/impl/format.h"
 
-namespace sparrow {
-namespace {
-unsigned char __hex_char_to_int(char c) {
+#include <stdlib.h>
+
+static unsigned char __hex_char_to_int(char c) {
     int retval = 0;
     if (c >= '0' && c <= '9') {
         retval = c - '0';
@@ -29,10 +29,10 @@ unsigned char __hex_char_to_int(char c) {
     } else {
         abort();
     }
-    return static_cast<unsigned char>(retval);
+    return (unsigned char)retval;
 }
 
-void __hex_encode_byte(unsigned char input, char output[2], const char *alphabet) {
+static void __hex_encode_byte(unsigned char input, char output[2], const char *alphabet) {
 
     char *res = output;
     char *ptr = res + 2;
@@ -43,7 +43,7 @@ void __hex_encode_byte(unsigned char input, char output[2], const char *alphabet
     }
 }
 
-char __hex_decode_byte(const char input[2]) {
+static char __hex_decode_byte(const char input[2]) {
 
     const char *value = input;
 
@@ -55,10 +55,10 @@ char __hex_decode_byte(const char input[2]) {
         value++;
     }
 
-    return static_cast<char>(res);
+    return (char)res;
 }
 
-int __hex_encode_upper(const char *input, int input_size, char *output) {
+static int __hex_encode_upper(const char *input, int input_size, char *output) {
     int i = 0;
 
     while (i < input_size) {
@@ -69,7 +69,7 @@ int __hex_encode_upper(const char *input, int input_size, char *output) {
     return i * 2;
 }
 
-int __hex_encode_lower(const char *input, int input_size, char *output) {
+static int __hex_encode_lower(const char *input, int input_size, char *output) {
     int i = 0;
 
     while (i < input_size) {
@@ -79,15 +79,13 @@ int __hex_encode_lower(const char *input, int input_size, char *output) {
 
     return i * 2;
 }
-} // namespace
 
-namespace internal {
-int __hex_encode(const char *input, int input_size, char *output, bool upper_case) {
+int sp_hex_encode(const char *input, int input_size, char *output, int upper_case) {
     return upper_case ? __hex_encode_upper(input, input_size, output)
                       : __hex_encode_lower(input, input_size, output);
 }
 
-int __hex_decode(const char *input, int input_size, char *output) {
+int sp_hex_decode(const char *input, int input_size, char *output) {
     int i = 0, count = input_size / 2;
 
     while (i < count) {
@@ -97,5 +95,3 @@ int __hex_decode(const char *input, int input_size, char *output) {
 
     return i;
 }
-} // namespace internal
-} // namespace sparrow

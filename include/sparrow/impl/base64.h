@@ -14,15 +14,15 @@
 // limitations under the License.
 //
 
-#ifndef SPARROW_INCLUDE_HASH_BASE64_H_
-#define SPARROW_INCLUDE_HASH_BASE64_H_
+#ifndef SPARROW_IMPL_BASE64_H_
+#define SPARROW_IMPL_BASE64_H_
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-#include "sparrow/export.h"
-#include "sparrow/types.h"
+#include "sparrow/impl/export.h"
+#include "sparrow/impl/types.h"
 
 // Encodes the input string in base64.
 SPARROW_API void Base64Encode(const void *input, int input_size, struct FlexibleArray **output);
@@ -70,4 +70,4 @@ SPARROW_API int Base64UrlDecode(const void *input, int input_size, Base64UrlDeco
 #ifdef __cplusplus
 } /* end extern "C" */
 #endif
-#endif // SPARROW_INCLUDE_HASH_BASE64_H_
+#endif // SPARROW_IMPL_BASE64_H_

@@ -1,5 +1,5 @@
 //
-// Copyright 2023 The Sparrow Authors.
+// Copyright 2022 The Sparrow Authors.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,28 +14,24 @@
 // limitations under the License.
 //
 
-#ifndef SPARROW_INCLUDE_TYPES_H_
-#define SPARROW_INCLUDE_TYPES_H_
+#ifndef SPARROW_IMPL_HASH_MURMUR_HASH_H_
+#define SPARROW_IMPL_HASH_MURMUR_HASH_H_
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-#include "sparrow/export.h"
+#include <stddef.h>
+#include <stdint.h>
 
-#pragma pack(push, 1)
-struct FlexibleArray {
-    int length;
-    char data[1];
-};
-#pragma pack(pop)
+#include "sparrow/impl/export.h"
 
-SPARROW_API struct FlexibleArray *FlexibleArrayInit(int len);
-SPARROW_API struct FlexibleArray *FlexibleArrayInitWithData(const void *data, int len);
-SPARROW_API void FlexibleArrayFree(struct FlexibleArray *ptr);
+/* compute the hash of key (length len) */
+SPARROW_API uint32_t murmur_hash_32(const void *key, int len, uint32_t seed);
+SPARROW_API uint64_t murmur_hash_64(const void *key, int len, uint64_t seed);
 
 #ifdef __cplusplus
 } /* end extern "C" */
 #endif
 
-#endif // SPARROW_INCLUDE_TYPES_H_
+#endif /* SPARROW_IMPL_HASH_MURMUR_HASH_H_ */

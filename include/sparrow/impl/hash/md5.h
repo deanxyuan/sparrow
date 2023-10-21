@@ -17,8 +17,8 @@
    You should have received a copy of the GNU General Public License
    along with this program; if not, see <http://www.gnu.org/licenses/>.  */
 
-#ifndef SPARROW_INCLUDE_HASH_MD5_H_
-#define SPARROW_INCLUDE_HASH_MD5_H_
+#ifndef SPARROW_IMPL_HASH_MD5_H_
+#define SPARROW_IMPL_HASH_MD5_H_
 
 #ifdef __cplusplus
 extern "C" {
@@ -27,7 +27,7 @@ extern "C" {
 #include <stddef.h>
 #include <stdint.h>
 
-#include "sparrow/export.h"
+#include "sparrow/impl/export.h"
 
 #define MD5_DIGEST_SIZE 16
 #define MD5_BLOCK_SIZE  64
@@ -86,4 +86,4 @@ SPARROW_API void *md5_buffer(const char *buffer, size_t len, void *resblock);
 }
 #endif
 
-#endif /* SPARROW_INCLUDE_HASH_MD5_H_ */
+#endif /* SPARROW_IMPL_HASH_MD5_H_ */

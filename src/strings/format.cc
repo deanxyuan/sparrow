@@ -13,71 +13,18 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 //
-#include "sparrow/strings.h"
+#include "sparrow/impl/format.h"
 
+#include <ctype.h>
 #include <stdarg.h>
+#include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
-#include <algorithm>
+extern "C" {
 
-namespace sparrow {
-namespace {
-const char kToLower[256] = {
-    '\x00', '\x01', '\x02', '\x03', '\x04', '\x05', '\x06', '\x07', '\x08', '\x09', '\x0a', '\x0b',
-    '\x0c', '\x0d', '\x0e', '\x0f', '\x10', '\x11', '\x12', '\x13', '\x14', '\x15', '\x16', '\x17',
-    '\x18', '\x19', '\x1a', '\x1b', '\x1c', '\x1d', '\x1e', '\x1f', '\x20', '\x21', '\x22', '\x23',
-    '\x24', '\x25', '\x26', '\x27', '\x28', '\x29', '\x2a', '\x2b', '\x2c', '\x2d', '\x2e', '\x2f',
-    '\x30', '\x31', '\x32', '\x33', '\x34', '\x35', '\x36', '\x37', '\x38', '\x39', '\x3a', '\x3b',
-    '\x3c', '\x3d', '\x3e', '\x3f', '\x40', 'a',    'b',    'c',    'd',    'e',    'f',    'g',
-    'h',    'i',    'j',    'k',    'l',    'm',    'n',    'o',    'p',    'q',    'r',    's',
-    't',    'u',    'v',    'w',    'x',    'y',    'z',    '\x5b', '\x5c', '\x5d', '\x5e', '\x5f',
-    '\x60', '\x61', '\x62', '\x63', '\x64', '\x65', '\x66', '\x67', '\x68', '\x69', '\x6a', '\x6b',
-    '\x6c', '\x6d', '\x6e', '\x6f', '\x70', '\x71', '\x72', '\x73', '\x74', '\x75', '\x76', '\x77',
-    '\x78', '\x79', '\x7a', '\x7b', '\x7c', '\x7d', '\x7e', '\x7f', '\x80', '\x81', '\x82', '\x83',
-    '\x84', '\x85', '\x86', '\x87', '\x88', '\x89', '\x8a', '\x8b', '\x8c', '\x8d', '\x8e', '\x8f',
-    '\x90', '\x91', '\x92', '\x93', '\x94', '\x95', '\x96', '\x97', '\x98', '\x99', '\x9a', '\x9b',
-    '\x9c', '\x9d', '\x9e', '\x9f', '\xa0', '\xa1', '\xa2', '\xa3', '\xa4', '\xa5', '\xa6', '\xa7',
-    '\xa8', '\xa9', '\xaa', '\xab', '\xac', '\xad', '\xae', '\xaf', '\xb0', '\xb1', '\xb2', '\xb3',
-    '\xb4', '\xb5', '\xb6', '\xb7', '\xb8', '\xb9', '\xba', '\xbb', '\xbc', '\xbd', '\xbe', '\xbf',
-    '\xc0', '\xc1', '\xc2', '\xc3', '\xc4', '\xc5', '\xc6', '\xc7', '\xc8', '\xc9', '\xca', '\xcb',
-    '\xcc', '\xcd', '\xce', '\xcf', '\xd0', '\xd1', '\xd2', '\xd3', '\xd4', '\xd5', '\xd6', '\xd7',
-    '\xd8', '\xd9', '\xda', '\xdb', '\xdc', '\xdd', '\xde', '\xdf', '\xe0', '\xe1', '\xe2', '\xe3',
-    '\xe4', '\xe5', '\xe6', '\xe7', '\xe8', '\xe9', '\xea', '\xeb', '\xec', '\xed', '\xee', '\xef',
-    '\xf0', '\xf1', '\xf2', '\xf3', '\xf4', '\xf5', '\xf6', '\xf7', '\xf8', '\xf9', '\xfa', '\xfb',
-    '\xfc', '\xfd', '\xfe', '\xff',
-};
-
-const char kToUpper[256] = {
-    '\x00', '\x01', '\x02', '\x03', '\x04', '\x05', '\x06', '\x07', '\x08', '\x09', '\x0a', '\x0b',
-    '\x0c', '\x0d', '\x0e', '\x0f', '\x10', '\x11', '\x12', '\x13', '\x14', '\x15', '\x16', '\x17',
-    '\x18', '\x19', '\x1a', '\x1b', '\x1c', '\x1d', '\x1e', '\x1f', '\x20', '\x21', '\x22', '\x23',
-    '\x24', '\x25', '\x26', '\x27', '\x28', '\x29', '\x2a', '\x2b', '\x2c', '\x2d', '\x2e', '\x2f',
-    '\x30', '\x31', '\x32', '\x33', '\x34', '\x35', '\x36', '\x37', '\x38', '\x39', '\x3a', '\x3b',
-    '\x3c', '\x3d', '\x3e', '\x3f', '\x40', '\x41', '\x42', '\x43', '\x44', '\x45', '\x46', '\x47',
-    '\x48', '\x49', '\x4a', '\x4b', '\x4c', '\x4d', '\x4e', '\x4f', '\x50', '\x51', '\x52', '\x53',
-    '\x54', '\x55', '\x56', '\x57', '\x58', '\x59', '\x5a', '\x5b', '\x5c', '\x5d', '\x5e', '\x5f',
-    '\x60', 'A',    'B',    'C',    'D',    'E',    'F',    'G',    'H',    'I',    'J',    'K',
-    'L',    'M',    'N',    'O',    'P',    'Q',    'R',    'S',    'T',    'U',    'V',    'W',
-    'X',    'Y',    'Z',    '\x7b', '\x7c', '\x7d', '\x7e', '\x7f', '\x80', '\x81', '\x82', '\x83',
-    '\x84', '\x85', '\x86', '\x87', '\x88', '\x89', '\x8a', '\x8b', '\x8c', '\x8d', '\x8e', '\x8f',
-    '\x90', '\x91', '\x92', '\x93', '\x94', '\x95', '\x96', '\x97', '\x98', '\x99', '\x9a', '\x9b',
-    '\x9c', '\x9d', '\x9e', '\x9f', '\xa0', '\xa1', '\xa2', '\xa3', '\xa4', '\xa5', '\xa6', '\xa7',
-    '\xa8', '\xa9', '\xaa', '\xab', '\xac', '\xad', '\xae', '\xaf', '\xb0', '\xb1', '\xb2', '\xb3',
-    '\xb4', '\xb5', '\xb6', '\xb7', '\xb8', '\xb9', '\xba', '\xbb', '\xbc', '\xbd', '\xbe', '\xbf',
-    '\xc0', '\xc1', '\xc2', '\xc3', '\xc4', '\xc5', '\xc6', '\xc7', '\xc8', '\xc9', '\xca', '\xcb',
-    '\xcc', '\xcd', '\xce', '\xcf', '\xd0', '\xd1', '\xd2', '\xd3', '\xd4', '\xd5', '\xd6', '\xd7',
-    '\xd8', '\xd9', '\xda', '\xdb', '\xdc', '\xdd', '\xde', '\xdf', '\xe0', '\xe1', '\xe2', '\xe3',
-    '\xe4', '\xe5', '\xe6', '\xe7', '\xe8', '\xe9', '\xea', '\xeb', '\xec', '\xed', '\xee', '\xef',
-    '\xf0', '\xf1', '\xf2', '\xf3', '\xf4', '\xf5', '\xf6', '\xf7', '\xf8', '\xf9', '\xfa', '\xfb',
-    '\xfc', '\xfd', '\xfe', '\xff',
-};
-} // namespace
-namespace internal {
-char __toupper(unsigned char c) { return kToUpper[c]; }
-char __tolower(unsigned char c) { return kToLower[c]; }
-} // namespace internal
-std::string Printf(const char *format, ...) {
+struct FlexibleArray *sp_printf(const char *format, ...) {
     va_list args;
     int ret;
     size_t strp_buflen;
@@ -89,16 +36,16 @@ std::string Printf(const char *format, ...) {
     ret = _vscprintf(format, args);
     va_end(args);
     if (ret < 0) {
-        return std::string();
+        return NULL;
     }
 
     /* Allocate a new buffer, with space for the NUL terminator. */
     strp_buflen = static_cast<size_t>(ret) + 1;
-    std::string text(strp_buflen, '\0');
+    struct FlexibleArray *text = FlexibleArrayInit(strp_buflen);
 
     /* Print to the buffer. */
     va_start(args, format);
-    vsnprintf_s(&text[0], strp_buflen, _TRUNCATE, format, args);
+    vsnprintf_s(&text->data[0], strp_buflen, _TRUNCATE, format, args);
 
 #else
 
@@ -109,39 +56,85 @@ std::string Printf(const char *format, ...) {
     ret = vsnprintf(buf, sizeof(buf), format, args);
     va_end(args);
     if (ret < 0) {
-        return std::string();
+        return NULL;
     }
 
     /* Return early if we have all the bytes. */
     if (static_cast<size_t>(ret) <= sizeof(buf)) {
-        return std::string(buf, ret);
+        return FlexibleArrayInitWithData(buf, ret);
     }
 
     /* Allocate a new buffer, with space for the NUL terminator. */
     strp_buflen = static_cast<size_t>(ret) + 1;
-    std::string text(strp_buflen, '\0');
+    struct FlexibleArray *text = FlexibleArrayInit(strp_buflen);
 
     /* Try again using the larger buffer. */
     va_start(args, format);
-    vsnprintf(&text[0], strp_buflen, format, args);
+    vsnprintf(&text->data[0], strp_buflen, format, args);
 
 #endif
 
     va_end(args);
-    text.pop_back();
+    text->length--;
     return text;
 }
 
-std::string ToUpper(const std::string &input) {
-    std::string result(input.size(), '\0');
-    std::transform(input.begin(), input.end(), result.begin(), internal::__toupper);
-    return result;
+int sp_string_trim(const char *input, int input_size, char *output) {
+    if (input == NULL || input_size <= 0 || output == NULL) {
+        return 0;
+    }
+
+    const char *first = input;
+    const char *end = first + input_size;
+    const char *last = end - 1;
+
+    while (first < end) {
+        if (isspace(*first)) {
+            first++;
+        } else {
+            break;
+        }
+    }
+
+    if (first == end) return 0;
+
+    while (last > first) {
+        if (isspace(*last)) {
+            last--;
+        } else {
+            break;
+        }
+    }
+
+    int copy_bytes = last - first + 1;
+    memcpy(output, first, copy_bytes);
+    return copy_bytes;
 }
 
-std::string ToLower(const std::string &input) {
-    std::string result(input.size(), '\0');
-    std::transform(input.begin(), input.end(), result.begin(), internal::__tolower);
-    return result;
-}
+#ifdef __GNUC__
+#define STRTOKEN strtok_r
+#else
+#define STRTOKEN strtok_s
+#endif
 
+int sp_string_split(const char *target, const char *delimiters,
+                    void (*callback)(const char *str, void *usr), void *usr) {
+
+    if (target == NULL || delimiters == NULL) {
+        return -1;
+    }
+
+    int count = 0;
+    const char *input = target;
+    char *next = NULL, *token = NULL;
+
+    token = STRTOKEN((char *)input, delimiters, &next);
+    while (token != NULL) {
+        count++;
+        callback(token, usr);
+        token = STRTOKEN(NULL, delimiters, &next);
+    }
+
+    return count;
+}
 } // namespace sparrow

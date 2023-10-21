@@ -13,22 +13,32 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 //
+#ifndef SPARROW_IMPL_EXPORT_H_
+#define SPARROW_IMPL_EXPORT_H_
 
-#ifndef SPARROW_INCLUDE_HASH_CRC32_H_
-#define SPARROW_INCLUDE_HASH_CRC32_H_
+#if !defined(SPARROW_API)
 
-#ifdef __cplusplus
-extern "C" {
+#if defined(SPARROW_SHARED_LIBRARY)
+#if defined(_WIN32)
+
+#if defined(SPARROW_COMPILE_LIBRARY)
+#define SPARROW_API __declspec(dllexport)
+#else
+#define SPARROW_API __declspec(dllimport)
+#endif // defined(SPARROW_COMPILE_LIBRARY)
+
+#else // defined(_WIN32)
+#if defined(SPARROW_COMPILE_LIBRARY)
+#define SPARROW_API __attribute__((visibility("default")))
+#else
+#define SPARROW_API
+#endif
+#endif // defined(_WIN32)
+
+#else // defined(SPARROW_SHARED_LIBRARY)
+#define SPARROW_API
 #endif
 
-#include <stdint.h>
+#endif // !defined(SPARROW_API)
 
-#include "sparrow/export.h"
-
-SPARROW_API uint32_t crc32(const void *buf, int32_t len, uint32_t init);
-
-#ifdef __cplusplus
-} /* end extern "C" */
-#endif
-
-#endif // SPARROW_INCLUDE_HASH_CRC32_H_
+#endif // SPARROW_IMPL_EXPORT_H_

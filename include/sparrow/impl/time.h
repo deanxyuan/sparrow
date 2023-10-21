@@ -14,14 +14,14 @@
 // limitations under the License.
 //
 
-#ifndef SPARROW_INCLUDE_TIME_H_
-#define SPARROW_INCLUDE_TIME_H_
+#ifndef SPARROW_IMPL_TIME_H_
+#define SPARROW_IMPL_TIME_H_
 #ifdef __cplusplus
 extern "C" {
 #endif
 #include <stdint.h>
 
-#include "sparrow/export.h"
+#include "sparrow/impl/export.h"
 
 struct SpTimeSepc {
     int64_t tv_sec;
@@ -60,4 +60,4 @@ SPARROW_API int sp_format_time(const char *fmt, char buff[32]);
 #ifdef __cplusplus
 } /* end extern "C" */
 #endif
-#endif // SPARROW_INCLUDE_TIME_H_
+#endif // SPARROW_IMPL_TIME_H_

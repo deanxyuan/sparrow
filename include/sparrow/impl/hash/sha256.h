@@ -14,8 +14,8 @@
 // limitations under the License.
 //
 
-#ifndef SPARROW_INCLUDE_HASH_SHA256_H_
-#define SPARROW_INCLUDE_HASH_SHA256_H_
+#ifndef SPARROW_IMPL_HASH_SHA256_H_
+#define SPARROW_IMPL_HASH_SHA256_H_
 
 #ifdef __cplusplus
 extern "C" {
@@ -24,7 +24,7 @@ extern "C" {
 #include <stddef.h>
 #include <stdint.h>
 
-#include "sparrow/export.h"
+#include "sparrow/impl/export.h"
 
 #define SHA256_DIGEST_SIZE 32
 
@@ -58,4 +58,4 @@ SPARROW_API uint8_t *sha256_done(struct sha256_ctx *ctx, uint8_t *digest);
 } /* end extern "C" */
 #endif
 
-#endif // SPARROW_INCLUDE_HASH_SHA256_H_
+#endif // SPARROW_IMPL_HASH_SHA256_H_

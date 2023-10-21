@@ -14,21 +14,28 @@
 // limitations under the License.
 //
 
-#ifndef SPARROW_INCLUDE_HASH_CRC16_H_
-#define SPARROW_INCLUDE_HASH_CRC16_H_
+#ifndef SPARROW_IMPL_TYPES_H_
+#define SPARROW_IMPL_TYPES_H_
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-#include <stdint.h>
+#include "sparrow/impl/export.h"
 
-#include "sparrow/export.h"
+#pragma pack(push, 1)
+struct FlexibleArray {
+    int length;
+    char data[1];
+};
+#pragma pack(pop)
 
-SPARROW_API uint16_t crc16(const void *buf, int32_t len, uint16_t init);
+SPARROW_API struct FlexibleArray *FlexibleArrayInit(int len);
+SPARROW_API struct FlexibleArray *FlexibleArrayInitWithData(const void *data, int len);
+SPARROW_API void FlexibleArrayFree(struct FlexibleArray *ptr);
 
 #ifdef __cplusplus
 } /* end extern "C" */
 #endif
 
-#endif // SPARROW_INCLUDE_HASH_CRC16_H_
+#endif // SPARROW_IMPL_TYPES_H_
