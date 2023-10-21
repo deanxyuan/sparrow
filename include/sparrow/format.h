@@ -193,7 +193,7 @@ inline int StringSplit(const std::string &input, const std::string &delimiters,
         auto res = reinterpret_cast<std::vector<std::string> *>(usr);
         res->emplace_back(std::string(str));
     };
-    return sp_string_split(input.c_str(), delimiters.c_str(), cb, result);
+    return ::sp_string_split(input.c_str(), delimiters.c_str(), cb, result);
 }
 
 inline std::vector<std::string> StringSplit(const std::string &input,
@@ -203,7 +203,7 @@ inline std::vector<std::string> StringSplit(const std::string &input,
         auto res = reinterpret_cast<std::vector<std::string> *>(usr);
         res->emplace_back(std::string(str));
     };
-    sp_string_split(input.c_str(), delimiters.c_str(), cb, &result);
+    ::sp_string_split(input.c_str(), delimiters.c_str(), cb, &result);
     return result;
 }
 
@@ -309,7 +309,7 @@ inline bool ConsumeSuffix(std::string *input, const std::string &suffix) {
 // trailing spaces from the input.
 inline std::string StringTrim(const std::string &input) {
     std::string text(input.size(), '\0');
-    int len = sp_string_trim(input.c_str(), input.size(), const_cast<char *>(text.data()));
+    int len = ::sp_string_trim(input.c_str(), input.size(), const_cast<char *>(text.data()));
     text.resize(len);
     return text;
 }
@@ -330,8 +330,8 @@ inline std::string hex(const std::string &input) {
     std::string output;
     output.resize(input.size() * 2);
 
-    int bytes = sp_hex_encode(input.data(), input.size(), const_cast<char *>(output.data()),
-                              uppercase ? 1 : 0);
+    int bytes = ::sp_hex_encode(input.data(), input.size(), const_cast<char *>(output.data()),
+                                uppercase ? 1 : 0);
 
     output.resize(bytes);
     return output;
@@ -342,7 +342,7 @@ inline std::string unhex(const std::string &input) {
     std::string output;
     output.resize(input.size() / 2);
 
-    int bytes = sp_hex_decode(input.data(), input.size(), const_cast<char *>(output.data()));
+    int bytes = ::sp_hex_decode(input.data(), input.size(), const_cast<char *>(output.data()));
 
     output.resize(bytes);
     return output;

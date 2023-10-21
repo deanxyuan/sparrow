@@ -22,6 +22,68 @@
 #include <stdlib.h>
 #include <string.h>
 
+static unsigned char __hex_char_to_int(char c) {
+    int retval = 0;
+    if (c >= '0' && c <= '9') {
+        retval = c - '0';
+    } else if (c >= 'A' && c <= 'F') {
+        retval = c - 'A' + 10;
+    } else if (c >= 'a' && c <= 'f') {
+        retval = c - 'a' + 10;
+    } else {
+        abort();
+    }
+    return (unsigned char)retval;
+}
+
+static void __hex_encode_byte(unsigned char input, char output[2], const char *alphabet) {
+
+    char *res = output;
+    char *ptr = res + 2;
+
+    for (int i = 0; i < 2; i++) {
+        *(--ptr) = alphabet[input & 0x0f];
+        input >>= 4;
+    }
+}
+
+static char __hex_decode_byte(const char input[2]) {
+
+    const char *value = input;
+
+    int res = 0;
+
+    for (int i = 0; i < 2; i++) {
+        res <<= 4;
+        res += __hex_char_to_int(*value);
+        value++;
+    }
+
+    return (char)res;
+}
+
+static int __hex_encode_upper(const char *input, int input_size, char *output) {
+    int i = 0;
+
+    while (i < input_size) {
+        __hex_encode_byte(input[i], &output[i * 2], "0123456789ABCDEF");
+        i++;
+    }
+
+    return i * 2;
+}
+
+static int __hex_encode_lower(const char *input, int input_size, char *output) {
+    int i = 0;
+
+    while (i < input_size) {
+        __hex_encode_byte(input[i], &output[i * 2], "0123456789abcdef");
+        i++;
+    }
+
+    return i * 2;
+}
+
 extern "C" {
 
 struct FlexibleArray *sp_printf(const char *format, ...) {
@@ -137,4 +199,21 @@ int sp_string_split(const char *target, const char *delimiters,
 
     return count;
 }
-} // namespace sparrow
+#undef STRTOKEN
+
+int sp_hex_encode(const char *input, int input_size, char *output, int upper_case) {
+    return upper_case ? __hex_encode_upper(input, input_size, output)
+                      : __hex_encode_lower(input, input_size, output);
+}
+
+int sp_hex_decode(const char *input, int input_size, char *output) {
+    int i = 0, count = input_size / 2;
+
+    while (i < count) {
+        output[i] = __hex_decode_byte(&input[i * 2]);
+        i++;
+    }
+
+    return i;
+}
+} // extern "C"
