@@ -22,72 +22,70 @@
 #include <functional>
 #include <string>
 
+#include "sparrow/impl/time.h"
 namespace sparrow {
-namespace internal {
-std::string __str_format_time(int64_t seconds, const char *format);
-
-/**
- * @brief Get full time zone information
- * @param fn callback for output time zone information item by item
- * @return number of timezone count
- */
-int __get_time_zone_info(
-    std::function<void((const char *abbreviation, const char *utc, const char *timezone))> fn);
-} // namespace internal
 
 // format '2022-08-29 19:46:09'
-inline std::string DateTimeString() { return internal::__str_format_time(time(NULL), "%F %T"); }
-
-// format '20220829-19:46:09.000'
-std::string FixTimestampString();
-
-// format '2022-08-29T19:46:09.000+0800'
-std::string UTCTimeString();
+inline std::string DateTimeString() {
+    char buff[32] = {0};
+    int len = sp_format_time("%F %T", buff);
+    return std::string(buff, len);
+}
 
 // format 'Mon Aug 29 19:35:54 2022'
-inline std::string DateTimeFriendlyString() {
-    return internal::__str_format_time(time(NULL), "%c");
+inline std::string DateTimeFriendly() {
+    char buff[32] = {0};
+    int len = sp_format_time("%c", buff);
+    return std::string(buff, len);
 }
 
 // format '2022-08-29'
-inline std::string DateString() { return internal::__str_format_time(time(NULL), "%F"); }
+inline std::string DateString() {
+    char buff[32] = {0};
+    int len = sp_format_time("%F", buff);
+    return std::string(buff, len);
+}
 
 // format '08/29/22'
-inline std::string ShortDateString() { return internal::__str_format_time(time(NULL), "%D"); }
-
+inline std::string ShortDateString() {
+    char buff[32] = {0};
+    int len = sp_format_time("%D", buff);
+    return std::string(buff, len);
+}
 // 	format '14:55:02'
-inline std::string TimeString24Hour() { return internal::__str_format_time(time(NULL), "%X"); }
+inline std::string TimeString24Hour() {
+    char buff[32] = {0};
+    int len = sp_format_time("%X", buff);
+    return std::string(buff, len);
+}
 
 // format '02:55:02 pm'
-inline std::string TimeString12Hour() { return internal::__str_format_time(time(NULL), "%r"); }
+inline std::string TimeString12Hour() {
+    char buff[32] = {0};
+    int len = sp_format_time("%r", buff);
+    return std::string(buff, len);
+}
 
 // Returns the current milliseconds time
-int64_t GetCurrentMilliseconds();
+inline int64_t GetCurrentMilliseconds() {
+    struct sp_time_sepc_t ts;
+    sp_system_clock(&ts);
+    return SP_TIMESPEC_MILLI(ts);
+}
 
 // Returns the realtime nanoseconds time of the system
-int64_t GetRealTimeNanoseconds();
+inline int64_t GetRealTimeNanoseconds() {
+    struct sp_time_sepc_t ts;
+    sp_system_clock(&ts);
+    return SP_TIMESPEC_NANOS(ts);
+}
 
 // Returns the nanoseconds time of steady clock
-int64_t GetMonotonicNanoseconds();
+inline int64_t GetMonotonicNanoseconds() {
+    struct sp_time_sepc_t ts;
+    sp_steady_clock(&ts);
+    return SP_TIMESPEC_NANOS(ts);
+}
 
-/**
- * @brief Init TimeZone Table
- * @param table must be map, multimap, unordered_map, unordered_multimap
- * @return number of timezone count
- */
-template <typename TABLE>
-inline int InitTimeZoneName(TABLE *table) {
-    return internal::__get_time_zone_info(
-        [table](const char *abbreviation, const char *utc, const char *timezone) {
-            table->insert({abbreviation, timezone});
-        });
-}
-template <typename TABLE>
-inline int InitTimeZoneUTCOffset(TABLE *table) {
-    return internal::__get_time_zone_info(
-        [table](const char *abbreviation, const char *utc, const char *timezone) {
-            table->insert({timezone, utc});
-        });
-}
 } // namespace sparrow
 #endif // SPARROW_DATE_H_

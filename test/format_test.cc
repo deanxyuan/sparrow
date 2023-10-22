@@ -2,11 +2,10 @@
 #include <stdarg.h>
 #include <iostream>
 
-#include "sparrow/base64.h"
+#include "sparrow/hash.h"
 #include "sparrow/date.h"
 #include "sparrow/hash.h"
-#include "sparrow/sha.h"
-#include "sparrow/strings.h"
+#include "sparrow/format.h"
 
 using namespace sparrow;
 void test_str_split() {
@@ -39,8 +38,8 @@ void test_strip() {
 }
 
 void test_format() {
-    auto s   = "Austin";
-    int age  = 10;
+    auto s = "Austin";
+    int age = 10;
     auto str = Printf("My name is %s, i am %d years old", s, age);
     std::cout << "Printf:[" << str << "]" << std::endl;
 
@@ -51,7 +50,7 @@ void test_format() {
 
     std::cout << "format:[" << f << "]" << std::endl;
     std::string ip = "127.0.0.1";
-    int port       = 9527;
+    int port = 9527;
     std::cout << "Asprintf:" << Asprintf("address=>%s:%d", ip, port) << std::endl;
 }
 

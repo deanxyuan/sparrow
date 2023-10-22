@@ -44,13 +44,13 @@ void sp_time_init() {
     g_time_scale = 1.0 / (double)frequency.QuadPart;
 }
 
-void sp_system_clock(struct SpTimeSepc *ts) {
+void sp_system_clock(struct sp_time_sepc_t *ts) {
     struct _timeb tb;
     _ftime_s(&tb);
     ts->tv_sec = (int64_t)tb.time;
     ts->tv_nsec = tb.millitm * 1000 * 1000;
 }
-void sp_steady_clock(struct SpTimeSepc *ts) {
+void sp_steady_clock(struct sp_time_sepc_t *ts) {
     LARGE_INTEGER performance_count;
     QueryPerformanceCounter(&performance_count);
     LONGLONG diff = performance_count.QuadPart - g_start_time.QuadPart;
@@ -60,13 +60,13 @@ void sp_steady_clock(struct SpTimeSepc *ts) {
 }
 #else
 void sp_time_init() {}
-void sp_system_clock(struct SpTimeSepc *ts) {
+void sp_system_clock(struct sp_time_sepc_t *ts) {
     struct timespec temp;
     clock_gettime(CLOCK_REALTIME, &temp);
     ts->tv_sec = temp.tv_sec;
     ts->tv_nsec = temp.tv_nsec;
 }
-void sp_steady_clock(struct SpTimeSepc *ts) {
+void sp_steady_clock(struct sp_time_sepc_t *ts) {
     struct timespec temp;
     clock_gettime(CLOCK_MONOTONIC, &temp);
     ts->tv_sec = temp.tv_sec;

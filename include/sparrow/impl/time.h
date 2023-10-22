@@ -23,14 +23,14 @@ extern "C" {
 
 #include "sparrow/impl/export.h"
 
-struct SpTimeSepc {
+struct sp_time_sepc_t {
     int64_t tv_sec;
     int64_t tv_nsec;
 };
 
 SPARROW_API void sp_time_init();
-SPARROW_API void sp_system_clock(struct SpTimeSepc *ts);
-SPARROW_API void sp_steady_clock(struct SpTimeSepc *ts);
+SPARROW_API void sp_system_clock(struct sp_time_sepc_t *ts);
+SPARROW_API void sp_steady_clock(struct sp_time_sepc_t *ts);
 
 #define SP_TIMESPEC_MILLI(ts) (int64_t)(ts.tv_sec * 1000 + ts.tv_nsec / 1000000)
 #define SP_TIMESPEC_MICRO(ts) (int64_t)(ts.tv_sec * 1000000 + ts.tv_nsec / 1000)
