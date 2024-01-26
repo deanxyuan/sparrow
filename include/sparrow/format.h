@@ -33,7 +33,7 @@ namespace sparrow {
 
 // If an encoding error occurs, a empty string is returned.
 template <typename... ARGS>
-inline std::string printf(const char *format, ...) {
+inline std::string printf(const char *format, ARGS... args) {
     return FlexibleArrayHelper(::sp_printf(format, std::forward<ARGS>(args)...));
 }
 
