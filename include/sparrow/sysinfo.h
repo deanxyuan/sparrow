@@ -13,6 +13,12 @@ namespace sp {
 // Current working directory.
 std::string GetWorkDirectory();
 
+// Directory containing the current executable.
+std::string GetProcessDirectory();
+
+// Current user's home directory.
+std::string GetHomeDirectory();
+
 // Current process ID.
 uint32_t GetPID();
 

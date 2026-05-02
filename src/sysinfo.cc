@@ -10,6 +10,17 @@
 #include <thread>
 #include <sstream>
 
+#ifdef _WIN32
+#include <Windows.h>
+#include <processthreadsapi.h>
+#else
+#include <pwd.h>
+#include <unistd.h>
+#endif
+#if defined(__APPLE__)
+#include <mach-o/dyld.h>
+#endif
+
 #include "platform.h"
 
 namespace sp {
@@ -55,6 +66,53 @@ std::string GetWorkDirectory() {
     } while (true);
     return result;
 }
+
+std::string GetProcessDirectory() {
+#ifdef _WIN32
+    char buf[MAX_PATH];
+    DWORD len = GetModuleFileNameA(NULL, buf, sizeof(buf));
+    if (len == 0 || len == sizeof(buf)) return "";
+    std::string path(buf, len);
+#elif defined(__APPLE__)
+    char buf[1024];
+    uint32_t size = sizeof(buf);
+    if (_NSGetExecutablePath(buf, &size) != 0) return "";
+    std::string path(buf);
+#else
+    char buf[1024];
+    ssize_t len = readlink("/proc/self/exe", buf, sizeof(buf) - 1);
+    if (len <= 0) return "";
+    buf[len] = '\0';
+    std::string path(buf, len);
+#endif
+    size_t pos = path.rfind('/');
+#ifdef _WIN32
+    if (pos == std::string::npos) pos = path.rfind('\\');
+#endif
+    if (pos != std::string::npos) path.resize(pos);
+    return path;
+}
+
+std::string GetHomeDirectory() {
+#ifdef _WIN32
+    const char* home = getenv("USERPROFILE");
+    if (!home) {
+        const char* drive = getenv("HOMEDRIVE");
+        const char* path  = getenv("HOMEPATH");
+        if (drive && path) {
+            static std::string combined = std::string(drive) + path;
+            return combined;
+        }
+    }
+    return home ? std::string(home) : std::string();
+#else
+    const char* home = getenv("HOME");
+    if (home) return std::string(home);
+    struct passwd* pw = getpwuid(getuid());
+    return pw ? std::string(pw->pw_dir) : std::string();
+#endif
+}
+
 uint32_t GetPID() {
 #ifdef _WIN32
     return ::GetCurrentProcessId();
