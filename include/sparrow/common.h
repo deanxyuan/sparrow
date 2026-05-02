@@ -19,8 +19,8 @@
 
 #include <string>
 
-#include "sparrow/impl/types.h"
-#include "sparrow/impl/file.h"
+#include "sparrow/c/types.h"
+#include "sparrow/c/file.h"
 
 namespace sparrow {
 class FlexibleArrayHelper final {

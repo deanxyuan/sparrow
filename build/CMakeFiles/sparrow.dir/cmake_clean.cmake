@@ -1,0 +1,43 @@
+file(REMOVE_RECURSE
+  "CMakeFiles/sparrow.dir/src/base64.cc.o"
+  "CMakeFiles/sparrow.dir/src/base64.cc.o.d"
+  "CMakeFiles/sparrow.dir/src/config.cc.o"
+  "CMakeFiles/sparrow.dir/src/config.cc.o.d"
+  "CMakeFiles/sparrow.dir/src/crc16.c.o"
+  "CMakeFiles/sparrow.dir/src/crc16.c.o.d"
+  "CMakeFiles/sparrow.dir/src/crc32.c.o"
+  "CMakeFiles/sparrow.dir/src/crc32.c.o.d"
+  "CMakeFiles/sparrow.dir/src/file.c.o"
+  "CMakeFiles/sparrow.dir/src/file.c.o.d"
+  "CMakeFiles/sparrow.dir/src/file_posix.cc.o"
+  "CMakeFiles/sparrow.dir/src/file_posix.cc.o.d"
+  "CMakeFiles/sparrow.dir/src/format.cc.o"
+  "CMakeFiles/sparrow.dir/src/format.cc.o.d"
+  "CMakeFiles/sparrow.dir/src/json.c.o"
+  "CMakeFiles/sparrow.dir/src/json.c.o.d"
+  "CMakeFiles/sparrow.dir/src/logging.cc.o"
+  "CMakeFiles/sparrow.dir/src/logging.cc.o.d"
+  "CMakeFiles/sparrow.dir/src/md5.c.o"
+  "CMakeFiles/sparrow.dir/src/md5.c.o.d"
+  "CMakeFiles/sparrow.dir/src/murmur_hash.cc.o"
+  "CMakeFiles/sparrow.dir/src/murmur_hash.cc.o.d"
+  "CMakeFiles/sparrow.dir/src/sha1.c.o"
+  "CMakeFiles/sparrow.dir/src/sha1.c.o.d"
+  "CMakeFiles/sparrow.dir/src/sha256.cc.o"
+  "CMakeFiles/sparrow.dir/src/sha256.cc.o.d"
+  "CMakeFiles/sparrow.dir/src/sysinfo.cc.o"
+  "CMakeFiles/sparrow.dir/src/sysinfo.cc.o.d"
+  "CMakeFiles/sparrow.dir/src/time.cc.o"
+  "CMakeFiles/sparrow.dir/src/time.cc.o.d"
+  "CMakeFiles/sparrow.dir/src/types.c.o"
+  "CMakeFiles/sparrow.dir/src/types.c.o.d"
+  "CMakeFiles/sparrow.dir/src/uuid.cc.o"
+  "CMakeFiles/sparrow.dir/src/uuid.cc.o.d"
+  "libsparrow.pdb"
+  "libsparrow.so"
+)
+
+# Per-language clean rules from dependency scanning.
+foreach(lang C CXX)
+  include(CMakeFiles/sparrow.dir/cmake_clean_${lang}.cmake OPTIONAL)
+endforeach()

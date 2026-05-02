@@ -19,7 +19,7 @@
 
 #include <string>
 
-#include "sparrow/impl/file.h"
+#include "sparrow/c/file.h"
 
 namespace sparrow {
 namespace fs {

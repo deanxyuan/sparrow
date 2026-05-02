@@ -13,7 +13,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 //
-#include "sparrow/impl/format.h"
+#include "sparrow/c/format.h"
 
 #include <ctype.h>
 #include <stdarg.h>

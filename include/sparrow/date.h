@@ -22,7 +22,7 @@
 #include <functional>
 #include <string>
 
-#include "sparrow/impl/time.h"
+#include "sparrow/c/time.h"
 namespace sparrow {
 
 // format '2022-08-29 19:46:09'

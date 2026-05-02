@@ -26,7 +26,7 @@
 #include <vector>
 #include <algorithm>
 
-#include "sparrow/impl/format.h"
+#include "sparrow/c/format.h"
 #include "sparrow/common.h"
 
 namespace sparrow {

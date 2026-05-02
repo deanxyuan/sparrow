@@ -13,7 +13,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 //
-#include "sparrow/impl/time.h"
+#include "sparrow/c/time.h"
 
 #include <string.h>
 #include <time.h>

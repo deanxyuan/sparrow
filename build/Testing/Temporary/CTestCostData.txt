@@ -1,0 +1,19 @@
+test_args 4 0.00025481
+test_base64 3 0.000302956
+test_compression 4 0.000213141
+test_config 4 0.000320499
+test_enum_reflect 4 0.000243876
+test_format 4 0.000266221
+test_logging 4 0.000391046
+test_lru_cache 4 0.00022601
+test_path 4 0.000332289
+test_random 4 0.000325259
+test_result 4 0.000337401
+test_ring_buffer 4 0.000293005
+test_str 4 0.000227729
+test_sync 4 0.00553918
+test_thread_pool 4 0.00374279
+test_timer 4 0.000282932
+test_url 4 0.000245118
+test_uuid 4 0.00022643
+---

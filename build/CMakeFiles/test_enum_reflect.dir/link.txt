@@ -1,0 +1,1 @@
+/usr/bin/c++ CMakeFiles/test_enum_reflect.dir/test/test_enum_reflect.cc.o CMakeFiles/test_enum_reflect.dir/test/util/testutil.cc.o -o test_enum_reflect  -Wl,-rpath,/home/shadow/projects/sparrow/build libsparrow.so -lm -lpthread -lpthread 

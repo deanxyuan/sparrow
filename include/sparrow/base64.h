@@ -18,8 +18,8 @@
 #define SPARROW_BASE64_H_
 
 #include <string>
-#include "sparrow/impl/base64.h"
-#include "sparrow/impl/types.h"
+#include "sparrow/c/base64.h"
+#include "sparrow/c/types.h"
 #include "sparrow/common.h"
 
 namespace sparrow {

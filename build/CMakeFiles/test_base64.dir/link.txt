@@ -1,0 +1,1 @@
+/usr/bin/c++ CMakeFiles/test_base64.dir/test/test_base64.cc.o CMakeFiles/test_base64.dir/test/util/testutil.cc.o -o test_base64  -Wl,-rpath,/home/shadow/projects/sparrow/build libsparrow.so -lm -lpthread -lpthread 

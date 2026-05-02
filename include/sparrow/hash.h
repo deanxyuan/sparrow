@@ -24,7 +24,7 @@
 #include <array>
 #include <string>
 
-#include "sparrow/impl/hash/murmur_hash.h"
+#include "sparrow/c/hash/murmur_hash.h"
 namespace sparrow {
 
 /* compute the hash of key (length len) */

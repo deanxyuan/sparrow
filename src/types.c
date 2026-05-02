@@ -1,4 +1,4 @@
-#include "sparrow/impl/types.h"
+#include "sparrow/c/types.h"
 #include <stddef.h>
 #include <stdlib.h>
 #include <string.h>

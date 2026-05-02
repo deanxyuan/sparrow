@@ -1,0 +1,1 @@
+/usr/bin/c++ CMakeFiles/test_args.dir/test/test_args.cc.o CMakeFiles/test_args.dir/test/util/testutil.cc.o -o test_args  -Wl,-rpath,/home/shadow/projects/sparrow/build libsparrow.so -lm -lpthread -lpthread 

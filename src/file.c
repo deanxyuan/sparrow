@@ -20,7 +20,7 @@
 #endif
 #endif
 
-#include "sparrow/impl/file.h"
+#include "sparrow/c/file.h"
 #include <stdio.h>
 
 #ifdef _WIN32

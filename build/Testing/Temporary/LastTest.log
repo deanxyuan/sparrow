@@ -1,0 +1,417 @@
+Start testing: May 02 12:35 CST
+----------------------------------------------------------
+1/18 Testing: test_args
+1/18 Test: test_args
+Command: "/home/shadow/projects/sparrow/build/test_args"
+Directory: /home/shadow/projects/sparrow/build
+"test_args" start time: May 02 12:35 CST
+Output:
+----------------------------------------------------------
+==== Test ArgsTest.IntOption
+==== Test ArgsTest.StringOption
+==== Test ArgsTest.FlagOption
+==== Test ArgsTest.SpaceSeparated
+==== Test ArgsTest.RestArgs
+==== Test ArgsTest.HelpFlag
+==== Test ArgsTest.HelpText
+==== Test ArgsTest.Program
+==== PASSED 8 tests
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"test_args" end time: May 02 12:35 CST
+"test_args" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/18 Testing: test_base64
+2/18 Test: test_base64
+Command: "/home/shadow/projects/sparrow/build/test_base64"
+Directory: /home/shadow/projects/sparrow/build
+"test_base64" start time: May 02 12:35 CST
+Output:
+----------------------------------------------------------
+==== Test Base64Test.EncodeDecodeRoundtrip
+==== Test Base64Test.EncodeEmpty
+==== Test Base64Test.DecodeInvalid
+==== Test Base64Test.KnownVector
+==== Test Base64UrlTest.EncodeDecodeRoundtrip
+==== Test Base64UrlTest.NoPadding
+==== Test Base64UrlTest.DecodeInvalid
+==== PASSED 7 tests
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"test_base64" end time: May 02 12:35 CST
+"test_base64" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/18 Testing: test_compression
+3/18 Test: test_compression
+Command: "/home/shadow/projects/sparrow/build/test_compression"
+Directory: /home/shadow/projects/sparrow/build
+"test_compression" start time: May 02 12:35 CST
+Output:
+----------------------------------------------------------
+==== Test CompressionTest.Skipped
+==== PASSED 1 tests
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"test_compression" end time: May 02 12:35 CST
+"test_compression" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/18 Testing: test_config
+4/18 Test: test_config
+Command: "/home/shadow/projects/sparrow/build/test_config"
+Directory: /home/shadow/projects/sparrow/build
+"test_config" start time: May 02 12:35 CST
+Output:
+----------------------------------------------------------
+==== Test ConfigTest.ParseBasic
+==== Test ConfigTest.DefaultValue
+==== Test ConfigTest.Comments
+==== Test ConfigTest.Bool
+==== Test ConfigTest.TrimValues
+==== Test ConfigTest.HasSectionAndKey
+==== Test ConfigTest.SectionsAndKeys
+==== Test ConfigTest.GlobalSection
+==== Test ConfigTest.ParseError
+==== Test ConfigTest.IntAndDouble
+==== PASSED 10 tests
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"test_config" end time: May 02 12:35 CST
+"test_config" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/18 Testing: test_enum_reflect
+5/18 Test: test_enum_reflect
+Command: "/home/shadow/projects/sparrow/build/test_enum_reflect"
+Directory: /home/shadow/projects/sparrow/build
+"test_enum_reflect" start time: May 02 12:35 CST
+Output:
+----------------------------------------------------------
+==== Test EnumReflectTest.ToString
+==== Test EnumReflectTest.FromString
+==== Test EnumReflectTest.Values
+==== Test EnumReflectTest.Count
+==== Test EnumReflectTest.SecondEnum
+==== PASSED 5 tests
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"test_enum_reflect" end time: May 02 12:35 CST
+"test_enum_reflect" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/18 Testing: test_format
+6/18 Test: test_format
+Command: "/home/shadow/projects/sparrow/build/test_format"
+Directory: /home/shadow/projects/sparrow/build
+"test_format" start time: May 02 12:35 CST
+Output:
+----------------------------------------------------------
+==== Test FormatTest.StringSplitByChars
+==== Test FormatTest.StringSplitByPredicate
+==== Test FormatTest.StartsWith
+==== Test FormatTest.EndsWith
+==== Test FormatTest.StripPrefix
+==== Test FormatTest.StripSuffix
+==== Test FormatTest.ConsumePrefix
+==== Test FormatTest.ConsumeSuffix
+==== Test FormatTest.Trim
+==== Test FormatTest.ToUpper
+==== Test FormatTest.ToLower
+==== Test FormatTest.FormatBasic
+==== Test FormatTest.FormatBraces
+==== Test FormatTest.Asprintf
+==== Test FormatTest.Printf
+==== Test FormatTest.StringCat
+==== Test FormatTest.HexEncode
+==== Test FormatTest.HexDecode
+==== Test FormatTest.HexLowercase
+==== Test DateTest.DateTimeString
+==== Test DateTest.DateString
+==== Test DateTest.Timestamps
+==== PASSED 22 tests
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"test_format" end time: May 02 12:35 CST
+"test_format" time elapsed: 00:00:00
+----------------------------------------------------------
+
+7/18 Testing: test_logging
+7/18 Test: test_logging
+Command: "/home/shadow/projects/sparrow/build/test_logging"
+Directory: /home/shadow/projects/sparrow/build
+"test_logging" start time: May 02 12:35 CST
+Output:
+----------------------------------------------------------
+==== Test LoggingTest.StreamOutput
+==== Test LoggingTest.LevelFiltering
+==== Test LoggingTest.GetSetLevel
+==== Test LoggingTest.ThreadSafety
+==== PASSED 4 tests
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"test_logging" end time: May 02 12:35 CST
+"test_logging" time elapsed: 00:00:00
+----------------------------------------------------------
+
+8/18 Testing: test_lru_cache
+8/18 Test: test_lru_cache
+Command: "/home/shadow/projects/sparrow/build/test_lru_cache"
+Directory: /home/shadow/projects/sparrow/build
+"test_lru_cache" start time: May 02 12:35 CST
+Output:
+----------------------------------------------------------
+==== Test LRUCacheTest.PutGet
+==== Test LRUCacheTest.Eviction
+==== Test LRUCacheTest.GetUpdatesLRU
+==== Test LRUCacheTest.Erase
+==== Test LRUCacheTest.Clear
+==== PASSED 5 tests
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"test_lru_cache" end time: May 02 12:35 CST
+"test_lru_cache" time elapsed: 00:00:00
+----------------------------------------------------------
+
+9/18 Testing: test_path
+9/18 Test: test_path
+Command: "/home/shadow/projects/sparrow/build/test_path"
+Directory: /home/shadow/projects/sparrow/build
+"test_path" start time: May 02 12:35 CST
+Output:
+----------------------------------------------------------
+==== Test PathTest.Join
+==== Test PathTest.Dirname
+==== Test PathTest.Basename
+==== Test PathTest.Extension
+==== Test PathTest.IsAbsolute
+==== Test PathTest.IsRoot
+==== Test PathTest.Normalize
+==== PASSED 7 tests
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"test_path" end time: May 02 12:35 CST
+"test_path" time elapsed: 00:00:00
+----------------------------------------------------------
+
+10/18 Testing: test_random
+10/18 Test: test_random
+Command: "/home/shadow/projects/sparrow/build/test_random"
+Directory: /home/shadow/projects/sparrow/build
+"test_random" start time: May 02 12:35 CST
+Output:
+----------------------------------------------------------
+==== Test RandomTest.RandomIntRange
+==== Test RandomTest.RandomDoubleRange
+==== Test RandomTest.RandomStringLength
+==== Test RandomTest.RandomStringAlphanumeric
+==== Test RandomTest.RandomBytesSize
+==== Test RandomTest.RandomBytesNotAllSame
+==== Test RandomTest.Shuffle
+==== Test RandomTest.ThreadSafety
+==== PASSED 8 tests
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"test_random" end time: May 02 12:35 CST
+"test_random" time elapsed: 00:00:00
+----------------------------------------------------------
+
+11/18 Testing: test_result
+11/18 Test: test_result
+Command: "/home/shadow/projects/sparrow/build/test_result"
+Directory: /home/shadow/projects/sparrow/build
+"test_result" start time: May 02 12:35 CST
+Output:
+----------------------------------------------------------
+==== Test ResultTest.Ok
+==== Test ResultTest.Err
+==== Test ResultTest.OrElse
+==== Test ResultTest.CustomErrorType
+==== PASSED 4 tests
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"test_result" end time: May 02 12:35 CST
+"test_result" time elapsed: 00:00:00
+----------------------------------------------------------
+
+12/18 Testing: test_ring_buffer
+12/18 Test: test_ring_buffer
+Command: "/home/shadow/projects/sparrow/build/test_ring_buffer"
+Directory: /home/shadow/projects/sparrow/build
+"test_ring_buffer" start time: May 02 12:35 CST
+Output:
+----------------------------------------------------------
+==== Test RingBufferTest.PushPop
+==== Test RingBufferTest.FullAndWrap
+==== Test RingBufferTest.Capacity
+==== Test RingBufferTest.SPSCConcurrent
+==== PASSED 4 tests
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"test_ring_buffer" end time: May 02 12:35 CST
+"test_ring_buffer" time elapsed: 00:00:00
+----------------------------------------------------------
+
+13/18 Testing: test_str
+13/18 Test: test_str
+Command: "/home/shadow/projects/sparrow/build/test_str"
+Directory: /home/shadow/projects/sparrow/build
+"test_str" start time: May 02 12:35 CST
+Output:
+----------------------------------------------------------
+==== Test StrTest.StrCat
+==== Test StrTest.StrJoin
+==== Test StrTest.StrReplace
+==== Test StrTest.Contains
+==== Test StrTest.SplitInto
+==== Test StrTest.ToNumber
+==== Test StrTest.ToString
+==== PASSED 7 tests
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"test_str" end time: May 02 12:35 CST
+"test_str" time elapsed: 00:00:00
+----------------------------------------------------------
+
+14/18 Testing: test_sync
+14/18 Test: test_sync
+Command: "/home/shadow/projects/sparrow/build/test_sync"
+Directory: /home/shadow/projects/sparrow/build
+"test_sync" start time: May 02 12:35 CST
+Output:
+----------------------------------------------------------
+==== Test SyncTest.LatchBasic
+==== Test SyncTest.LatchMultiCount
+==== Test SyncTest.LatchCountDownBy
+==== Test SyncTest.SemaphoreBasic
+==== Test SyncTest.SemaphoreMultiRelease
+==== Test SyncTest.OnceFlagRunsOnce
+==== PASSED 6 tests
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"test_sync" end time: May 02 12:35 CST
+"test_sync" time elapsed: 00:00:00
+----------------------------------------------------------
+
+15/18 Testing: test_thread_pool
+15/18 Test: test_thread_pool
+Command: "/home/shadow/projects/sparrow/build/test_thread_pool"
+Directory: /home/shadow/projects/sparrow/build
+"test_thread_pool" start time: May 02 12:35 CST
+Output:
+----------------------------------------------------------
+==== Test ThreadPoolTest.SubmitReturnsValue
+==== Test ThreadPoolTest.SubmitWithArgs
+==== Test ThreadPoolTest.ParallelExecution
+==== Test ThreadPoolTest.ConcurrentWrites
+==== Test ThreadPoolTest.Size
+==== PASSED 5 tests
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"test_thread_pool" end time: May 02 12:35 CST
+"test_thread_pool" time elapsed: 00:00:00
+----------------------------------------------------------
+
+16/18 Testing: test_timer
+16/18 Test: test_timer
+Command: "/home/shadow/projects/sparrow/build/test_timer"
+Directory: /home/shadow/projects/sparrow/build
+"test_timer" start time: May 02 12:35 CST
+Output:
+----------------------------------------------------------
+==== Test TimerTest.StopWatchMeasuresTime
+==== Test TimerTest.StopWatchReset
+==== Test TimerTest.StopWatchElapsedMs
+==== Test TimerTest.DeadlineExpired
+==== Test TimerTest.DeadlineNotExpired
+==== Test TimerTest.ScopedTimer
+[TIMER] test_scope: 0 ms
+==== PASSED 6 tests
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"test_timer" end time: May 02 12:35 CST
+"test_timer" time elapsed: 00:00:00
+----------------------------------------------------------
+
+17/18 Testing: test_url
+17/18 Test: test_url
+Command: "/home/shadow/projects/sparrow/build/test_url"
+Directory: /home/shadow/projects/sparrow/build
+"test_url" start time: May 02 12:35 CST
+Output:
+----------------------------------------------------------
+==== Test UrlTest.ParseFull
+==== Test UrlTest.ParseMinimal
+==== Test UrlTest.ParseNoScheme
+==== Test UrlTest.ToStringRoundtrip
+==== Test UrlTest.QueryParams
+==== Test UrlTest.UrlEncodeDecode
+==== Test UrlTest.UrlEncodeSafeChars
+==== PASSED 7 tests
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"test_url" end time: May 02 12:35 CST
+"test_url" time elapsed: 00:00:00
+----------------------------------------------------------
+
+18/18 Testing: test_uuid
+18/18 Test: test_uuid
+Command: "/home/shadow/projects/sparrow/build/test_uuid"
+Directory: /home/shadow/projects/sparrow/build
+"test_uuid" start time: May 02 12:35 CST
+Output:
+----------------------------------------------------------
+==== Test UUIDTest.GenerateIsValid
+==== Test UUIDTest.ToStringFormat
+==== Test UUIDTest.Version4
+==== Test UUIDTest.Variant1
+==== Test UUIDTest.Uniqueness
+==== Test UUIDTest.DefaultIsZero
+==== Test UUIDTest.FromStringRoundtrip
+==== Test UUIDTest.IsValid
+==== Test UUIDTest.FromStringInvalid
+==== PASSED 9 tests
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"test_uuid" end time: May 02 12:35 CST
+"test_uuid" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: May 02 12:35 CST
