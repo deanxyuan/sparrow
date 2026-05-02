@@ -66,13 +66,18 @@ TEST(PathTest, IsRoot) {
 }
 
 TEST(PathTest, Normalize) {
-    ASSERT_EQ(Normalize(F("foo/bar", "./baz")), P("foo/bar", "baz"));
-    ASSERT_EQ(Normalize(F("foo/bar", "../baz")), P("foo", "baz"));
-    ASSERT_EQ(Normalize(F("foo", "../../bar")), P("..", "bar"));
-    ASSERT_EQ(Normalize(F("/foo", "../bar")), P("", "bar"));
+    ASSERT_EQ(Normalize("foo/bar/./baz"),
+              std::string("foo") + kSep + "bar" + kSep + "baz");
+    ASSERT_EQ(Normalize("foo/bar/../baz"),
+              std::string("foo") + kSep + "baz");
+    ASSERT_EQ(Normalize("foo/../../bar"),
+              std::string("..") + kSep + "bar");
+    ASSERT_EQ(Normalize("/foo/../bar"),
+              std::string("") + kSep + "bar");
     ASSERT_EQ(Normalize(""), ".");
     ASSERT_EQ(Normalize("."), ".");
-    ASSERT_EQ(Normalize(F("foo", "//bar")), P("foo", "bar"));
+    ASSERT_EQ(Normalize("foo///bar"),
+              std::string("foo") + kSep + "bar");
 }
 
 RUN_ALL_TESTS()
