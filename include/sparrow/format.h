@@ -34,13 +34,13 @@ namespace sparrow {
 namespace internal {
 template <typename T>
 inline void __printf(std::stringstream &ss, const char *format, const T &value) {
-    ss << FlexibleArrayHelper(::sp_printf(format, value)).to_string();
+    ss << Buffer(::sp_printf(format, value)).to_string();
 }
 
 template <>
 inline void __printf<std::string>(std::stringstream &ss, const char *format,
                                   const std::string &value) {
-    ss << FlexibleArrayHelper(::sp_printf(format, value.c_str())).to_string();
+    ss << Buffer(::sp_printf(format, value.c_str())).to_string();
 }
 
 template <typename T, typename... ARGS>

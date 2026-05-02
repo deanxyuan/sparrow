@@ -3,23 +3,21 @@
 #include <stdlib.h>
 #include <string.h>
 
-struct FlexibleArray *FlexibleArrayInit(int len) {
-    struct FlexibleArray *p = malloc(len + sizeof(struct FlexibleArray) - 1);
+struct sp_buffer_t *sp_buffer_alloc(int len) {
+    struct sp_buffer_t *p = malloc(sizeof(struct sp_buffer_t) + len);
+    if (p != NULL) p->length = len;
+    return p;
+}
+
+struct sp_buffer_t *sp_buffer_from(const void *data, int len) {
+    struct sp_buffer_t *p = malloc(sizeof(struct sp_buffer_t) + len);
     if (p != NULL) {
+        memcpy(p->data, data, len);
         p->length = len;
     }
     return p;
 }
 
-struct FlexibleArray *FlexibleArrayInitWithData(const void *data, int len) {
-    struct FlexibleArray *p = malloc(len + sizeof(struct FlexibleArray) - 1);
-    if (p != NULL) {
-        memcpy(&p->data[0], data, len);
-        p->length = len;
-    }
-    return p;
-}
-
-void FlexibleArrayFree(struct FlexibleArray *ptr) {
+void sp_buffer_free(struct sp_buffer_t *ptr) {
     if (ptr) free(ptr);
 }

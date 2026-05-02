@@ -23,11 +23,11 @@ static unsigned char DecodeChar(char c) {
     return 0xFF;
 }
 
-static void Encode(const void* input, int len, struct FlexibleArray** output, const char* table,
+static void Encode(const void* input, int len, struct sp_buffer_t** output, const char* table,
                    bool padding) {
     const unsigned char* data = static_cast<const unsigned char*>(input);
     int out_len = ((len + 2) / 3) * 4;
-    *output = FlexibleArrayInit(out_len + 1);
+    *output = sp_buffer_alloc(out_len + 1);
 
     char* out = (*output)->data;
     int j = 0;
@@ -47,7 +47,7 @@ static void Encode(const void* input, int len, struct FlexibleArray** output, co
     (*output)->length = j;
 }
 
-static int Decode(const void* input, int len, struct FlexibleArray** output) {
+static int Decode(const void* input, int len, struct sp_buffer_t** output) {
     const char* data = static_cast<const char*>(input);
 
     // Pad to multiple of 4 (base64url may omit padding)
@@ -64,7 +64,7 @@ static int Decode(const void* input, int len, struct FlexibleArray** output) {
 
     int out_len = ((padded_len + pad) / 4) * 3 - eq_count;
     if (out_len <= 0) return -1;
-    *output = FlexibleArrayInit(out_len);
+    *output = sp_buffer_alloc(out_len);
 
     unsigned char* out = reinterpret_cast<unsigned char*>((*output)->data);
     int j = 0;
@@ -88,21 +88,21 @@ static int Decode(const void* input, int len, struct FlexibleArray** output) {
 
 extern "C" {
 
-void Base64Encode(const void* input, int len, struct FlexibleArray** output) {
+void Base64Encode(const void* input, int len, struct sp_buffer_t** output) {
     Encode(input, len, output, kEncodeTable, true);
 }
 
-int Base64Decode(const void* input, int len, struct FlexibleArray** output) {
+int Base64Decode(const void* input, int len, struct sp_buffer_t** output) {
     return Decode(input, len, output);
 }
 
 void Base64UrlEncode(const void* input, int len, Base64UrlEncodePolicy policy,
-                      struct FlexibleArray** output) {
+                      struct sp_buffer_t** output) {
     Encode(input, len, output, kUrlEncodeTable, policy == INCLUDE_PADDING);
 }
 
 int Base64UrlDecode(const void* input, int len, Base64UrlDecodePolicy policy,
-                     struct FlexibleArray** output) {
+                     struct sp_buffer_t** output) {
     if (policy == DISALLOW_PADDING) {
         for (int i = 0; i < len; ++i) {
             if (static_cast<const char*>(input)[i] == '=') return -1;

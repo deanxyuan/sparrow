@@ -25,9 +25,9 @@
 namespace sparrow {
 
 inline std::string Base64Encode(const void* data, int length) {
-    FlexibleArray* arr = nullptr;
+    sp_buffer_t* arr = nullptr;
     ::Base64Encode(data, length, &arr);
-    return FlexibleArrayHelper(arr).to_string();
+    return Buffer(arr).to_string();
 }
 
 inline std::string Base64Encode(const std::string& input) {
@@ -35,10 +35,10 @@ inline std::string Base64Encode(const std::string& input) {
 }
 
 inline std::string Base64Decode(const void* data, int length) {
-    FlexibleArray* arr = nullptr;
+    sp_buffer_t* arr = nullptr;
     int ret = ::Base64Decode(data, length, &arr);
     if (ret != 0) return std::string();
-    return FlexibleArrayHelper(arr).to_string();
+    return Buffer(arr).to_string();
 }
 
 inline std::string Base64Decode(const std::string& input) {
@@ -46,9 +46,9 @@ inline std::string Base64Decode(const std::string& input) {
 }
 
 inline std::string Base64UrlEncode(const void* data, int length, Base64UrlEncodePolicy policy) {
-    FlexibleArray* arr = nullptr;
+    sp_buffer_t* arr = nullptr;
     ::Base64UrlEncode(data, length, policy, &arr);
-    return FlexibleArrayHelper(arr).to_string();
+    return Buffer(arr).to_string();
 }
 
 inline std::string Base64UrlEncode(const std::string& input,
@@ -57,10 +57,10 @@ inline std::string Base64UrlEncode(const std::string& input,
 }
 
 inline std::string Base64UrlDecode(const void* data, int length, Base64UrlDecodePolicy policy) {
-    FlexibleArray* arr = nullptr;
+    sp_buffer_t* arr = nullptr;
     int ret = ::Base64UrlDecode(data, length, policy, &arr);
     if (ret != 0) return std::string();
-    return FlexibleArrayHelper(arr).to_string();
+    return Buffer(arr).to_string();
 }
 
 inline std::string Base64UrlDecode(const std::string& input,

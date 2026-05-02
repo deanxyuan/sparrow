@@ -23,7 +23,7 @@ extern "C" {
 
 #include "sparrow/c/types.h"
 
-struct FlexibleArray *sp_printf(const char *format, ...);
+struct sp_buffer_t *sp_printf(const char *format, ...);
 
 /**
  * @brief split string

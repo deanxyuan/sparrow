@@ -24,12 +24,12 @@ extern "C" {
 #include "sparrow/c/types.h"
 
 // Encodes the input string in base64.
-void Base64Encode(const void *input, int input_size, struct FlexibleArray **output);
+void Base64Encode(const void *input, int input_size, struct sp_buffer_t **output);
 
 // Decodes the base64 input string.  Returns 0 if successful and -1 otherwise.
 // The output string is only modified if successful. The decoding can
 // be done in-place.
-int Base64Decode(const void *input, int input_size, struct FlexibleArray **output);
+int Base64Decode(const void *input, int input_size, struct sp_buffer_t **output);
 
 enum Base64UrlEncodePolicy {
     // Include the trailing padding in the output, when necessary.
@@ -45,7 +45,7 @@ enum Base64UrlEncodePolicy {
 // The |policy| defines whether padding should be included or omitted from the
 // encoded |*output|.
 void Base64UrlEncode(const void *input, int input_size, Base64UrlEncodePolicy policy,
-                                 struct FlexibleArray **output);
+                                 struct sp_buffer_t **output);
 
 enum Base64UrlDecodePolicy {
     // Require inputs contain trailing padding if non-aligned.
@@ -64,7 +64,7 @@ enum Base64UrlDecodePolicy {
 // The |policy| defines whether padding will be required, ignored or disallowed
 // altogether. Returns 0 if successful and -1 otherwise.
 int Base64UrlDecode(const void *input, int input_size, Base64UrlDecodePolicy policy,
-                                struct FlexibleArray **output);
+                                struct sp_buffer_t **output);
 
 #ifdef __cplusplus
 } /* end extern "C" */

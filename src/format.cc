@@ -73,7 +73,7 @@ static int __hex_encode_lower(const char *input, int input_size, char *output) {
 
 extern "C" {
 
-struct FlexibleArray *sp_printf(const char *format, ...) {
+struct sp_buffer_t *sp_printf(const char *format, ...) {
     va_list args;
     int ret;
     size_t strp_buflen;
@@ -90,7 +90,7 @@ struct FlexibleArray *sp_printf(const char *format, ...) {
 
     /* Allocate a new buffer, with space for the NUL terminator. */
     strp_buflen = static_cast<size_t>(ret) + 1;
-    struct FlexibleArray *text = FlexibleArrayInit(strp_buflen);
+    struct sp_buffer_t *text = sp_buffer_alloc(strp_buflen);
 
     /* Print to the buffer. */
     va_start(args, format);
@@ -110,12 +110,12 @@ struct FlexibleArray *sp_printf(const char *format, ...) {
 
     /* Return early if we have all the bytes. */
     if (static_cast<size_t>(ret) <= sizeof(buf)) {
-        return FlexibleArrayInitWithData(buf, ret);
+        return sp_buffer_from(buf, ret);
     }
 
     /* Allocate a new buffer, with space for the NUL terminator. */
     strp_buflen = static_cast<size_t>(ret) + 1;
-    struct FlexibleArray *text = FlexibleArrayInit(strp_buflen);
+    struct sp_buffer_t *text = sp_buffer_alloc(strp_buflen);
 
     /* Try again using the larger buffer. */
     va_start(args, format);
