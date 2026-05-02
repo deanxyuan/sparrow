@@ -14,8 +14,8 @@
 // limitations under the License.
 //
 
-#ifndef SPARROW_INCLUDE_HASH_H_
-#define SPARROW_INCLUDE_HASH_H_
+#ifndef SPARROW_HASH_H_
+#define SPARROW_HASH_H_
 
 #include <stddef.h>
 #include <stdint.h>
@@ -46,4 +46,4 @@ inline uint32_t hash32(const std::array<char, SIZE> &buff, uint32_t seed = 0) {
     return murmur_hash_32(buff.data(), SIZE, seed);
 }
 } // namespace sparrow
-#endif /* SPARROW_INCLUDE_HASH_H_ */
+#endif /* SPARROW_HASH_H_ */

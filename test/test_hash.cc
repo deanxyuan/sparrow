@@ -1,11 +1,11 @@
+#include "test/util/testutil.h"
+
+#include "sparrow/c/hash/md5.h"
+#include "sparrow/c/hash/sha1.h"
+
 #include <string>
 
-#include <gtest/gtest.h>
-
-#include "sparrow/c/hash/sha1.h"
-#include "sparrow/c/hash/md5.h"
-
-static std::string HashResultToReadableString(char *input, int32_t len) {
+static std::string HashResultToReadableString(const unsigned char *input, int32_t len) {
     std::string result;
     result.reserve(2 * len);
 
@@ -17,33 +17,30 @@ static std::string HashResultToReadableString(char *input, int32_t len) {
     return result;
 }
 
-TEST(HashTest, sha1_test) {
+TEST(hash, sha1) {
     // SHA1:DB8AC1C259EB89D4A131B253BACFCA5F319D54F2
     char buff[] = "HelloWorld";
-    char result[SHA1_DIGEST_SIZE] = {0};
+    unsigned char result[SHA1_DIGEST_SIZE] = {0};
     struct sha1_ctx ctx;
     sha1_init_ctx(&ctx);
     sha1_process_bytes(&ctx, buff, strlen(buff));
     sha1_finish_ctx(&ctx, result);
 
     std::string str = HashResultToReadableString(result, SHA1_DIGEST_SIZE);
-    EXPECT_EQ(str, "DB8AC1C259EB89D4A131B253BACFCA5F319D54F2");
+    ASSERT_EQ(str, "DB8AC1C259EB89D4A131B253BACFCA5F319D54F2");
 }
 
-TEST(HashTest, md5_test) {
+TEST(hash, md5) {
     // MD5:68E109F0F40CA72A15E05CC22786F8E6
     char buff[] = "HelloWorld";
-    char result[MD5_DIGEST_SIZE] = {0};
+    unsigned char result[MD5_DIGEST_SIZE] = {0};
     struct md5_ctx ctx;
     md5_init_ctx(&ctx);
     md5_process_bytes(&ctx, buff, strlen(buff));
     md5_finish_ctx(&ctx, result);
 
     std::string str = HashResultToReadableString(result, MD5_DIGEST_SIZE);
-    EXPECT_EQ(str, "68E109F0F40CA72A15E05CC22786F8E6");
+    ASSERT_EQ(str, "68E109F0F40CA72A15E05CC22786F8E6");
 }
 
-int main(int argc, char *argv[]) {
-    ::testing::InitGoogleTest(&argc, argv);
-    return RUN_ALL_TESTS();
-}
+RUN_ALL_TESTS()

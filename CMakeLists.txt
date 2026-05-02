@@ -25,24 +25,35 @@ test_big_endian(IsBigEndian)
 # Library sources (flat)
 # ============================================================================
 
+# Platform-specific file implementations
+if(WIN32)
+    list(APPEND SPARROW_FS_SOURCES src/fs/file_win32.c)
+else()
+    list(APPEND SPARROW_FS_SOURCES src/fs/file_posix.c)
+endif()
+
 set(SPARROW_SOURCES
     src/base64.cc
     src/config.cc
-    src/crc16.c
-    src/crc32.c
-    src/file.c
-    src/file_posix.cc
     src/format.cc
     src/json.c
     src/logging.cc
-    src/md5.c
-    src/murmur_hash.cc
-    src/sha1.c
-    src/sha256.cc
     src/sysinfo.cc
     src/time.cc
     src/types.c
     src/uuid.cc
+
+    # filesystem
+    src/fs/file.cc
+    ${SPARROW_FS_SOURCES}
+
+    # hashing
+    src/hash/crc16.c
+    src/hash/crc32.c
+    src/hash/md5.c
+    src/hash/murmur_hash.c
+    src/hash/sha1.c
+    src/hash/sha256.c
 )
 
 if(ENABLE_COMPRESSION)
