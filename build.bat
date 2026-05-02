@@ -56,6 +56,7 @@ cd /d "%current_build_path%"
 :: Configure
 set cmake_args=.. -G "!generator!"
 if %build_static% equ 1 set cmake_args=!cmake_args! -DBUILD_SHARED_LIBRARY=OFF
+if %build_tests% equ 1 set cmake_args=!cmake_args! -DBUILD_TESTS=ON
 echo cmake !cmake_args!
 cmake !cmake_args! || (
     echo ERROR: CMake configuration failed
