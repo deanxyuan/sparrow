@@ -43,6 +43,7 @@ void sp_steady_clock(struct sp_time_sepc_t *ts);
  * "%F %T" -> 2020-05-10 01:43:06
  */
 int sp_format_time(const char *fmt, char buff[32]);
+void sp_sleep(int ms);
 
 #ifdef __cplusplus
 } /* end extern "C" */

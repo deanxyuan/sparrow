@@ -12,11 +12,6 @@
 
 #include "sparrow/c/time.h"
 
-#ifdef _WIN32
-#include <Windows.h>
-#else
-#include <unistd.h>
-#endif
 namespace sp {
 
 // format '2022-08-29 19:46:09'
@@ -81,22 +76,16 @@ inline int64_t GetMonotonicNanoseconds() {
     return SP_TIMESPEC_NANOS(ts);
 }
 
+// Shorthand aliases
+inline int64_t NowMs() { return GetCurrentMilliseconds(); }
 
-    // Shorthand aliases
-    inline int64_t NowMs() { return GetCurrentMilliseconds(); }
+inline int64_t NowUs() {
+    struct sp_time_sepc_t ts;
+    sp_system_clock(&ts);
+    return SP_TIMESPEC_MICRO(ts);
+}
 
-    inline int64_t NowUs() {
-        struct sp_time_sepc_t ts;
-        sp_system_clock(&ts);
-        return SP_TIMESPEC_MICRO(ts);
-    }
+inline void Sleep(int ms) { sp_sleep(ms); }
 
-    inline void Sleep(int ms) {
-#ifdef _WIN32
-        ::Sleep(ms);
-#else
-        usleep(static_cast<unsigned int>(ms * 1000));
-#endif
-    }
 } // namespace sp
 #endif // SPARROW_DATE_H_

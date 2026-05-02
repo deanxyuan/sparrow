@@ -84,4 +84,13 @@ int sp_format_time(const char *fmt, char out[32]) {
     }
     return n;
 }
+
+void sp_sleep(int ms) {
+#ifdef _WIN32
+    Sleep(ms);
+#else
+    usleep(ms * 1000);
+#endif
+}
+
 } // extern "C"
