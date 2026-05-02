@@ -7,6 +7,7 @@
 #ifndef SPARROW_SYNC_H_
 #define SPARROW_SYNC_H_
 
+#include <atomic>
 #include <condition_variable>
 #include <mutex>
 
@@ -59,21 +60,21 @@ private:
 
 class OnceFlag {
 public:
-    OnceFlag() : done_(false) {}
+    OnceFlag() {}
 
     template <typename F>
     void Do(F&& f) {
-        if (!done_) {
+        if (!done_.load(std::memory_order_acquire)) {
             std::lock_guard<std::mutex> lock(mutex_);
-            if (!done_) {
+            if (!done_.load(std::memory_order_relaxed)) {
                 f();
-                done_ = true;
+                done_.store(true, std::memory_order_release);
             }
         }
     }
 
 private:
-    bool done_;
+    std::atomic<bool> done_{false};
     std::mutex mutex_;
 };
 

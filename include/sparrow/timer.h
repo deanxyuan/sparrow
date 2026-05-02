@@ -8,6 +8,7 @@
 #define SPARROW_TIMER_H_
 
 #include <chrono>
+#include <cstdio>
 #include <string>
 
 namespace sparrow {

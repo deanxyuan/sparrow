@@ -5,6 +5,7 @@
 #ifndef SPARROW_URL_H_
 #define SPARROW_URL_H_
 
+#include <cstdlib>
 #include <map>
 #include <sstream>
 #include <string>
@@ -38,12 +39,11 @@ private:
 inline URL URL::Parse(const std::string& url_str) {
     URL url;
     const char* p = url_str.c_str();
-    const char* start = p;
 
     // Scheme
     const char* s = p;
     while (*s && *s != ':' && *s != '/') ++s;
-    if (*s == ':' && *(s + 1) == '/' && *(s + 2) == '/') {
+    if (*s == ':' && s[1] != '\0' && s[2] != '\0' && s[1] == '/' && s[2] == '/') {
         url.scheme_ = std::string(p, s - p);
         s += 3;  // skip "://"
     } else {

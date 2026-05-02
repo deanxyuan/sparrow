@@ -7,6 +7,7 @@
 #ifndef SPARROW_ARGS_H_
 #define SPARROW_ARGS_H_
 
+#include <cstdio>
 #include <functional>
 #include <sstream>
 #include <string>
@@ -18,6 +19,20 @@ class Args {
 public:
     Args(const std::string& description = "")
         : description_(description), help_flag_(false) {}
+
+    ~Args() {
+        for (auto& opt : options_) {
+            switch (opt.type) {
+                case Option::kInt:    delete opt.data.int_val;    break;
+                case Option::kDouble: delete opt.data.double_val; break;
+                case Option::kString: delete opt.data.str_val;   break;
+                case Option::kFlag:   delete opt.data.bool_val;  break;
+            }
+        }
+    }
+
+    Args(const Args&) = delete;
+    Args& operator=(const Args&) = delete;
 
     // Define a named option with type deduction and default value.
     // Supported types: int, double, std::string, bool (flag).

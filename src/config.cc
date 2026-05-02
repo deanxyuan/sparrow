@@ -23,8 +23,10 @@ static std::string TrimLine(const std::string& line) {
 }
 
 static std::string StripComment(const std::string& line) {
+    bool in_quote = false;
     for (size_t i = 0; i < line.size(); ++i) {
-        if (line[i] == ';' || line[i] == '#') return line.substr(0, i);
+        if (line[i] == '"' || line[i] == '\'') in_quote = !in_quote;
+        if (!in_quote && (line[i] == ';' || line[i] == '#')) return line.substr(0, i);
     }
     return line;
 }

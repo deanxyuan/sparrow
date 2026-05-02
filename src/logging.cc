@@ -16,6 +16,7 @@
 
 #include "sparrow/logging.h"
 
+#include <atomic>
 #include <stdio.h>
 #include <string.h>
 #include <time.h>
@@ -38,7 +39,7 @@ const char* LevelName(int level) {
     }
 }
 
-Level g_min_level = TRACE;
+std::atomic<int> g_min_level{TRACE};
 LogCallback g_callback = nullptr;
 void* g_callback_userdata = nullptr;
 std::mutex g_mutex;
@@ -72,13 +73,11 @@ std::string FormatTimestamp() {
 }  // namespace
 
 void SetLevel(Level min_level) {
-    std::lock_guard<std::mutex> lock(g_mutex);
-    g_min_level = min_level;
+    g_min_level.store(min_level, std::memory_order_release);
 }
 
 Level GetLevel() {
-    std::lock_guard<std::mutex> lock(g_mutex);
-    return g_min_level;
+    return static_cast<Level>(g_min_level.load(std::memory_order_acquire));
 }
 
 void SetCallback(LogCallback cb, void* userdata) {
@@ -88,7 +87,7 @@ void SetCallback(LogCallback cb, void* userdata) {
 }
 
 void WriteLog(Level level, const char* file, int line, const std::string& message) {
-    if (level < g_min_level) return;
+    if (level < g_min_level.load(std::memory_order_acquire)) return;
 
     std::string line_str = FormatTimestamp() + " [" + LevelName(level) + "] " +
                            message + " (" + file + ":" + std::to_string(line) + ")\n";

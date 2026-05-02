@@ -60,8 +60,9 @@ private:
 #endif
 
 #define SP_LOG(level) \
-    if (level < SPARROW_MIN_LOG_LEVEL) ; \
-    else ::sparrow::logging::LogStream(level, __FILE__, __LINE__)
+    for (bool _sp_log_cond_ = (level) >= SPARROW_MIN_LOG_LEVEL; \
+         _sp_log_cond_; _sp_log_cond_ = false) \
+        ::sparrow::logging::LogStream(level, __FILE__, __LINE__)
 
 #define SP_LOG_TRACE SP_LOG(::sparrow::logging::TRACE)
 #define SP_LOG_DEBUG SP_LOG(::sparrow::logging::DEBUG)

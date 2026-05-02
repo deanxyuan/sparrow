@@ -22,18 +22,11 @@
 #include <stdlib.h>
 #include <string.h>
 
-static unsigned char __hex_char_to_int(char c) {
-    int retval = 0;
-    if (c >= '0' && c <= '9') {
-        retval = c - '0';
-    } else if (c >= 'A' && c <= 'F') {
-        retval = c - 'A' + 10;
-    } else if (c >= 'a' && c <= 'f') {
-        retval = c - 'a' + 10;
-    } else {
-        abort();
-    }
-    return (unsigned char)retval;
+static int __hex_char_to_int(char c) {
+    if (c >= '0' && c <= '9') return c - '0';
+    if (c >= 'A' && c <= 'F') return c - 'A' + 10;
+    if (c >= 'a' && c <= 'f') return c - 'a' + 10;
+    return -1;
 }
 
 static void __hex_encode_byte(unsigned char input, char output[2], const char *alphabet) {
@@ -47,19 +40,13 @@ static void __hex_encode_byte(unsigned char input, char output[2], const char *a
     }
 }
 
-static char __hex_decode_byte(const char input[2]) {
-
-    const char *value = input;
-
-    int res = 0;
-
-    for (int i = 0; i < 2; i++) {
-        res <<= 4;
-        res += __hex_char_to_int(*value);
-        value++;
-    }
-
-    return (char)res;
+static int __hex_decode_byte(const char input[2], char* out) {
+    int hi = __hex_char_to_int(input[0]);
+    if (hi < 0) return -1;
+    int lo = __hex_char_to_int(input[1]);
+    if (lo < 0) return -1;
+    *out = static_cast<char>((hi << 4) | lo);
+    return 0;
 }
 
 static int __hex_encode_upper(const char *input, int input_size, char *output) {
@@ -210,7 +197,7 @@ int sp_hex_decode(const char *input, int input_size, char *output) {
     int i = 0, count = input_size / 2;
 
     while (i < count) {
-        output[i] = __hex_decode_byte(&input[i * 2]);
+        if (__hex_decode_byte(&input[i * 2], &output[i]) != 0) return -1;
         i++;
     }
 
