@@ -8,6 +8,9 @@
 #include <stdio.h>
 #include <string.h>
 #include <time.h>
+#ifdef _WIN32
+#include <sys/timeb.h>
+#endif
 #include <mutex>
 
 namespace sp {
@@ -54,7 +57,7 @@ std::string FormatTimestamp() {
     char buff[32];
     int n = static_cast<int>(strftime(buff, sizeof(buff), "%Y-%m-%d %H:%M:%S", &stm));
     int ms = static_cast<int>(ts.tv_nsec / 1000000);
-    n += snprintf(buff + n, sizeof(buff) - n, ".%03d", ms);
+    n += snprintf(buff + n, sizeof(buff) - static_cast<size_t>(n), ".%03d", ms);
     return std::string(buff, n);
 }
 

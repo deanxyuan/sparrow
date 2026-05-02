@@ -43,8 +43,8 @@ public:
 private:
     struct Option {
         std::string name;
-        enum Type { kInt, kDouble, kString, kFlag } type;
         std::string help;
+        enum Type { kInt, kDouble, kString, kFlag } type;
         union {
             int* int_val;
             double* double_val;

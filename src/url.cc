@@ -18,7 +18,7 @@ URL URL::Parse(const std::string& url_str) {
     const char* s = p;
     while (*s && *s != ':' && *s != '/') ++s;
     if (*s == ':' && s[1] != '\0' && s[2] != '\0' && s[1] == '/' && s[2] == '/') {
-        url.scheme_ = std::string(p, s - p);
+        url.scheme_ = std::string(p, static_cast<size_t>(s - p));
         s += 3;  // skip "://"
     } else {
         s = p;  // no scheme, start from beginning
@@ -27,7 +27,7 @@ URL URL::Parse(const std::string& url_str) {
     // Host (and port)
     const char* host_start = s;
     while (*s && *s != ':' && *s != '/' && *s != '?' && *s != '#') ++s;
-    url.host_ = std::string(host_start, s - host_start);
+    url.host_ = std::string(host_start, static_cast<size_t>(s - host_start));
 
     // Port
     if (*s == ':') {
@@ -44,7 +44,7 @@ URL URL::Parse(const std::string& url_str) {
     if (*s == '/') {
         const char* path_start = s;
         while (*s && *s != '?' && *s != '#') ++s;
-        url.path_ = std::string(path_start, s - path_start);
+        url.path_ = std::string(path_start, static_cast<size_t>(s - path_start));
     }
 
     // Query
@@ -52,7 +52,7 @@ URL URL::Parse(const std::string& url_str) {
         ++s;
         const char* q_start = s;
         while (*s && *s != '#') ++s;
-        url.query_ = std::string(q_start, s - q_start);
+        url.query_ = std::string(q_start, static_cast<size_t>(s - q_start));
     }
 
     // Fragment

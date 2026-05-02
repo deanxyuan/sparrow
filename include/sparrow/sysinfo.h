@@ -25,7 +25,7 @@ uint32_t GetPID();
 // Current thread ID (system-wide, cached after first call).
 uint32_t GetTID();
 
-// Cached thread ID — avoids syscall on repeated access.
+// Cached thread ID -- avoids syscall on repeated access.
 uint32_t GetCachedTID();
 
 // Number of logical CPU cores.

@@ -42,7 +42,7 @@ static int __hex_encode_upper(const char *input, int input_size, char *output) {
     int i = 0;
 
     while (i < input_size) {
-        __hex_encode_byte(input[i], &output[i * 2], "0123456789ABCDEF");
+        __hex_encode_byte(static_cast<unsigned char>(input[i]), &output[i * 2], "0123456789ABCDEF");
         i++;
     }
 
@@ -53,7 +53,7 @@ static int __hex_encode_lower(const char *input, int input_size, char *output) {
     int i = 0;
 
     while (i < input_size) {
-        __hex_encode_byte(input[i], &output[i * 2], "0123456789abcdef");
+        __hex_encode_byte(static_cast<unsigned char>(input[i]), &output[i * 2], "0123456789abcdef");
         i++;
     }
 
@@ -79,7 +79,7 @@ struct sp_buffer_t *sp_printf(const char *format, ...) {
 
     /* Allocate a new buffer, with space for the NUL terminator. */
     strp_buflen = static_cast<size_t>(ret) + 1;
-    struct sp_buffer_t *text = sp_buffer_alloc(strp_buflen);
+    struct sp_buffer_t *text = sp_buffer_alloc(static_cast<int>(strp_buflen));
 
     /* Print to the buffer. */
     va_start(args, format);
@@ -144,8 +144,8 @@ int sp_string_trim(const char *input, int input_size, char *output) {
         }
     }
 
-    int copy_bytes = last - first + 1;
-    memcpy(output, first, copy_bytes);
+    int copy_bytes = static_cast<int>(last - first + 1);
+    memcpy(output, first, static_cast<size_t>(copy_bytes));
     return copy_bytes;
 }
 

@@ -46,7 +46,7 @@ void sp_steady_clock(struct sp_time_sepc_t *ts) {
     LONGLONG diff = performance_count.QuadPart - g_start_time.QuadPart;
     double value = (double)diff * g_time_scale;
     ts->tv_sec = (int64_t)value;
-    ts->tv_nsec = (int32_t)((value - (double)tv_sec) * 1e9);
+    ts->tv_nsec = (int32_t)((value - (double)ts->tv_sec) * 1e9);
 }
 #else
 void sp_time_init() {}
@@ -78,16 +78,16 @@ int sp_format_time(const char *fmt, char out[32]) {
     // "%F %T" 2020-05-10 01:43:06
     char buff[64] = {0};
 
-    int n = (int)strftime(buff, sizeof(buff), fmt, &stm);
+    int n = static_cast<int>(strftime(buff, sizeof(buff), fmt, &stm));
     if (n > 0 && n < 32) {
-        memcpy(out, buff, n + 1);
+        memcpy(out, buff, static_cast<size_t>(n + 1));
     }
     return n;
 }
 
 void sp_sleep(int ms) {
 #ifdef _WIN32
-    Sleep(ms);
+    Sleep(static_cast<DWORD>(ms));
 #else
     usleep(ms * 1000);
 #endif

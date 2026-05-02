@@ -6,7 +6,7 @@
 #ifndef SPARROW_SPARROW_H_
 #define SPARROW_SPARROW_H_
 
-// Umbrella header — include this to get all sparrow modules.
+// Umbrella header -- include this to get all sparrow modules.
 
 #include "sparrow/args.h"
 #include "sparrow/base64.h"

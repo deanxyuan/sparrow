@@ -12,7 +12,7 @@ extern "C" {
 
 struct sp_buffer_t {
     int length;
-    char data[];
+    char data[1];
 };
 
 struct sp_buffer_t *sp_buffer_alloc(int len);

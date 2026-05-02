@@ -15,9 +15,9 @@ static const char kUrlEncodeTable[] =
     "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
 
 static unsigned char DecodeChar(char c) {
-    if (c >= 'A' && c <= 'Z') return c - 'A';
-    if (c >= 'a' && c <= 'z') return c - 'a' + 26;
-    if (c >= '0' && c <= '9') return c - '0' + 52;
+    if (c >= 'A' && c <= 'Z') return static_cast<unsigned char>(c - 'A');
+    if (c >= 'a' && c <= 'z') return static_cast<unsigned char>(c - 'a' + 26);
+    if (c >= '0' && c <= '9') return static_cast<unsigned char>(c - '0' + 52);
     if (c == '+' || c == '-') return 62;
     if (c == '/' || c == '_') return 63;
     if (c == '=') return 0;  // padding

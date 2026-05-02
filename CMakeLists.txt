@@ -118,7 +118,10 @@ target_compile_definitions(sparrow
         SPARROW_VERSION="${SPARROW_VERSION}"
 )
 
-target_compile_options(sparrow PRIVATE -Wall -g)
+target_compile_options(sparrow PRIVATE
+    $<$<NOT:$<CXX_COMPILER_ID:MSVC>>:-Wall -g>
+    $<$<CXX_COMPILER_ID:MSVC>:/utf-8>
+)
 
 # ============================================================================
 # Install

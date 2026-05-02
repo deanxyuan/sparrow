@@ -95,16 +95,17 @@ std::string GetProcessDirectory() {
 
 std::string GetHomeDirectory() {
 #ifdef _WIN32
-    const char* home = getenv("USERPROFILE");
-    if (!home) {
-        const char* drive = getenv("HOMEDRIVE");
-        const char* path  = getenv("HOMEPATH");
-        if (drive && path) {
-            static std::string combined = std::string(drive) + path;
-            return combined;
-        }
+    char buf[260];
+    DWORD len = GetEnvironmentVariableA("USERPROFILE", buf, sizeof(buf));
+    if (len > 0 && len < sizeof(buf)) return std::string(buf, len);
+    char drive[16];
+    char path[260];
+    DWORD dlen = GetEnvironmentVariableA("HOMEDRIVE", drive, sizeof(drive));
+    DWORD plen = GetEnvironmentVariableA("HOMEPATH", path, sizeof(path));
+    if (dlen > 0 && dlen < sizeof(drive) && plen > 0 && plen < sizeof(path)) {
+        return std::string(drive) + path;
     }
-    return home ? std::string(home) : std::string();
+    return std::string();
 #else
     const char* home = getenv("HOME");
     if (home) return std::string(home);

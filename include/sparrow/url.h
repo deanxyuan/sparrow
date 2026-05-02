@@ -28,10 +28,10 @@ public:
 private:
     std::string scheme_;
     std::string host_;
-    int port_ = 0;
     std::string path_;
     std::string query_;
     std::string fragment_;
+    int port_ = 0;
 };
 
 std::string UrlEncode(const std::string& input);

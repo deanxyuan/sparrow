@@ -27,6 +27,9 @@ public:
         : level_(level), file_(file), line_(line) {}
     ~LogStream() { WriteLog(level_, file_, line_, ss_.str()); }
 
+    LogStream(const LogStream&) = delete;
+    LogStream& operator=(const LogStream&) = delete;
+
     template <typename T>
     LogStream& operator<<(const T& value) {
         ss_ << value;
@@ -34,10 +37,10 @@ public:
     }
 
 private:
-    Level level_;
-    const char* file_;
-    int line_;
     std::stringstream ss_;
+    const char* file_;
+    Level level_;
+    int line_;
 };
 
 }  // namespace logging

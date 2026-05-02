@@ -102,7 +102,7 @@ bool Args::Parse(int argc, char* argv[]) {
                         case Option::kString:
                             *opt.data.str_val = val;
                             break;
-                        default:
+                        case Option::kFlag:
                             break;
                     }
                     matched = true;
@@ -122,7 +122,7 @@ bool Args::Parse(int argc, char* argv[]) {
                         case Option::kString:
                             *opt.data.str_val = val;
                             break;
-                        default:
+                        case Option::kFlag:
                             break;
                     }
                     matched = true;
