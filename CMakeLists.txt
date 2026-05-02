@@ -65,6 +65,8 @@ PRIVATE
 
 target_sources(sparrow PRIVATE
     ${PROJECT_SOURCE_DIR}/src/logging.cc
+    ${PROJECT_SOURCE_DIR}/src/config.cc
+    ${PROJECT_SOURCE_DIR}/src/uuid.cc
 )
 
 if(WIN32)
