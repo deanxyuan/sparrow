@@ -1,5 +1,12 @@
 cmake_minimum_required(VERSION 3.13)
-project(sparrow VERSION 1.0.0 LANGUAGES C CXX)
+
+file(STRINGS "${CMAKE_SOURCE_DIR}/VERSION" SPARROW_VERSION LIMIT_COUNT 1)
+string(REGEX MATCH "^([0-9]+)\\.([0-9]+)\\.([0-9]+)" _ "${SPARROW_VERSION}")
+set(SPARROW_VERSION_MAJOR "${CMAKE_MATCH_1}")
+set(SPARROW_VERSION_MINOR "${CMAKE_MATCH_2}")
+set(SPARROW_VERSION_PATCH "${CMAKE_MATCH_3}")
+
+project(sparrow VERSION ${SPARROW_VERSION} LANGUAGES C CXX)
 
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_STANDARD_REQUIRED OFF)
@@ -99,6 +106,14 @@ if(ENABLE_COMPRESSION)
     target_link_libraries(sparrow PUBLIC ZLIB::ZLIB)
     target_compile_definitions(sparrow PRIVATE SPARROW_HAS_COMPRESSION=1)
 endif()
+
+target_compile_definitions(sparrow
+    PRIVATE
+        SPARROW_VERSION_MAJOR=${SPARROW_VERSION_MAJOR}
+        SPARROW_VERSION_MINOR=${SPARROW_VERSION_MINOR}
+        SPARROW_VERSION_PATCH=${SPARROW_VERSION_PATCH}
+        SPARROW_VERSION="${SPARROW_VERSION}"
+)
 
 target_compile_options(sparrow PRIVATE -Wall -g)
 
