@@ -14,6 +14,12 @@
 // limitations under the License.
 //
 
+#ifndef _WIN32
+#ifndef _XOPEN_SOURCE
+#define _XOPEN_SOURCE 700
+#endif
+#endif
+
 #include "sparrow/impl/file.h"
 #include <stdio.h>
 
@@ -270,7 +276,7 @@ int64_t spf_size(sp_handle_t fd) {
 
 int spf_truncate(sp_handle_t fd, int64_t size) { return ftruncate(fd, size); }
 
-int64_t spf_size(const char *p) {
+int64_t sp_file_size(const char *p) {
     struct stat path_stat;
     if (stat(p, &path_stat) != 0) {
         return -1;

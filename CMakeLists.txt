@@ -16,13 +16,10 @@ option(BUILD_SHARED_LIBRARY "Build sparrow shared library" ON)
 include(TestBigEndian)
 test_big_endian(IsBigEndian)
 
+aux_source_directory(${PROJECT_SOURCE_DIR}/src SP_ROOT_SRC)
 aux_source_directory(${PROJECT_SOURCE_DIR}/src/base64 SP_BASE64_SRC)
-aux_source_directory(${PROJECT_SOURCE_DIR}/src/date SP_DATE_SRC)
 aux_source_directory(${PROJECT_SOURCE_DIR}/src/hash SP_HASH_SRC)
 aux_source_directory(${PROJECT_SOURCE_DIR}/src/os SP_OS_SRC)
-aux_source_directory(${PROJECT_SOURCE_DIR}/src/json SP_JSON_SRC)
-aux_source_directory(${PROJECT_SOURCE_DIR}/src/sha SP_SHA_SRC)
-aux_source_directory(${PROJECT_SOURCE_DIR}/src/strings SP_STRINGS_SRC)
 
 if(BUILD_SHARED_LIBRARY)
     add_library(sparrow SHARED "")
@@ -32,13 +29,10 @@ endif()
 
 target_sources(sparrow
 PRIVATE
+    ${SP_ROOT_SRC}
     ${SP_BASE64_SRC}
-    ${SP_DATE_SRC}
     ${SP_HASH_SRC}
     ${SP_OS_SRC}
-    ${SP_JSON_SRC}
-    ${SP_SHA_SRC}
-    ${SP_STRINGS_SRC}
 )
 
 target_include_directories(sparrow

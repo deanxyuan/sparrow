@@ -31,22 +31,16 @@
 
 namespace sparrow {
 
-// If an encoding error occurs, a empty string is returned.
-template <typename... ARGS>
-inline std::string printf(const char *format, ARGS... args) {
-    return FlexibleArrayHelper(::sp_printf(format, std::forward<ARGS>(args)...));
-}
-
 namespace internal {
 template <typename T>
 inline void __printf(std::stringstream &ss, const char *format, const T &value) {
-    ss << ::sparrow::printf(format, value);
+    ss << FlexibleArrayHelper(::sp_printf(format, value)).to_string();
 }
 
 template <>
 inline void __printf<std::string>(std::stringstream &ss, const char *format,
                                   const std::string &value) {
-    ss << ::sparrow::printf(format, value.c_str());
+    ss << FlexibleArrayHelper(::sp_printf(format, value.c_str())).to_string();
 }
 
 template <typename T, typename... ARGS>
@@ -102,6 +96,11 @@ inline std::string Asprintf(const char *format, ARGS... args) {
     std::stringstream ss;
     internal::__printf(ss, format, std::forward<ARGS>(args)...);
     return ss.str();
+}
+
+template <typename... ARGS>
+inline std::string printf(const char *format, ARGS... args) {
+    return Asprintf(format, std::forward<ARGS>(args)...);
 }
 
 /*---- format ----*/

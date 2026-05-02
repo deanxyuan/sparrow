@@ -1813,7 +1813,7 @@ CJSON_PUBLIC(cJSON *) cJSON_AddNullToObject(cJSON *const object, const char *con
 }
 
 CJSON_PUBLIC(cJSON *) cJSON_AddTrueToObject(cJSON *const object, const char *const name) {
-    cJSON *true_item = cJSON_CreateBooleanean(1);
+    cJSON *true_item = cJSON_CreateBoolean(1);
     if (add_item_to_object(object, name, true_item, &global_hooks, false)) {
         return true_item;
     }
@@ -1823,7 +1823,7 @@ CJSON_PUBLIC(cJSON *) cJSON_AddTrueToObject(cJSON *const object, const char *con
 }
 
 CJSON_PUBLIC(cJSON *) cJSON_AddFalseToObject(cJSON *const object, const char *const name) {
-    cJSON *false_item = cJSON_CreateBooleanean(0);
+    cJSON *false_item = cJSON_CreateBoolean(0);
     if (add_item_to_object(object, name, false_item, &global_hooks, false)) {
         return false_item;
     }
@@ -2080,7 +2080,7 @@ CJSON_PUBLIC(cJSON *) cJSON_CreateNull(void) {
     return item;
 }
 
-CJSON_PUBLIC(cJSON *) cJSON_CreateBooleanean(cJSON_bool boolean) {
+CJSON_PUBLIC(cJSON *) cJSON_CreateBoolean(cJSON_bool boolean) {
     cJSON *item = cJSON_New_Item(&global_hooks);
     if (item) {
         item->type = cJSON_Boolean;
