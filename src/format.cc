@@ -149,11 +149,12 @@ int sp_string_trim(const char *input, int input_size, char *output) {
     return copy_bytes;
 }
 
-#ifdef __GNUC__
-#define STRTOKEN strtok_r
-#else
-#define STRTOKEN strtok_s
-#endif
+static int is_delimiter(char c, const char *delimiters) {
+    for (const char *d = delimiters; *d != '\0'; ++d) {
+        if (c == *d) return 1;
+    }
+    return 0;
+}
 
 int sp_string_split(const char *target, const char *delimiters,
                     void (*callback)(const char *str, void *usr), void *usr) {
@@ -163,14 +164,32 @@ int sp_string_split(const char *target, const char *delimiters,
     }
 
     int count = 0;
-    const char *input = target;
-    char *next = NULL, *token = NULL;
+    const char *p = target;
+    const char *start = NULL;
 
-    token = STRTOKEN((char *)input, delimiters, &next);
-    while (token != NULL) {
-        count++;
-        callback(token, usr);
-        token = STRTOKEN(NULL, delimiters, &next);
+    for (;;) {
+        if (*p == '\0' || is_delimiter(*p, delimiters)) {
+            if (start != NULL) {
+                // Copy token to stack buffer for null-termination.
+                size_t toklen = (size_t)(p - start);
+                char tokbuf[256];
+                char *buf = tokbuf;
+                if (toklen >= sizeof(tokbuf)) {
+                    buf = (char *)malloc(toklen + 1);
+                    if (!buf) break;
+                }
+                memcpy(buf, start, toklen);
+                buf[toklen] = '\0';
+                count++;
+                callback(buf, usr);
+                if (buf != tokbuf) free(buf);
+                start = NULL;
+            }
+            if (*p == '\0') break;
+        } else if (start == NULL) {
+            start = p;
+        }
+        ++p;
     }
 
     return count;
