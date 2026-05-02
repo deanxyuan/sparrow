@@ -1,5 +1,5 @@
 /*
-  Copyright (c) 2009-2017 Dave Gamble and cJSON contributors
+  Copyright (c) 2009-2017 Dave Gamble and sp_json_t contributors
 
   Permission is hereby granted, free of charge, to any person obtaining a copy
   of this software and associated documentation files (the "Software"), to deal
@@ -20,7 +20,7 @@
   THE SOFTWARE.
 */
 
-/* cJSON */
+/* sp_json_t */
 /* JSON parser in C. */
 #include "sparrow/c/json.h"
 
@@ -37,12 +37,12 @@
 #ifdef true
 #undef true
 #endif
-#define true ((cJSON_bool)1)
+#define true ((sp_json_bool_t)1)
 
 #ifdef false
 #undef false
 #endif
-#define false ((cJSON_bool)0)
+#define false ((sp_json_bool_t)0)
 
 /* define isnan and isinf for ANSI C, if in C99 or above, isnan and isinf has been defined in math.h
  */
@@ -67,28 +67,28 @@ typedef struct {
 } error;
 static error global_error = {NULL, 0};
 
-CJSON_PUBLIC(const char *) cJSON_GetErrorPtr(void) {
+SP_JSON_API(const char *) sp_json_error_ptr(void) {
     return (const char *)(global_error.json + global_error.position);
 }
 
-CJSON_PUBLIC(char *) cJSON_GetStringValue(const cJSON *const item) {
-    if (!cJSON_IsString(item)) {
+SP_JSON_API(char *) sp_json_string_value(const sp_json_t *const item) {
+    if (!sp_json_is_string(item)) {
         return NULL;
     }
 
     return item->valuestring;
 }
 
-CJSON_PUBLIC(double) cJSON_GetNumberValue(const cJSON *const item) {
-    if (!cJSON_IsNumber(item)) {
+SP_JSON_API(double) sp_json_number_value(const sp_json_t *const item) {
+    if (!sp_json_is_number(item)) {
         return (double)NAN;
     }
 
     return item->valuedouble;
 }
 
-CJSON_PUBLIC(long long) cJSON_GetIntegerValue(const cJSON *const item) {
-    if (!cJSON_IsInteger(item)) {
+SP_JSON_API(long long) sp_json_int_value(const sp_json_t *const item) {
+    if (!sp_json_is_int(item)) {
         return 0;
     }
 
@@ -96,13 +96,13 @@ CJSON_PUBLIC(long long) cJSON_GetIntegerValue(const cJSON *const item) {
 }
 
 /* This is a safeguard to prevent copy-pasters from using incompatible C and header files */
-#if (CJSON_VERSION_MAJOR != 1) || (CJSON_VERSION_MINOR != 7) || (CJSON_VERSION_PATCH != 15)
-#error cJSON.h and cJSON.c have different versions. Make sure that both have the same.
+#if (SP_JSON_VERSION_MAJOR != 1) || (SP_JSON_VERSION_MINOR != 7) || (SP_JSON_VERSION_PATCH != 15)
+#error sp_json_t.h and sp_json_t.c have different versions. Make sure that both have the same.
 #endif
 
-CJSON_PUBLIC(const char *) cJSON_Version(void) {
+SP_JSON_API(const char *) sp_json_version(void) {
     static char version[15];
-    sprintf(version, "%i.%i.%i", CJSON_VERSION_MAJOR, CJSON_VERSION_MINOR, CJSON_VERSION_PATCH);
+    sprintf(version, "%i.%i.%i", SP_JSON_VERSION_MAJOR, SP_JSON_VERSION_MINOR, SP_JSON_VERSION_PATCH);
 
     return version;
 }
@@ -126,11 +126,11 @@ static int case_insensitive_strcmp(const unsigned char *string1, const unsigned 
     return tolower(*string1) - tolower(*string2);
 }
 
-typedef struct internal_hooks {
+typedef struct sp_json_hooks_impl_t {
     void *(*allocate)(size_t size);
     void (*deallocate)(void *pointer);
     void *(*reallocate)(void *pointer, size_t size);
-} internal_hooks;
+} sp_json_hooks_impl_t;
 
 #if defined(_MSC_VER)
 /* work around MSVC error C2322: '...' address of dllimport '...' is not static */
@@ -146,9 +146,9 @@ static void *internal_realloc(void *pointer, size_t size) { return realloc(point
 /* strlen of character literals resolved at compile time */
 #define static_strlen(string_literal) (sizeof(string_literal) - sizeof(""))
 
-static internal_hooks global_hooks = {internal_malloc, internal_free, internal_realloc};
+static sp_json_hooks_impl_t global_hooks = {internal_malloc, internal_free, internal_realloc};
 
-static unsigned char *cJSON_strdup(const unsigned char *string, const internal_hooks *const hooks) {
+static unsigned char *sp_json_strdup(const unsigned char *string, const sp_json_hooks_impl_t *const hooks) {
     size_t length = 0;
     unsigned char *copy = NULL;
 
@@ -166,7 +166,7 @@ static unsigned char *cJSON_strdup(const unsigned char *string, const internal_h
     return copy;
 }
 
-CJSON_PUBLIC(void) cJSON_InitHooks(cJSON_Hooks *hooks) {
+SP_JSON_API(void) sp_json_init_hooks(sp_json_hooks_t *hooks) {
     if (hooks == NULL) {
         /* Reset hooks */
         global_hooks.allocate = malloc;
@@ -193,27 +193,27 @@ CJSON_PUBLIC(void) cJSON_InitHooks(cJSON_Hooks *hooks) {
 }
 
 /* Internal constructor. */
-static cJSON *cJSON_New_Item(const internal_hooks *const hooks) {
-    cJSON *node = (cJSON *)hooks->allocate(sizeof(cJSON));
+static sp_json_t *sp_json_new_item(const sp_json_hooks_impl_t *const hooks) {
+    sp_json_t *node = (sp_json_t *)hooks->allocate(sizeof(sp_json_t));
     if (node) {
-        memset(node, '\0', sizeof(cJSON));
+        memset(node, '\0', sizeof(sp_json_t));
     }
 
     return node;
 }
 
-/* Delete a cJSON structure. */
-CJSON_PUBLIC(void) cJSON_Delete(cJSON *item) {
-    cJSON *next = NULL;
+/* Delete a sp_json_t structure. */
+SP_JSON_API(void) sp_json_delete(sp_json_t *item) {
+    sp_json_t *next = NULL;
     while (item != NULL) {
         next = item->next;
-        if (!(item->type & cJSON_IsReference) && (item->child != NULL)) {
-            cJSON_Delete(item->child);
+        if (!(item->type & SP_JSON_IS_REF) && (item->child != NULL)) {
+            sp_json_delete(item->child);
         }
-        if (!(item->type & cJSON_IsReference) && (item->valuestring != NULL)) {
+        if (!(item->type & SP_JSON_IS_REF) && (item->valuestring != NULL)) {
             global_hooks.deallocate(item->valuestring);
         }
-        if (!(item->type & cJSON_StringIsConst) && (item->string != NULL)) {
+        if (!(item->type & SP_JSON_STRING_IS_CONST) && (item->string != NULL)) {
             global_hooks.deallocate(item->string);
         }
         global_hooks.deallocate(item);
@@ -229,8 +229,8 @@ typedef struct {
     size_t length;
     size_t offset;
     size_t depth; /* How deeply nested (in arrays/objects) is the input at the current offset. */
-    internal_hooks hooks;
-} parse_buffer;
+    sp_json_hooks_impl_t hooks;
+} sp_parse_buf_t;
 
 /* check if the given size is left to read in a given parse buffer (starting with 1) */
 #define can_read(buffer, size) ((buffer != NULL) && (((buffer)->offset + size) <= (buffer)->length))
@@ -242,7 +242,7 @@ typedef struct {
 #define buffer_at_offset(buffer) ((buffer)->content + (buffer)->offset)
 
 /* Parse the input text to generate a number, and populate the result into item. */
-static cJSON_bool parse_number(cJSON *const item, parse_buffer *const input_buffer) {
+static sp_json_bool_t parse_number(sp_json_t *const item, sp_parse_buf_t *const input_buffer) {
 
     unsigned char *after_end = NULL;
     unsigned char number_c_string[64];
@@ -295,11 +295,11 @@ loop_end:
     if (find_number_dot == 1 || find_number_e == 1) {
         item->valuedouble = strtod((const char *)number_c_string, (char **)&after_end);
         item->valueint = 0;
-        item->type = cJSON_Number;
+        item->type = SP_JSON_NUMBER;
     } else {
         item->valueint = strtoll((const char *)number_c_string, (char **)&after_end, 10);
         item->valuedouble = 0;
-        item->type = cJSON_Integer;
+        item->type = SP_JSON_INT;
     }
 
     if (number_c_string == after_end) {
@@ -310,23 +310,23 @@ loop_end:
     return true;
 }
 
-CJSON_PUBLIC(char *) cJSON_SetValuestring(cJSON *object, const char *valuestring) {
+SP_JSON_API(char *) sp_json_set_valuestring(sp_json_t *object, const char *valuestring) {
     char *copy = NULL;
-    /* if object's type is not cJSON_String or is cJSON_IsReference, it should not set valuestring
+    /* if object's type is not SP_JSON_STRING or is SP_JSON_IS_REF, it should not set valuestring
      */
-    if (!(object->type & cJSON_String) || (object->type & cJSON_IsReference)) {
+    if (!(object->type & SP_JSON_STRING) || (object->type & SP_JSON_IS_REF)) {
         return NULL;
     }
     if (strlen(valuestring) <= strlen(object->valuestring)) {
         strcpy(object->valuestring, valuestring);
         return object->valuestring;
     }
-    copy = (char *)cJSON_strdup((const unsigned char *)valuestring, &global_hooks);
+    copy = (char *)sp_json_strdup((const unsigned char *)valuestring, &global_hooks);
     if (copy == NULL) {
         return NULL;
     }
     if (object->valuestring != NULL) {
-        cJSON_free(object->valuestring);
+        sp_json_free(object->valuestring);
     }
     object->valuestring = copy;
 
@@ -338,13 +338,13 @@ typedef struct {
     size_t length;
     size_t offset;
     size_t depth; /* current nesting depth (for formatted printing) */
-    cJSON_bool noalloc;
-    cJSON_bool format; /* is this print a formatted print */
-    internal_hooks hooks;
-} printbuffer;
+    sp_json_bool_t noalloc;
+    sp_json_bool_t format; /* is this print a formatted print */
+    sp_json_hooks_impl_t hooks;
+} sp_print_buf_t;
 
-/* realloc printbuffer if necessary to have at least "needed" bytes more */
-static unsigned char *ensure(printbuffer *const p, size_t needed) {
+/* realloc sp_print_buf_t if necessary to have at least "needed" bytes more */
+static unsigned char *ensure(sp_print_buf_t *const p, size_t needed) {
     unsigned char *newbuffer = NULL;
     size_t newsize = 0;
 
@@ -413,8 +413,8 @@ static unsigned char *ensure(printbuffer *const p, size_t needed) {
     return newbuffer + p->offset;
 }
 
-/* calculate the new length of the string in a printbuffer and update the offset */
-static void update_offset(printbuffer *const buffer) {
+/* calculate the new length of the string in a sp_print_buf_t and update the offset */
+static void update_offset(sp_print_buf_t *const buffer) {
     const unsigned char *buffer_pointer = NULL;
     if ((buffer == NULL) || (buffer->buffer == NULL)) {
         return;
@@ -425,13 +425,13 @@ static void update_offset(printbuffer *const buffer) {
 }
 
 /* securely comparison of floating-point variables */
-static cJSON_bool compare_double(double a, double b) {
+static sp_json_bool_t compare_double(double a, double b) {
     double maxVal = fabs(a) > fabs(b) ? fabs(a) : fabs(b);
     return (fabs(a - b) <= maxVal * DBL_EPSILON);
 }
 
 /* Render the integer nicely from the given item into a string. */
-static cJSON_bool print_integer(const cJSON *const item, printbuffer *const output_buffer) {
+static sp_json_bool_t print_integer(const sp_json_t *const item, sp_print_buf_t *const output_buffer) {
     unsigned char *output_pointer = NULL;
     int length = 0;
     int i = 0;
@@ -464,7 +464,7 @@ static cJSON_bool print_integer(const cJSON *const item, printbuffer *const outp
 }
 
 /* Render the number nicely from the given item into a string. */
-static cJSON_bool print_number(const cJSON *const item, printbuffer *const output_buffer) {
+static sp_json_bool_t print_number(const sp_json_t *const item, sp_print_buf_t *const output_buffer) {
     unsigned char *output_pointer = NULL;
     double d = item->valuedouble;
     int length = 0;
@@ -656,7 +656,7 @@ fail:
 }
 
 /* Parse the input text into an unescaped cinput, and populate item. */
-static cJSON_bool parse_string(cJSON *const item, parse_buffer *const input_buffer) {
+static sp_json_bool_t parse_string(sp_json_t *const item, sp_parse_buf_t *const input_buffer) {
     const unsigned char *input_pointer = buffer_at_offset(input_buffer) + 1;
     const unsigned char *input_end = buffer_at_offset(input_buffer) + 1;
     unsigned char *output_pointer = NULL;
@@ -751,7 +751,7 @@ static cJSON_bool parse_string(cJSON *const item, parse_buffer *const input_buff
     /* zero terminate the output */
     *output_pointer = '\0';
 
-    item->type = cJSON_String;
+    item->type = SP_JSON_STRING;
     item->valuestring = (char *)output;
 
     input_buffer->offset = (size_t)(input_end - input_buffer->content);
@@ -772,8 +772,8 @@ fail:
 }
 
 /* Render the cstring provided to an escaped version that can be printed. */
-static cJSON_bool print_string_ptr(const unsigned char *const input,
-                                   printbuffer *const output_buffer) {
+static sp_json_bool_t print_string_ptr(const unsigned char *const input,
+                                   sp_print_buf_t *const output_buffer) {
     const unsigned char *input_pointer = NULL;
     unsigned char *output = NULL;
     unsigned char *output_pointer = NULL;
@@ -881,20 +881,20 @@ static cJSON_bool print_string_ptr(const unsigned char *const input,
 }
 
 /* Invoke print_string_ptr (which is useful) on an item. */
-static cJSON_bool print_string(const cJSON *const item, printbuffer *const p) {
+static sp_json_bool_t print_string(const sp_json_t *const item, sp_print_buf_t *const p) {
     return print_string_ptr((unsigned char *)item->valuestring, p);
 }
 
 /* Predeclare these prototypes. */
-static cJSON_bool parse_value(cJSON *const item, parse_buffer *const input_buffer);
-static cJSON_bool print_value(const cJSON *const item, printbuffer *const output_buffer);
-static cJSON_bool parse_array(cJSON *const item, parse_buffer *const input_buffer);
-static cJSON_bool print_array(const cJSON *const item, printbuffer *const output_buffer);
-static cJSON_bool parse_object(cJSON *const item, parse_buffer *const input_buffer);
-static cJSON_bool print_object(const cJSON *const item, printbuffer *const output_buffer);
+static sp_json_bool_t parse_value(sp_json_t *const item, sp_parse_buf_t *const input_buffer);
+static sp_json_bool_t print_value(const sp_json_t *const item, sp_print_buf_t *const output_buffer);
+static sp_json_bool_t parse_array(sp_json_t *const item, sp_parse_buf_t *const input_buffer);
+static sp_json_bool_t print_array(const sp_json_t *const item, sp_print_buf_t *const output_buffer);
+static sp_json_bool_t parse_object(sp_json_t *const item, sp_parse_buf_t *const input_buffer);
+static sp_json_bool_t print_object(const sp_json_t *const item, sp_print_buf_t *const output_buffer);
 
 /* Utility to jump whitespace and cr/lf */
-static parse_buffer *buffer_skip_whitespace(parse_buffer *const buffer) {
+static sp_parse_buf_t *buffer_skip_whitespace(sp_parse_buf_t *const buffer) {
     if ((buffer == NULL) || (buffer->content == NULL)) {
         return NULL;
     }
@@ -915,7 +915,7 @@ static parse_buffer *buffer_skip_whitespace(parse_buffer *const buffer) {
 }
 
 /* skip the UTF-8 BOM (byte order mark) if it is at the beginning of a buffer */
-static parse_buffer *skip_utf8_bom(parse_buffer *const buffer) {
+static sp_parse_buf_t *skip_utf8_bom(sp_parse_buf_t *const buffer) {
     if ((buffer == NULL) || (buffer->content == NULL) || (buffer->offset != 0)) {
         return NULL;
     }
@@ -928,9 +928,9 @@ static parse_buffer *skip_utf8_bom(parse_buffer *const buffer) {
     return buffer;
 }
 
-CJSON_PUBLIC(cJSON *)
-cJSON_ParseWithOpts(const char *value, const char **return_parse_end,
-                    cJSON_bool require_null_terminated) {
+SP_JSON_API(sp_json_t *)
+sp_json_parse_opts(const char *value, const char **return_parse_end,
+                    sp_json_bool_t require_null_terminated) {
     size_t buffer_length;
 
     if (NULL == value) {
@@ -940,16 +940,16 @@ cJSON_ParseWithOpts(const char *value, const char **return_parse_end,
     /* Adding null character size due to require_null_terminated. */
     buffer_length = strlen(value) + sizeof("");
 
-    return cJSON_ParseWithLengthOpts(value, buffer_length, return_parse_end,
+    return sp_json_parse_length_opts(value, buffer_length, return_parse_end,
                                      require_null_terminated);
 }
 
 /* Parse an object - create a new root, and populate. */
-CJSON_PUBLIC(cJSON *)
-cJSON_ParseWithLengthOpts(const char *value, size_t buffer_length, const char **return_parse_end,
-                          cJSON_bool require_null_terminated) {
-    parse_buffer buffer = {0, 0, 0, 0, {0, 0, 0}};
-    cJSON *item = NULL;
+SP_JSON_API(sp_json_t *)
+sp_json_parse_length_opts(const char *value, size_t buffer_length, const char **return_parse_end,
+                          sp_json_bool_t require_null_terminated) {
+    sp_parse_buf_t buffer = {0, 0, 0, 0, {0, 0, 0}};
+    sp_json_t *item = NULL;
 
     /* reset error position */
     global_error.json = NULL;
@@ -964,7 +964,7 @@ cJSON_ParseWithLengthOpts(const char *value, size_t buffer_length, const char **
     buffer.offset = 0;
     buffer.hooks = global_hooks;
 
-    item = cJSON_New_Item(&global_hooks);
+    item = sp_json_new_item(&global_hooks);
     if (item == NULL) /* memory fail */
     {
         goto fail;
@@ -991,7 +991,7 @@ cJSON_ParseWithLengthOpts(const char *value, size_t buffer_length, const char **
 
 fail:
     if (item != NULL) {
-        cJSON_Delete(item);
+        sp_json_delete(item);
     }
 
     if (value != NULL) {
@@ -1015,19 +1015,19 @@ fail:
     return NULL;
 }
 
-/* Default options for cJSON_Parse */
-CJSON_PUBLIC(cJSON *) cJSON_Parse(const char *value) { return cJSON_ParseWithOpts(value, 0, 0); }
+/* Default options for sp_json_parse */
+SP_JSON_API(sp_json_t *) sp_json_parse(const char *value) { return sp_json_parse_opts(value, 0, 0); }
 
-CJSON_PUBLIC(cJSON *) cJSON_ParseWithLength(const char *value, size_t buffer_length) {
-    return cJSON_ParseWithLengthOpts(value, buffer_length, 0, 0);
+SP_JSON_API(sp_json_t *) sp_json_parse_length(const char *value, size_t buffer_length) {
+    return sp_json_parse_length_opts(value, buffer_length, 0, 0);
 }
 
 #define cjson_min(a, b) (((a) < (b)) ? (a) : (b))
 
-static unsigned char *print(const cJSON *const item, cJSON_bool format,
-                            const internal_hooks *const hooks) {
+static unsigned char *print(const sp_json_t *const item, sp_json_bool_t format,
+                            const sp_json_hooks_impl_t *const hooks) {
     static const size_t default_buffer_size = 256;
-    printbuffer buffer[1];
+    sp_print_buf_t buffer[1];
     unsigned char *printed = NULL;
 
     memset(buffer, 0, sizeof(buffer));
@@ -1081,17 +1081,17 @@ fail:
     return NULL;
 }
 
-/* Render a cJSON item/entity/structure to text. */
-CJSON_PUBLIC(char *) cJSON_Print(const cJSON *item) {
+/* Render a sp_json_t item/entity/structure to text. */
+SP_JSON_API(char *) sp_json_print(const sp_json_t *item) {
     return (char *)print(item, true, &global_hooks);
 }
 
-CJSON_PUBLIC(char *) cJSON_PrintUnformatted(const cJSON *item) {
+SP_JSON_API(char *) sp_json_print_unformatted(const sp_json_t *item) {
     return (char *)print(item, false, &global_hooks);
 }
 
-CJSON_PUBLIC(char *) cJSON_PrintBuffered(const cJSON *item, int prebuffer, cJSON_bool fmt) {
-    printbuffer p = {0, 0, 0, 0, 0, 0, {0, 0, 0}};
+SP_JSON_API(char *) sp_json_print_buffered(const sp_json_t *item, int prebuffer, sp_json_bool_t fmt) {
+    sp_print_buf_t p = {0, 0, 0, 0, 0, 0, {0, 0, 0}};
 
     if (prebuffer < 0) {
         return NULL;
@@ -1116,9 +1116,9 @@ CJSON_PUBLIC(char *) cJSON_PrintBuffered(const cJSON *item, int prebuffer, cJSON
     return (char *)p.buffer;
 }
 
-CJSON_PUBLIC(cJSON_bool)
-cJSON_PrintPreallocated(cJSON *item, char *buffer, const int length, const cJSON_bool format) {
-    printbuffer p = {0, 0, 0, 0, 0, 0, {0, 0, 0}};
+SP_JSON_API(sp_json_bool_t)
+sp_json_print_preallocated(sp_json_t *item, char *buffer, const int length, const sp_json_bool_t format) {
+    sp_print_buf_t p = {0, 0, 0, 0, 0, 0, {0, 0, 0}};
 
     if ((length < 0) || (buffer == NULL)) {
         return false;
@@ -1135,7 +1135,7 @@ cJSON_PrintPreallocated(cJSON *item, char *buffer, const int length, const cJSON
 }
 
 /* Parser core - when encountering text, process appropriately. */
-static cJSON_bool parse_value(cJSON *const item, parse_buffer *const input_buffer) {
+static sp_json_bool_t parse_value(sp_json_t *const item, sp_parse_buf_t *const input_buffer) {
     if ((input_buffer == NULL) || (input_buffer->content == NULL)) {
         return false; /* no input */
     }
@@ -1144,14 +1144,14 @@ static cJSON_bool parse_value(cJSON *const item, parse_buffer *const input_buffe
     /* null */
     if (can_read(input_buffer, 4) &&
         (strncmp((const char *)buffer_at_offset(input_buffer), "null", 4) == 0)) {
-        item->type = cJSON_NULL;
+        item->type = SP_JSON_NULL;
         input_buffer->offset += 4;
         return true;
     }
     /* false */
     if (can_read(input_buffer, 5) &&
         (strncmp((const char *)buffer_at_offset(input_buffer), "false", 5) == 0)) {
-        item->type = cJSON_Boolean;
+        item->type = SP_JSON_BOOL;
         item->valueint = 0;
         input_buffer->offset += 5;
         return true;
@@ -1159,7 +1159,7 @@ static cJSON_bool parse_value(cJSON *const item, parse_buffer *const input_buffe
     /* true */
     if (can_read(input_buffer, 4) &&
         (strncmp((const char *)buffer_at_offset(input_buffer), "true", 4) == 0)) {
-        item->type = cJSON_Boolean;
+        item->type = SP_JSON_BOOL;
         item->valueint = 1;
         input_buffer->offset += 4;
         return true;
@@ -1187,7 +1187,7 @@ static cJSON_bool parse_value(cJSON *const item, parse_buffer *const input_buffe
 }
 
 /* Render a value to text. */
-static cJSON_bool print_value(const cJSON *const item, printbuffer *const output_buffer) {
+static sp_json_bool_t print_value(const sp_json_t *const item, sp_print_buf_t *const output_buffer) {
     unsigned char *output = NULL;
 
     if ((item == NULL) || (output_buffer == NULL)) {
@@ -1195,7 +1195,7 @@ static cJSON_bool print_value(const cJSON *const item, printbuffer *const output
     }
 
     switch ((item->type) & 0xFF) {
-    case cJSON_NULL:
+    case SP_JSON_NULL:
         output = ensure(output_buffer, 5);
         if (output == NULL) {
             return false;
@@ -1203,7 +1203,7 @@ static cJSON_bool print_value(const cJSON *const item, printbuffer *const output
         strcpy((char *)output, "null");
         return true;
 
-    case cJSON_Boolean:
+    case SP_JSON_BOOL:
         if (item->valueint == 1) {
             output = ensure(output_buffer, 5);
             if (output == NULL) {
@@ -1220,13 +1220,13 @@ static cJSON_bool print_value(const cJSON *const item, printbuffer *const output
 
         return true;
 
-    case cJSON_Integer:
+    case SP_JSON_INT:
         return print_integer(item, output_buffer);
 
-    case cJSON_Number:
+    case SP_JSON_NUMBER:
         return print_number(item, output_buffer);
 
-    case cJSON_Raw: {
+    case SP_JSON_RAW: {
         size_t raw_length = 0;
         if (item->valuestring == NULL) {
             return false;
@@ -1241,13 +1241,13 @@ static cJSON_bool print_value(const cJSON *const item, printbuffer *const output
         return true;
     }
 
-    case cJSON_String:
+    case SP_JSON_STRING:
         return print_string(item, output_buffer);
 
-    case cJSON_Array:
+    case SP_JSON_ARRAY:
         return print_array(item, output_buffer);
 
-    case cJSON_Object:
+    case SP_JSON_OBJECT:
         return print_object(item, output_buffer);
 
     default:
@@ -1256,11 +1256,11 @@ static cJSON_bool print_value(const cJSON *const item, printbuffer *const output
 }
 
 /* Build an array from input text. */
-static cJSON_bool parse_array(cJSON *const item, parse_buffer *const input_buffer) {
-    cJSON *head = NULL; /* head of the linked list */
-    cJSON *current_item = NULL;
+static sp_json_bool_t parse_array(sp_json_t *const item, sp_parse_buf_t *const input_buffer) {
+    sp_json_t *head = NULL; /* head of the linked list */
+    sp_json_t *current_item = NULL;
 
-    if (input_buffer->depth >= CJSON_NESTING_LIMIT) {
+    if (input_buffer->depth >= SP_JSON_NESTING_LIMIT) {
         return false; /* to deeply nested */
     }
     input_buffer->depth++;
@@ -1288,7 +1288,7 @@ static cJSON_bool parse_array(cJSON *const item, parse_buffer *const input_buffe
     /* loop through the comma separated array elements */
     do {
         /* allocate next item */
-        cJSON *new_item = cJSON_New_Item(&(input_buffer->hooks));
+        sp_json_t *new_item = sp_json_new_item(&(input_buffer->hooks));
         if (new_item == NULL) {
             goto fail; /* allocation failure */
         }
@@ -1324,7 +1324,7 @@ success:
         head->prev = current_item;
     }
 
-    item->type = cJSON_Array;
+    item->type = SP_JSON_ARRAY;
     item->child = head;
 
     input_buffer->offset++;
@@ -1333,17 +1333,17 @@ success:
 
 fail:
     if (head != NULL) {
-        cJSON_Delete(head);
+        sp_json_delete(head);
     }
 
     return false;
 }
 
 /* Render an array to text */
-static cJSON_bool print_array(const cJSON *const item, printbuffer *const output_buffer) {
+static sp_json_bool_t print_array(const sp_json_t *const item, sp_print_buf_t *const output_buffer) {
     unsigned char *output_pointer = NULL;
     size_t length = 0;
-    cJSON *current_element = item->child;
+    sp_json_t *current_element = item->child;
 
     if (output_buffer == NULL) {
         return false;
@@ -1393,11 +1393,11 @@ static cJSON_bool print_array(const cJSON *const item, printbuffer *const output
 }
 
 /* Build an object from the text. */
-static cJSON_bool parse_object(cJSON *const item, parse_buffer *const input_buffer) {
-    cJSON *head = NULL; /* linked list head */
-    cJSON *current_item = NULL;
+static sp_json_bool_t parse_object(sp_json_t *const item, sp_parse_buf_t *const input_buffer) {
+    sp_json_t *head = NULL; /* linked list head */
+    sp_json_t *current_item = NULL;
 
-    if (input_buffer->depth >= CJSON_NESTING_LIMIT) {
+    if (input_buffer->depth >= SP_JSON_NESTING_LIMIT) {
         return false; /* to deeply nested */
     }
     input_buffer->depth++;
@@ -1423,7 +1423,7 @@ static cJSON_bool parse_object(cJSON *const item, parse_buffer *const input_buff
     /* loop through the comma separated array elements */
     do {
         /* allocate next item */
-        cJSON *new_item = cJSON_New_Item(&(input_buffer->hooks));
+        sp_json_t *new_item = sp_json_new_item(&(input_buffer->hooks));
         if (new_item == NULL) {
             goto fail; /* allocation failure */
         }
@@ -1475,7 +1475,7 @@ success:
         head->prev = current_item;
     }
 
-    item->type = cJSON_Object;
+    item->type = SP_JSON_OBJECT;
     item->child = head;
 
     input_buffer->offset++;
@@ -1483,17 +1483,17 @@ success:
 
 fail:
     if (head != NULL) {
-        cJSON_Delete(head);
+        sp_json_delete(head);
     }
 
     return false;
 }
 
 /* Render an object to text. */
-static cJSON_bool print_object(const cJSON *const item, printbuffer *const output_buffer) {
+static sp_json_bool_t print_object(const sp_json_t *const item, sp_print_buf_t *const output_buffer) {
     unsigned char *output_pointer = NULL;
     size_t length = 0;
-    cJSON *current_item = item->child;
+    sp_json_t *current_item = item->child;
 
     if (output_buffer == NULL) {
         return false;
@@ -1586,8 +1586,8 @@ static cJSON_bool print_object(const cJSON *const item, printbuffer *const outpu
 }
 
 /* Get Array size/item / object item. */
-CJSON_PUBLIC(int) cJSON_GetArraySize(const cJSON *array) {
-    cJSON *child = NULL;
+SP_JSON_API(int) sp_json_array_size(const sp_json_t *array) {
+    sp_json_t *child = NULL;
     size_t size = 0;
 
     if (array == NULL) {
@@ -1606,8 +1606,8 @@ CJSON_PUBLIC(int) cJSON_GetArraySize(const cJSON *array) {
     return (int)size;
 }
 
-static cJSON *get_array_item(const cJSON *array, size_t index) {
-    cJSON *current_child = NULL;
+static sp_json_t *get_array_item(const sp_json_t *array, size_t index) {
+    sp_json_t *current_child = NULL;
 
     if (array == NULL) {
         return NULL;
@@ -1622,7 +1622,7 @@ static cJSON *get_array_item(const cJSON *array, size_t index) {
     return current_child;
 }
 
-CJSON_PUBLIC(cJSON *) cJSON_GetArrayItem(const cJSON *array, int index) {
+SP_JSON_API(sp_json_t *) sp_json_array_get(const sp_json_t *array, int index) {
     if (index < 0) {
         return NULL;
     }
@@ -1630,9 +1630,9 @@ CJSON_PUBLIC(cJSON *) cJSON_GetArrayItem(const cJSON *array, int index) {
     return get_array_item(array, (size_t)index);
 }
 
-static cJSON *get_object_item(const cJSON *const object, const char *const name,
-                              const cJSON_bool case_sensitive) {
-    cJSON *current_element = NULL;
+static sp_json_t *get_object_item(const sp_json_t *const object, const char *const name,
+                              const sp_json_bool_t case_sensitive) {
+    sp_json_t *current_element = NULL;
 
     if ((object == NULL) || (name == NULL)) {
         return NULL;
@@ -1659,46 +1659,46 @@ static cJSON *get_object_item(const cJSON *const object, const char *const name,
     return current_element;
 }
 
-CJSON_PUBLIC(cJSON *) cJSON_GetObjectItem(const cJSON *const object, const char *const string) {
+SP_JSON_API(sp_json_t *) sp_json_object_get(const sp_json_t *const object, const char *const string) {
     return get_object_item(object, string, false);
 }
 
-CJSON_PUBLIC(cJSON *)
-cJSON_GetObjectItemCaseSensitive(const cJSON *const object, const char *const string) {
+SP_JSON_API(sp_json_t *)
+sp_json_object_get_case(const sp_json_t *const object, const char *const string) {
     return get_object_item(object, string, true);
 }
 
-CJSON_PUBLIC(cJSON_bool) cJSON_HasObjectItem(const cJSON *object, const char *string) {
-    return cJSON_GetObjectItem(object, string) ? 1 : 0;
+SP_JSON_API(sp_json_bool_t) sp_json_object_has(const sp_json_t *object, const char *string) {
+    return sp_json_object_get(object, string) ? 1 : 0;
 }
 
 /* Utility for array list handling. */
-static void suffix_object(cJSON *prev, cJSON *item) {
+static void suffix_object(sp_json_t *prev, sp_json_t *item) {
     prev->next = item;
     item->prev = prev;
 }
 
 /* Utility for handling references. */
-static cJSON *create_reference(const cJSON *item, const internal_hooks *const hooks) {
-    cJSON *reference = NULL;
+static sp_json_t *create_reference(const sp_json_t *item, const sp_json_hooks_impl_t *const hooks) {
+    sp_json_t *reference = NULL;
     if (item == NULL) {
         return NULL;
     }
 
-    reference = cJSON_New_Item(hooks);
+    reference = sp_json_new_item(hooks);
     if (reference == NULL) {
         return NULL;
     }
 
-    memcpy(reference, item, sizeof(cJSON));
+    memcpy(reference, item, sizeof(sp_json_t));
     reference->string = NULL;
-    reference->type |= cJSON_IsReference;
+    reference->type |= SP_JSON_IS_REF;
     reference->next = reference->prev = NULL;
     return reference;
 }
 
-static cJSON_bool add_item_to_array(cJSON *array, cJSON *item) {
-    cJSON *child = NULL;
+static sp_json_bool_t add_item_to_array(sp_json_t *array, sp_json_t *item) {
+    sp_json_t *child = NULL;
 
     if ((item == NULL) || (array == NULL) || (array == item)) {
         return false;
@@ -1725,7 +1725,7 @@ static cJSON_bool add_item_to_array(cJSON *array, cJSON *item) {
 }
 
 /* Add item to array/object. */
-CJSON_PUBLIC(cJSON_bool) cJSON_AddItemToArray(cJSON *array, cJSON *item) {
+SP_JSON_API(sp_json_bool_t) sp_json_array_add(sp_json_t *array, sp_json_t *item) {
     return add_item_to_array(array, item);
 }
 
@@ -1743,11 +1743,11 @@ static void *cast_away_const(const void *string) { return (void *)string; }
 #pragma GCC diagnostic pop
 #endif
 
-static cJSON_bool add_item_to_object(cJSON *const object, const char *const string,
-                                     cJSON *const item, const internal_hooks *const hooks,
-                                     const cJSON_bool constant_key) {
+static sp_json_bool_t add_item_to_object(sp_json_t *const object, const char *const string,
+                                     sp_json_t *const item, const sp_json_hooks_impl_t *const hooks,
+                                     const sp_json_bool_t constant_key) {
     char *new_key = NULL;
-    int new_type = cJSON_Invalid;
+    int new_type = SP_JSON_INVALID;
 
     if ((object == NULL) || (string == NULL) || (item == NULL) || (object == item)) {
         return false;
@@ -1755,17 +1755,17 @@ static cJSON_bool add_item_to_object(cJSON *const object, const char *const stri
 
     if (constant_key) {
         new_key = (char *)cast_away_const(string);
-        new_type = item->type | cJSON_StringIsConst;
+        new_type = item->type | SP_JSON_STRING_IS_CONST;
     } else {
-        new_key = (char *)cJSON_strdup((const unsigned char *)string, hooks);
+        new_key = (char *)sp_json_strdup((const unsigned char *)string, hooks);
         if (new_key == NULL) {
             return false;
         }
 
-        new_type = item->type & ~cJSON_StringIsConst;
+        new_type = item->type & ~SP_JSON_STRING_IS_CONST;
     }
 
-    if (!(item->type & cJSON_StringIsConst) && (item->string != NULL)) {
+    if (!(item->type & SP_JSON_STRING_IS_CONST) && (item->string != NULL)) {
         hooks->deallocate(item->string);
     }
 
@@ -1775,16 +1775,16 @@ static cJSON_bool add_item_to_object(cJSON *const object, const char *const stri
     return add_item_to_array(object, item);
 }
 
-CJSON_PUBLIC(cJSON_bool) cJSON_AddItemToObject(cJSON *object, const char *string, cJSON *item) {
+SP_JSON_API(sp_json_bool_t) sp_json_object_add(sp_json_t *object, const char *string, sp_json_t *item) {
     return add_item_to_object(object, string, item, &global_hooks, false);
 }
 
 /* Add an item to an object with constant string as key */
-CJSON_PUBLIC(cJSON_bool) cJSON_AddItemToObjectCS(cJSON *object, const char *string, cJSON *item) {
+SP_JSON_API(sp_json_bool_t) sp_json_object_add_cs(sp_json_t *object, const char *string, sp_json_t *item) {
     return add_item_to_object(object, string, item, &global_hooks, true);
 }
 
-CJSON_PUBLIC(cJSON_bool) cJSON_AddItemReferenceToArray(cJSON *array, cJSON *item) {
+SP_JSON_API(sp_json_bool_t) sp_json_array_add_ref(sp_json_t *array, sp_json_t *item) {
     if (array == NULL) {
         return false;
     }
@@ -1792,8 +1792,8 @@ CJSON_PUBLIC(cJSON_bool) cJSON_AddItemReferenceToArray(cJSON *array, cJSON *item
     return add_item_to_array(array, create_reference(item, &global_hooks));
 }
 
-CJSON_PUBLIC(cJSON_bool)
-cJSON_AddItemReferenceToObject(cJSON *object, const char *string, cJSON *item) {
+SP_JSON_API(sp_json_bool_t)
+sp_json_object_add_ref(sp_json_t *object, const char *string, sp_json_t *item) {
     if ((object == NULL) || (string == NULL)) {
         return false;
     }
@@ -1802,112 +1802,112 @@ cJSON_AddItemReferenceToObject(cJSON *object, const char *string, cJSON *item) {
                               false);
 }
 
-CJSON_PUBLIC(cJSON *) cJSON_AddNullToObject(cJSON *const object, const char *const name) {
-    cJSON *null = cJSON_CreateNull();
+SP_JSON_API(sp_json_t *) sp_json_object_add_null(sp_json_t *const object, const char *const name) {
+    sp_json_t *null = sp_json_null_new();
     if (add_item_to_object(object, name, null, &global_hooks, false)) {
         return null;
     }
 
-    cJSON_Delete(null);
+    sp_json_delete(null);
     return NULL;
 }
 
-CJSON_PUBLIC(cJSON *) cJSON_AddTrueToObject(cJSON *const object, const char *const name) {
-    cJSON *true_item = cJSON_CreateBoolean(1);
+SP_JSON_API(sp_json_t *) sp_json_object_add_true(sp_json_t *const object, const char *const name) {
+    sp_json_t *true_item = sp_json_bool_new(1);
     if (add_item_to_object(object, name, true_item, &global_hooks, false)) {
         return true_item;
     }
 
-    cJSON_Delete(true_item);
+    sp_json_delete(true_item);
     return NULL;
 }
 
-CJSON_PUBLIC(cJSON *) cJSON_AddFalseToObject(cJSON *const object, const char *const name) {
-    cJSON *false_item = cJSON_CreateBoolean(0);
+SP_JSON_API(sp_json_t *) sp_json_object_add_false(sp_json_t *const object, const char *const name) {
+    sp_json_t *false_item = sp_json_bool_new(0);
     if (add_item_to_object(object, name, false_item, &global_hooks, false)) {
         return false_item;
     }
 
-    cJSON_Delete(false_item);
+    sp_json_delete(false_item);
     return NULL;
 }
 
-CJSON_PUBLIC(cJSON *)
-cJSON_AddBoolToObject(cJSON *const object, const char *const name, const cJSON_bool boolean) {
-    cJSON *bool_item = cJSON_CreateBoolean(boolean);
+SP_JSON_API(sp_json_t *)
+sp_json_object_add_bool(sp_json_t *const object, const char *const name, const sp_json_bool_t boolean) {
+    sp_json_t *bool_item = sp_json_bool_new(boolean);
     if (add_item_to_object(object, name, bool_item, &global_hooks, false)) {
         return bool_item;
     }
 
-    cJSON_Delete(bool_item);
+    sp_json_delete(bool_item);
     return NULL;
 }
 
-CJSON_PUBLIC(cJSON *)
-cJSON_AddIntegerToObject(cJSON *const object, const char *const name, const long long number) {
-    cJSON *number_item = cJSON_CreateInteger(number);
+SP_JSON_API(sp_json_t *)
+sp_json_object_add_int(sp_json_t *const object, const char *const name, const long long number) {
+    sp_json_t *number_item = sp_json_int_new(number);
     if (add_item_to_object(object, name, number_item, &global_hooks, false)) {
         return number_item;
     }
 
-    cJSON_Delete(number_item);
+    sp_json_delete(number_item);
     return NULL;
 }
 
-CJSON_PUBLIC(cJSON *)
-cJSON_AddNumberToObject(cJSON *const object, const char *const name, const double number) {
-    cJSON *number_item = cJSON_CreateNumber(number);
+SP_JSON_API(sp_json_t *)
+sp_json_object_add_number(sp_json_t *const object, const char *const name, const double number) {
+    sp_json_t *number_item = sp_json_number_new(number);
     if (add_item_to_object(object, name, number_item, &global_hooks, false)) {
         return number_item;
     }
 
-    cJSON_Delete(number_item);
+    sp_json_delete(number_item);
     return NULL;
 }
 
-CJSON_PUBLIC(cJSON *)
-cJSON_AddStringToObject(cJSON *const object, const char *const name, const char *const string) {
-    cJSON *string_item = cJSON_CreateString(string);
+SP_JSON_API(sp_json_t *)
+sp_json_object_add_string(sp_json_t *const object, const char *const name, const char *const string) {
+    sp_json_t *string_item = sp_json_string_new(string);
     if (add_item_to_object(object, name, string_item, &global_hooks, false)) {
         return string_item;
     }
 
-    cJSON_Delete(string_item);
+    sp_json_delete(string_item);
     return NULL;
 }
 
-CJSON_PUBLIC(cJSON *)
-cJSON_AddRawToObject(cJSON *const object, const char *const name, const char *const raw) {
-    cJSON *raw_item = cJSON_CreateRaw(raw);
+SP_JSON_API(sp_json_t *)
+sp_json_object_add_raw(sp_json_t *const object, const char *const name, const char *const raw) {
+    sp_json_t *raw_item = sp_json_raw_new(raw);
     if (add_item_to_object(object, name, raw_item, &global_hooks, false)) {
         return raw_item;
     }
 
-    cJSON_Delete(raw_item);
+    sp_json_delete(raw_item);
     return NULL;
 }
 
-CJSON_PUBLIC(cJSON *) cJSON_AddObjectToObject(cJSON *const object, const char *const name) {
-    cJSON *object_item = cJSON_CreateObject();
+SP_JSON_API(sp_json_t *) sp_json_object_add_object(sp_json_t *const object, const char *const name) {
+    sp_json_t *object_item = sp_json_object_new();
     if (add_item_to_object(object, name, object_item, &global_hooks, false)) {
         return object_item;
     }
 
-    cJSON_Delete(object_item);
+    sp_json_delete(object_item);
     return NULL;
 }
 
-CJSON_PUBLIC(cJSON *) cJSON_AddArrayToObject(cJSON *const object, const char *const name) {
-    cJSON *array = cJSON_CreateArray();
+SP_JSON_API(sp_json_t *) sp_json_object_add_array(sp_json_t *const object, const char *const name) {
+    sp_json_t *array = sp_json_array_new();
     if (add_item_to_object(object, name, array, &global_hooks, false)) {
         return array;
     }
 
-    cJSON_Delete(array);
+    sp_json_delete(array);
     return NULL;
 }
 
-CJSON_PUBLIC(cJSON *) cJSON_DetachItemViaPointer(cJSON *parent, cJSON *const item) {
+SP_JSON_API(sp_json_t *) sp_json_detach_ptr(sp_json_t *parent, sp_json_t *const item) {
     if ((parent == NULL) || (item == NULL)) {
         return NULL;
     }
@@ -1936,41 +1936,41 @@ CJSON_PUBLIC(cJSON *) cJSON_DetachItemViaPointer(cJSON *parent, cJSON *const ite
     return item;
 }
 
-CJSON_PUBLIC(cJSON *) cJSON_DetachItemFromArray(cJSON *array, int which) {
+SP_JSON_API(sp_json_t *) sp_json_array_detach(sp_json_t *array, int which) {
     if (which < 0) {
         return NULL;
     }
 
-    return cJSON_DetachItemViaPointer(array, get_array_item(array, (size_t)which));
+    return sp_json_detach_ptr(array, get_array_item(array, (size_t)which));
 }
 
-CJSON_PUBLIC(void) cJSON_DeleteItemFromArray(cJSON *array, int which) {
-    cJSON_Delete(cJSON_DetachItemFromArray(array, which));
+SP_JSON_API(void) sp_json_array_delete_item(sp_json_t *array, int which) {
+    sp_json_delete(sp_json_array_detach(array, which));
 }
 
-CJSON_PUBLIC(cJSON *) cJSON_DetachItemFromObject(cJSON *object, const char *string) {
-    cJSON *to_detach = cJSON_GetObjectItem(object, string);
+SP_JSON_API(sp_json_t *) sp_json_object_detach(sp_json_t *object, const char *string) {
+    sp_json_t *to_detach = sp_json_object_get(object, string);
 
-    return cJSON_DetachItemViaPointer(object, to_detach);
+    return sp_json_detach_ptr(object, to_detach);
 }
 
-CJSON_PUBLIC(cJSON *) cJSON_DetachItemFromObjectCaseSensitive(cJSON *object, const char *string) {
-    cJSON *to_detach = cJSON_GetObjectItemCaseSensitive(object, string);
+SP_JSON_API(sp_json_t *) sp_json_object_detach_case(sp_json_t *object, const char *string) {
+    sp_json_t *to_detach = sp_json_object_get_case(object, string);
 
-    return cJSON_DetachItemViaPointer(object, to_detach);
+    return sp_json_detach_ptr(object, to_detach);
 }
 
-CJSON_PUBLIC(void) cJSON_DeleteItemFromObject(cJSON *object, const char *string) {
-    cJSON_Delete(cJSON_DetachItemFromObject(object, string));
+SP_JSON_API(void) sp_json_object_delete_item(sp_json_t *object, const char *string) {
+    sp_json_delete(sp_json_object_detach(object, string));
 }
 
-CJSON_PUBLIC(void) cJSON_DeleteItemFromObjectCaseSensitive(cJSON *object, const char *string) {
-    cJSON_Delete(cJSON_DetachItemFromObjectCaseSensitive(object, string));
+SP_JSON_API(void) sp_json_object_delete_item_case(sp_json_t *object, const char *string) {
+    sp_json_delete(sp_json_object_detach_case(object, string));
 }
 
 /* Replace array/object items with new ones. */
-CJSON_PUBLIC(cJSON_bool) cJSON_InsertItemInArray(cJSON *array, int which, cJSON *newitem) {
-    cJSON *after_inserted = NULL;
+SP_JSON_API(sp_json_bool_t) sp_json_array_insert(sp_json_t *array, int which, sp_json_t *newitem) {
+    sp_json_t *after_inserted = NULL;
 
     if (which < 0) {
         return false;
@@ -1992,8 +1992,8 @@ CJSON_PUBLIC(cJSON_bool) cJSON_InsertItemInArray(cJSON *array, int which, cJSON 
     return true;
 }
 
-CJSON_PUBLIC(cJSON_bool)
-cJSON_ReplaceItemViaPointer(cJSON *const parent, cJSON *const item, cJSON *replacement) {
+SP_JSON_API(sp_json_bool_t)
+sp_json_replace_ptr(sp_json_t *const parent, sp_json_t *const item, sp_json_t *replacement) {
     if ((parent == NULL) || (parent->child == NULL) || (replacement == NULL) || (item == NULL)) {
         return false;
     }
@@ -2027,63 +2027,63 @@ cJSON_ReplaceItemViaPointer(cJSON *const parent, cJSON *const item, cJSON *repla
 
     item->next = NULL;
     item->prev = NULL;
-    cJSON_Delete(item);
+    sp_json_delete(item);
 
     return true;
 }
 
-CJSON_PUBLIC(cJSON_bool) cJSON_ReplaceItemInArray(cJSON *array, int which, cJSON *newitem) {
+SP_JSON_API(sp_json_bool_t) sp_json_array_replace(sp_json_t *array, int which, sp_json_t *newitem) {
     if (which < 0) {
         return false;
     }
 
-    return cJSON_ReplaceItemViaPointer(array, get_array_item(array, (size_t)which), newitem);
+    return sp_json_replace_ptr(array, get_array_item(array, (size_t)which), newitem);
 }
 
-static cJSON_bool replace_item_in_object(cJSON *object, const char *string, cJSON *replacement,
-                                         cJSON_bool case_sensitive) {
+static sp_json_bool_t replace_item_in_object(sp_json_t *object, const char *string, sp_json_t *replacement,
+                                         sp_json_bool_t case_sensitive) {
     if ((replacement == NULL) || (string == NULL)) {
         return false;
     }
 
     /* replace the name in the replacement */
-    if (!(replacement->type & cJSON_StringIsConst) && (replacement->string != NULL)) {
-        cJSON_free(replacement->string);
+    if (!(replacement->type & SP_JSON_STRING_IS_CONST) && (replacement->string != NULL)) {
+        sp_json_free(replacement->string);
     }
-    replacement->string = (char *)cJSON_strdup((const unsigned char *)string, &global_hooks);
+    replacement->string = (char *)sp_json_strdup((const unsigned char *)string, &global_hooks);
     if (replacement->string == NULL) {
         return false;
     }
-    replacement->type &= ~cJSON_StringIsConst;
+    replacement->type &= ~SP_JSON_STRING_IS_CONST;
 
-    return cJSON_ReplaceItemViaPointer(object, get_object_item(object, string, case_sensitive),
+    return sp_json_replace_ptr(object, get_object_item(object, string, case_sensitive),
                                        replacement);
 }
 
-CJSON_PUBLIC(cJSON_bool)
-cJSON_ReplaceItemInObject(cJSON *object, const char *string, cJSON *newitem) {
+SP_JSON_API(sp_json_bool_t)
+sp_json_object_replace(sp_json_t *object, const char *string, sp_json_t *newitem) {
     return replace_item_in_object(object, string, newitem, false);
 }
 
-CJSON_PUBLIC(cJSON_bool)
-cJSON_ReplaceItemInObjectCaseSensitive(cJSON *object, const char *string, cJSON *newitem) {
+SP_JSON_API(sp_json_bool_t)
+sp_json_object_replace_case(sp_json_t *object, const char *string, sp_json_t *newitem) {
     return replace_item_in_object(object, string, newitem, true);
 }
 
 /* Create basic types: */
-CJSON_PUBLIC(cJSON *) cJSON_CreateNull(void) {
-    cJSON *item = cJSON_New_Item(&global_hooks);
+SP_JSON_API(sp_json_t *) sp_json_null_new(void) {
+    sp_json_t *item = sp_json_new_item(&global_hooks);
     if (item) {
-        item->type = cJSON_NULL;
+        item->type = SP_JSON_NULL;
     }
 
     return item;
 }
 
-CJSON_PUBLIC(cJSON *) cJSON_CreateBoolean(cJSON_bool boolean) {
-    cJSON *item = cJSON_New_Item(&global_hooks);
+SP_JSON_API(sp_json_t *) sp_json_bool_new(sp_json_bool_t boolean) {
+    sp_json_t *item = sp_json_new_item(&global_hooks);
     if (item) {
-        item->type = cJSON_Boolean;
+        item->type = SP_JSON_BOOL;
         item->valueint = boolean;
         item->valuedouble = 0;
     }
@@ -2091,10 +2091,10 @@ CJSON_PUBLIC(cJSON *) cJSON_CreateBoolean(cJSON_bool boolean) {
     return item;
 }
 
-CJSON_PUBLIC(cJSON *) cJSON_CreateInteger(long long num) {
-    cJSON *item = cJSON_New_Item(&global_hooks);
+SP_JSON_API(sp_json_t *) sp_json_int_new(long long num) {
+    sp_json_t *item = sp_json_new_item(&global_hooks);
     if (item) {
-        item->type = cJSON_Integer;
+        item->type = SP_JSON_INT;
         item->valueint = num;
         item->valuedouble = 0;
     }
@@ -2102,10 +2102,10 @@ CJSON_PUBLIC(cJSON *) cJSON_CreateInteger(long long num) {
     return item;
 }
 
-CJSON_PUBLIC(cJSON *) cJSON_CreateNumber(double num) {
-    cJSON *item = cJSON_New_Item(&global_hooks);
+SP_JSON_API(sp_json_t *) sp_json_number_new(double num) {
+    sp_json_t *item = sp_json_new_item(&global_hooks);
     if (item) {
-        item->type = cJSON_Number;
+        item->type = SP_JSON_NUMBER;
         item->valueint = 0;
         item->valuedouble = num;
     }
@@ -2113,13 +2113,13 @@ CJSON_PUBLIC(cJSON *) cJSON_CreateNumber(double num) {
     return item;
 }
 
-CJSON_PUBLIC(cJSON *) cJSON_CreateString(const char *string) {
-    cJSON *item = cJSON_New_Item(&global_hooks);
+SP_JSON_API(sp_json_t *) sp_json_string_new(const char *string) {
+    sp_json_t *item = sp_json_new_item(&global_hooks);
     if (item) {
-        item->type = cJSON_String;
-        item->valuestring = (char *)cJSON_strdup((const unsigned char *)string, &global_hooks);
+        item->type = SP_JSON_STRING;
+        item->valuestring = (char *)sp_json_strdup((const unsigned char *)string, &global_hooks);
         if (!item->valuestring) {
-            cJSON_Delete(item);
+            sp_json_delete(item);
             return NULL;
         }
     }
@@ -2127,43 +2127,43 @@ CJSON_PUBLIC(cJSON *) cJSON_CreateString(const char *string) {
     return item;
 }
 
-CJSON_PUBLIC(cJSON *) cJSON_CreateStringReference(const char *string) {
-    cJSON *item = cJSON_New_Item(&global_hooks);
+SP_JSON_API(sp_json_t *) sp_json_string_ref_new(const char *string) {
+    sp_json_t *item = sp_json_new_item(&global_hooks);
     if (item != NULL) {
-        item->type = cJSON_String | cJSON_IsReference;
+        item->type = SP_JSON_STRING | SP_JSON_IS_REF;
         item->valuestring = (char *)cast_away_const(string);
     }
 
     return item;
 }
 
-CJSON_PUBLIC(cJSON *) cJSON_CreateObjectReference(const cJSON *child) {
-    cJSON *item = cJSON_New_Item(&global_hooks);
+SP_JSON_API(sp_json_t *) sp_json_object_ref_new(const sp_json_t *child) {
+    sp_json_t *item = sp_json_new_item(&global_hooks);
     if (item != NULL) {
-        item->type = cJSON_Object | cJSON_IsReference;
-        item->child = (cJSON *)cast_away_const(child);
+        item->type = SP_JSON_OBJECT | SP_JSON_IS_REF;
+        item->child = (sp_json_t *)cast_away_const(child);
     }
 
     return item;
 }
 
-CJSON_PUBLIC(cJSON *) cJSON_CreateArrayReference(const cJSON *child) {
-    cJSON *item = cJSON_New_Item(&global_hooks);
+SP_JSON_API(sp_json_t *) sp_json_array_ref_new(const sp_json_t *child) {
+    sp_json_t *item = sp_json_new_item(&global_hooks);
     if (item != NULL) {
-        item->type = cJSON_Array | cJSON_IsReference;
-        item->child = (cJSON *)cast_away_const(child);
+        item->type = SP_JSON_ARRAY | SP_JSON_IS_REF;
+        item->child = (sp_json_t *)cast_away_const(child);
     }
 
     return item;
 }
 
-CJSON_PUBLIC(cJSON *) cJSON_CreateRaw(const char *raw) {
-    cJSON *item = cJSON_New_Item(&global_hooks);
+SP_JSON_API(sp_json_t *) sp_json_raw_new(const char *raw) {
+    sp_json_t *item = sp_json_new_item(&global_hooks);
     if (item) {
-        item->type = cJSON_Raw;
-        item->valuestring = (char *)cJSON_strdup((const unsigned char *)raw, &global_hooks);
+        item->type = SP_JSON_RAW;
+        item->valuestring = (char *)sp_json_strdup((const unsigned char *)raw, &global_hooks);
         if (!item->valuestring) {
-            cJSON_Delete(item);
+            sp_json_delete(item);
             return NULL;
         }
     }
@@ -2171,41 +2171,41 @@ CJSON_PUBLIC(cJSON *) cJSON_CreateRaw(const char *raw) {
     return item;
 }
 
-CJSON_PUBLIC(cJSON *) cJSON_CreateArray(void) {
-    cJSON *item = cJSON_New_Item(&global_hooks);
+SP_JSON_API(sp_json_t *) sp_json_array_new(void) {
+    sp_json_t *item = sp_json_new_item(&global_hooks);
     if (item) {
-        item->type = cJSON_Array;
+        item->type = SP_JSON_ARRAY;
     }
 
     return item;
 }
 
-CJSON_PUBLIC(cJSON *) cJSON_CreateObject(void) {
-    cJSON *item = cJSON_New_Item(&global_hooks);
+SP_JSON_API(sp_json_t *) sp_json_object_new(void) {
+    sp_json_t *item = sp_json_new_item(&global_hooks);
     if (item) {
-        item->type = cJSON_Object;
+        item->type = SP_JSON_OBJECT;
     }
 
     return item;
 }
 
 /* Create Arrays: */
-CJSON_PUBLIC(cJSON *) cJSON_CreateIntegerArray(const long long *numbers, int count) {
+SP_JSON_API(sp_json_t *) sp_json_int_array_new(const long long *numbers, int count) {
     size_t i = 0;
-    cJSON *n = NULL;
-    cJSON *p = NULL;
-    cJSON *a = NULL;
+    sp_json_t *n = NULL;
+    sp_json_t *p = NULL;
+    sp_json_t *a = NULL;
 
     if ((count < 0) || (numbers == NULL)) {
         return NULL;
     }
 
-    a = cJSON_CreateArray();
+    a = sp_json_array_new();
 
     for (i = 0; a && (i < (size_t)count); i++) {
-        n = cJSON_CreateInteger(numbers[i]);
+        n = sp_json_int_new(numbers[i]);
         if (!n) {
-            cJSON_Delete(a);
+            sp_json_delete(a);
             return NULL;
         }
         if (!i) {
@@ -2223,22 +2223,22 @@ CJSON_PUBLIC(cJSON *) cJSON_CreateIntegerArray(const long long *numbers, int cou
     return a;
 }
 
-CJSON_PUBLIC(cJSON *) cJSON_CreateFloatArray(const float *numbers, int count) {
+SP_JSON_API(sp_json_t *) sp_json_float_array_new(const float *numbers, int count) {
     size_t i = 0;
-    cJSON *n = NULL;
-    cJSON *p = NULL;
-    cJSON *a = NULL;
+    sp_json_t *n = NULL;
+    sp_json_t *p = NULL;
+    sp_json_t *a = NULL;
 
     if ((count < 0) || (numbers == NULL)) {
         return NULL;
     }
 
-    a = cJSON_CreateArray();
+    a = sp_json_array_new();
 
     for (i = 0; a && (i < (size_t)count); i++) {
-        n = cJSON_CreateNumber((double)numbers[i]);
+        n = sp_json_number_new((double)numbers[i]);
         if (!n) {
-            cJSON_Delete(a);
+            sp_json_delete(a);
             return NULL;
         }
         if (!i) {
@@ -2256,22 +2256,22 @@ CJSON_PUBLIC(cJSON *) cJSON_CreateFloatArray(const float *numbers, int count) {
     return a;
 }
 
-CJSON_PUBLIC(cJSON *) cJSON_CreateDoubleArray(const double *numbers, int count) {
+SP_JSON_API(sp_json_t *) sp_json_double_array_new(const double *numbers, int count) {
     size_t i = 0;
-    cJSON *n = NULL;
-    cJSON *p = NULL;
-    cJSON *a = NULL;
+    sp_json_t *n = NULL;
+    sp_json_t *p = NULL;
+    sp_json_t *a = NULL;
 
     if ((count < 0) || (numbers == NULL)) {
         return NULL;
     }
 
-    a = cJSON_CreateArray();
+    a = sp_json_array_new();
 
     for (i = 0; a && (i < (size_t)count); i++) {
-        n = cJSON_CreateNumber(numbers[i]);
+        n = sp_json_number_new(numbers[i]);
         if (!n) {
-            cJSON_Delete(a);
+            sp_json_delete(a);
             return NULL;
         }
         if (!i) {
@@ -2289,22 +2289,22 @@ CJSON_PUBLIC(cJSON *) cJSON_CreateDoubleArray(const double *numbers, int count) 
     return a;
 }
 
-CJSON_PUBLIC(cJSON *) cJSON_CreateStringArray(const char *const *strings, int count) {
+SP_JSON_API(sp_json_t *) sp_json_string_array_new(const char *const *strings, int count) {
     size_t i = 0;
-    cJSON *n = NULL;
-    cJSON *p = NULL;
-    cJSON *a = NULL;
+    sp_json_t *n = NULL;
+    sp_json_t *p = NULL;
+    sp_json_t *a = NULL;
 
     if ((count < 0) || (strings == NULL)) {
         return NULL;
     }
 
-    a = cJSON_CreateArray();
+    a = sp_json_array_new();
 
     for (i = 0; a && (i < (size_t)count); i++) {
-        n = cJSON_CreateString(strings[i]);
+        n = sp_json_string_new(strings[i]);
         if (!n) {
-            cJSON_Delete(a);
+            sp_json_delete(a);
             return NULL;
         }
         if (!i) {
@@ -2323,36 +2323,36 @@ CJSON_PUBLIC(cJSON *) cJSON_CreateStringArray(const char *const *strings, int co
 }
 
 /* Duplication */
-CJSON_PUBLIC(cJSON *) cJSON_Duplicate(const cJSON *item, cJSON_bool recurse) {
-    cJSON *newitem = NULL;
-    cJSON *child = NULL;
-    cJSON *next = NULL;
-    cJSON *newchild = NULL;
+SP_JSON_API(sp_json_t *) sp_json_dup(const sp_json_t *item, sp_json_bool_t recurse) {
+    sp_json_t *newitem = NULL;
+    sp_json_t *child = NULL;
+    sp_json_t *next = NULL;
+    sp_json_t *newchild = NULL;
 
     /* Bail on bad ptr */
     if (!item) {
         goto fail;
     }
     /* Create new item */
-    newitem = cJSON_New_Item(&global_hooks);
+    newitem = sp_json_new_item(&global_hooks);
     if (!newitem) {
         goto fail;
     }
     /* Copy over all vars */
-    newitem->type = item->type & (~cJSON_IsReference);
+    newitem->type = item->type & (~SP_JSON_IS_REF);
     newitem->valueint = item->valueint;
     newitem->valuedouble = item->valuedouble;
     if (item->valuestring) {
         newitem->valuestring =
-            (char *)cJSON_strdup((unsigned char *)item->valuestring, &global_hooks);
+            (char *)sp_json_strdup((unsigned char *)item->valuestring, &global_hooks);
         if (!newitem->valuestring) {
             goto fail;
         }
     }
     if (item->string) {
-        newitem->string = (item->type & cJSON_StringIsConst)
+        newitem->string = (item->type & SP_JSON_STRING_IS_CONST)
                               ? item->string
-                              : (char *)cJSON_strdup((unsigned char *)item->string, &global_hooks);
+                              : (char *)sp_json_strdup((unsigned char *)item->string, &global_hooks);
         if (!newitem->string) {
             goto fail;
         }
@@ -2364,7 +2364,7 @@ CJSON_PUBLIC(cJSON *) cJSON_Duplicate(const cJSON *item, cJSON_bool recurse) {
     /* Walk the ->next chain for the child. */
     child = item->child;
     while (child != NULL) {
-        newchild = cJSON_Duplicate(
+        newchild = sp_json_dup(
             child, true); /* Duplicate (with recurse) each item in the ->next chain */
         if (!newchild) {
             goto fail;
@@ -2389,7 +2389,7 @@ CJSON_PUBLIC(cJSON *) cJSON_Duplicate(const cJSON *item, cJSON_bool recurse) {
 
 fail:
     if (newitem != NULL) {
-        cJSON_Delete(newitem);
+        sp_json_delete(newitem);
     }
 
     return NULL;
@@ -2438,7 +2438,7 @@ static void minify_string(char **input, char **output) {
     }
 }
 
-CJSON_PUBLIC(void) cJSON_Minify(char *json) {
+SP_JSON_API(void) sp_json_minify(char *json) {
     char *into = json;
 
     if (json == NULL) {
@@ -2479,94 +2479,94 @@ CJSON_PUBLIC(void) cJSON_Minify(char *json) {
     *into = '\0';
 }
 
-CJSON_PUBLIC(cJSON_bool) cJSON_IsInvalid(const cJSON *const item) {
+SP_JSON_API(sp_json_bool_t) sp_json_is_invalid(const sp_json_t *const item) {
     if (item == NULL) {
         return false;
     }
 
-    return (item->type & 0xFF) == cJSON_Invalid;
+    return (item->type & 0xFF) == SP_JSON_INVALID;
 }
 
-CJSON_PUBLIC(cJSON_bool) cJSON_IsBoolean(const cJSON *const item) {
+SP_JSON_API(sp_json_bool_t) sp_json_is_bool(const sp_json_t *const item) {
     if (item == NULL) {
         return false;
     }
 
-    return (item->type & 0xFF) == cJSON_Boolean;
+    return (item->type & 0xFF) == SP_JSON_BOOL;
 }
 
-CJSON_PUBLIC(cJSON_bool) cJSON_IsNull(const cJSON *const item) {
+SP_JSON_API(sp_json_bool_t) sp_json_is_null(const sp_json_t *const item) {
     if (item == NULL) {
         return false;
     }
 
-    return (item->type & 0xFF) == cJSON_NULL;
+    return (item->type & 0xFF) == SP_JSON_NULL;
 }
 
-CJSON_PUBLIC(cJSON_bool) cJSON_IsInteger(const cJSON *const item) {
+SP_JSON_API(sp_json_bool_t) sp_json_is_int(const sp_json_t *const item) {
     if (item == NULL) {
         return false;
     }
 
-    return (item->type & 0xFF) == cJSON_Integer;
+    return (item->type & 0xFF) == SP_JSON_INT;
 }
 
-CJSON_PUBLIC(cJSON_bool) cJSON_IsNumber(const cJSON *const item) {
+SP_JSON_API(sp_json_bool_t) sp_json_is_number(const sp_json_t *const item) {
     if (item == NULL) {
         return false;
     }
 
-    return (item->type & 0xFF) == cJSON_Number;
+    return (item->type & 0xFF) == SP_JSON_NUMBER;
 }
 
-CJSON_PUBLIC(cJSON_bool) cJSON_IsString(const cJSON *const item) {
+SP_JSON_API(sp_json_bool_t) sp_json_is_string(const sp_json_t *const item) {
     if (item == NULL) {
         return false;
     }
 
-    return (item->type & 0xFF) == cJSON_String;
+    return (item->type & 0xFF) == SP_JSON_STRING;
 }
 
-CJSON_PUBLIC(cJSON_bool) cJSON_IsArray(const cJSON *const item) {
+SP_JSON_API(sp_json_bool_t) sp_json_is_array(const sp_json_t *const item) {
     if (item == NULL) {
         return false;
     }
 
-    return (item->type & 0xFF) == cJSON_Array;
+    return (item->type & 0xFF) == SP_JSON_ARRAY;
 }
 
-CJSON_PUBLIC(cJSON_bool) cJSON_IsObject(const cJSON *const item) {
+SP_JSON_API(sp_json_bool_t) sp_json_is_object(const sp_json_t *const item) {
     if (item == NULL) {
         return false;
     }
 
-    return (item->type & 0xFF) == cJSON_Object;
+    return (item->type & 0xFF) == SP_JSON_OBJECT;
 }
 
-CJSON_PUBLIC(cJSON_bool) cJSON_IsRaw(const cJSON *const item) {
+SP_JSON_API(sp_json_bool_t) sp_json_is_raw(const sp_json_t *const item) {
     if (item == NULL) {
         return false;
     }
 
-    return (item->type & 0xFF) == cJSON_Raw;
+    return (item->type & 0xFF) == SP_JSON_RAW;
 }
 
-CJSON_PUBLIC(cJSON_bool)
-cJSON_Compare(const cJSON *const a, const cJSON *const b, const cJSON_bool case_sensitive) {
+SP_JSON_API(sp_json_bool_t)
+sp_json_compare(const sp_json_t *const a, const sp_json_t *const b, const sp_json_bool_t case_sensitive) {
     if ((a == NULL) || (b == NULL) || ((a->type & 0xFF) != (b->type & 0xFF))) {
         return false;
     }
 
     /* check if type is valid */
     switch (a->type & 0xFF) {
-    case cJSON_Boolean:
-    case cJSON_NULL:
-    case cJSON_Integer:
-    case cJSON_Number:
-    case cJSON_String:
-    case cJSON_Array:
-    case cJSON_Object:
-    case cJSON_Raw:
+    case SP_JSON_BOOL:
+    case SP_JSON_NULL:
+    case SP_JSON_INT:
+    case SP_JSON_NUMBER:
+    case SP_JSON_STRING:
+    case SP_JSON_ARRAY:
+    case SP_JSON_OBJECT:
+    case SP_JSON_RAW:
         break;
 
     default:
@@ -2580,24 +2580,24 @@ cJSON_Compare(const cJSON *const a, const cJSON *const b, const cJSON_bool case_
 
     switch (a->type & 0xFF) {
     /* in these cases and equal type is enough */
-    case cJSON_NULL:
+    case SP_JSON_NULL:
         return true;
 
-    case cJSON_Boolean:
-    case cJSON_Integer:
+    case SP_JSON_BOOL:
+    case SP_JSON_INT:
         if (a->valueint == b->valueint) {
             return true;
         }
         return false;
 
-    case cJSON_Number:
+    case SP_JSON_NUMBER:
         if (compare_double(a->valuedouble, b->valuedouble)) {
             return true;
         }
         return false;
 
-    case cJSON_String:
-    case cJSON_Raw:
+    case SP_JSON_STRING:
+    case SP_JSON_RAW:
         if ((a->valuestring == NULL) || (b->valuestring == NULL)) {
             return false;
         }
@@ -2607,12 +2607,12 @@ cJSON_Compare(const cJSON *const a, const cJSON *const b, const cJSON_bool case_
 
         return false;
 
-    case cJSON_Array: {
-        cJSON *a_element = a->child;
-        cJSON *b_element = b->child;
+    case SP_JSON_ARRAY: {
+        sp_json_t *a_element = a->child;
+        sp_json_t *b_element = b->child;
 
         for (; (a_element != NULL) && (b_element != NULL);) {
-            if (!cJSON_Compare(a_element, b_element, case_sensitive)) {
+            if (!sp_json_compare(a_element, b_element, case_sensitive)) {
                 return false;
             }
 
@@ -2628,30 +2628,30 @@ cJSON_Compare(const cJSON *const a, const cJSON *const b, const cJSON_bool case_
         return true;
     }
 
-    case cJSON_Object: {
-        cJSON *a_element = NULL;
-        cJSON *b_element = NULL;
-        cJSON_ArrayForEach(a_element, a) {
+    case SP_JSON_OBJECT: {
+        sp_json_t *a_element = NULL;
+        sp_json_t *b_element = NULL;
+        SP_JSON_ARRAY_FOREACH(a_element, a) {
             /* TODO This has O(n^2) runtime, which is horrible! */
             b_element = get_object_item(b, a_element->string, case_sensitive);
             if (b_element == NULL) {
                 return false;
             }
 
-            if (!cJSON_Compare(a_element, b_element, case_sensitive)) {
+            if (!sp_json_compare(a_element, b_element, case_sensitive)) {
                 return false;
             }
         }
 
         /* doing this twice, once on a and b to prevent true comparison if a subset of b
          * TODO: Do this the proper way, this is just a fix for now */
-        cJSON_ArrayForEach(b_element, b) {
+        SP_JSON_ARRAY_FOREACH(b_element, b) {
             a_element = get_object_item(a, b_element->string, case_sensitive);
             if (a_element == NULL) {
                 return false;
             }
 
-            if (!cJSON_Compare(b_element, a_element, case_sensitive)) {
+            if (!sp_json_compare(b_element, a_element, case_sensitive)) {
                 return false;
             }
         }
@@ -2664,6 +2664,6 @@ cJSON_Compare(const cJSON *const a, const cJSON *const b, const cJSON_bool case_
     }
 }
 
-CJSON_PUBLIC(void *) cJSON_malloc(size_t size) { return global_hooks.allocate(size); }
+SP_JSON_API(void *) sp_json_malloc(size_t size) { return global_hooks.allocate(size); }
 
-CJSON_PUBLIC(void) cJSON_free(void *object) { global_hooks.deallocate(object); }
+SP_JSON_API(void) sp_json_free(void *object) { global_hooks.deallocate(object); }

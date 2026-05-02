@@ -1,5 +1,5 @@
 /*
-  Copyright (c) 2009-2017 Dave Gamble and cJSON contributors
+  Copyright (c) 2009-2017 Dave Gamble and sp_json_t contributors
 
   Permission is hereby granted, free of charge, to any person obtaining a copy
   of this software and associated documentation files (the "Software"), to deal
@@ -20,263 +20,263 @@
   THE SOFTWARE.
 */
 
-#ifndef SPARROW_C_CJSON_H_
-#define SPARROW_C_CJSON_H_
+#ifndef SPARROW_C_JSON_H_
+#define SPARROW_C_JSON_H_
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
 
-#define CJSON_PUBLIC(type) type
+#define SP_JSON_API(type) type
 
 /* project version */
-#define CJSON_VERSION_MAJOR 1
-#define CJSON_VERSION_MINOR 7
-#define CJSON_VERSION_PATCH 15
+#define SP_JSON_VERSION_MAJOR 1
+#define SP_JSON_VERSION_MINOR 7
+#define SP_JSON_VERSION_PATCH 15
 
 #include <stddef.h>
 
-/* cJSON Types: */
-#define cJSON_Invalid (0)
-#define cJSON_Boolean (1 << 0)
-#define cJSON_NULL    (1 << 1)
-#define cJSON_Integer (1 << 2)
-#define cJSON_Number  (1 << 3)
-#define cJSON_String  (1 << 4)
-#define cJSON_Array   (1 << 5)
-#define cJSON_Object  (1 << 6)
-#define cJSON_Raw     (1 << 7) /* raw json */
+/* sp_json_t Types: */
+#define SP_JSON_INVALID (0)
+#define SP_JSON_BOOL (1 << 0)
+#define SP_JSON_NULL    (1 << 1)
+#define SP_JSON_INT (1 << 2)
+#define SP_JSON_NUMBER  (1 << 3)
+#define SP_JSON_STRING  (1 << 4)
+#define SP_JSON_ARRAY   (1 << 5)
+#define SP_JSON_OBJECT  (1 << 6)
+#define SP_JSON_RAW     (1 << 7) /* raw json */
 
-#define cJSON_IsReference   256
-#define cJSON_StringIsConst 512
+#define SP_JSON_IS_REF   256
+#define SP_JSON_STRING_IS_CONST 512
 
-/* The cJSON structure: */
-typedef struct cJSON {
+/* The sp_json_t structure: */
+typedef struct sp_json_t {
     /* next/prev allow you to walk array/object chains. Alternatively, use
      * GetArraySize/GetArrayItem/GetObjectItem */
-    struct cJSON *next;
-    struct cJSON *prev;
+    struct sp_json_t *next;
+    struct sp_json_t *prev;
     /* An array or object item will have a child pointer pointing to a chain of the items in the
      * array/object. */
-    struct cJSON *child;
+    struct sp_json_t *child;
 
     /* The type of the item, as above. */
     int type;
 
-    /* The item's string, if type==cJSON_String  and type == cJSON_Raw */
+    /* The item's string, if type==SP_JSON_STRING  and type == SP_JSON_RAW */
     char *valuestring;
-    /* The item's value, if type==cJSON_Integer, cJSON_Boolean */
+    /* The item's value, if type==SP_JSON_INT, SP_JSON_BOOL */
     long long valueint;
-    /* The item's number, if type==cJSON_Number */
+    /* The item's number, if type==SP_JSON_NUMBER */
     double valuedouble;
 
     /* The item's name string, if this item is the child of, or is in the list of subitems of an
      * object. */
     char *string;
-} cJSON;
+} sp_json_t;
 
-typedef struct cJSON_Hooks {
+typedef struct sp_json_hooks_t {
     /* malloc/free are CDECL on Windows regardless of the default calling convention of the
      * compiler, so ensure the hooks allow passing those functions directly. */
     void *(*malloc_fn)(size_t sz);
     void (*free_fn)(void *ptr);
-} cJSON_Hooks;
+} sp_json_hooks_t;
 
-typedef int cJSON_bool;
+typedef int sp_json_bool_t;
 
-/* Limits how deeply nested arrays/objects can be before cJSON rejects to parse them.
+/* Limits how deeply nested arrays/objects can be before sp_json_t rejects to parse them.
  * This is to prevent stack overflows. */
-#ifndef CJSON_NESTING_LIMIT
-#define CJSON_NESTING_LIMIT 1000
+#ifndef SP_JSON_NESTING_LIMIT
+#define SP_JSON_NESTING_LIMIT 1000
 #endif
 
-/* returns the version of cJSON as a string */
-CJSON_PUBLIC(const char *) cJSON_Version(void);
+/* returns the version of sp_json_t as a string */
+SP_JSON_API(const char *) sp_json_version(void);
 
-/* Supply malloc, realloc and free functions to cJSON */
-CJSON_PUBLIC(void) cJSON_InitHooks(cJSON_Hooks *hooks);
+/* Supply malloc, realloc and free functions to sp_json_t */
+SP_JSON_API(void) sp_json_init_hooks(sp_json_hooks_t *hooks);
 
 /* Memory Management: the caller is always responsible to free the results from all variants of
- * cJSON_Parse (with cJSON_Delete) and cJSON_Print (with stdlib free, cJSON_Hooks.free_fn, or
- * cJSON_free as appropriate). The exception is cJSON_PrintPreallocated, where the caller has full
+ * sp_json_parse (with sp_json_delete) and sp_json_print (with stdlib free, sp_json_hooks_t.free_fn, or
+ * sp_json_free as appropriate). The exception is sp_json_print_preallocated, where the caller has full
  * responsibility of the buffer. */
-/* Supply a block of JSON, and this returns a cJSON object you can interrogate. */
-CJSON_PUBLIC(cJSON *) cJSON_Parse(const char *value);
-CJSON_PUBLIC(cJSON *) cJSON_ParseWithLength(const char *value, size_t buffer_length);
+/* Supply a block of JSON, and this returns a sp_json_t object you can interrogate. */
+SP_JSON_API(sp_json_t *) sp_json_parse(const char *value);
+SP_JSON_API(sp_json_t *) sp_json_parse_length(const char *value, size_t buffer_length);
 /* ParseWithOpts allows you to require (and check) that the JSON is null terminated, and to retrieve
  * the pointer to the final byte parsed. */
 /* If you supply a ptr in return_parse_end and parsing fails, then return_parse_end will contain a
- * pointer to the error so will match cJSON_GetErrorPtr(). */
-CJSON_PUBLIC(cJSON *)
-cJSON_ParseWithOpts(const char *value, const char **return_parse_end,
-                    cJSON_bool require_null_terminated);
-CJSON_PUBLIC(cJSON *)
-cJSON_ParseWithLengthOpts(const char *value, size_t buffer_length, const char **return_parse_end,
-                          cJSON_bool require_null_terminated);
+ * pointer to the error so will match sp_json_error_ptr(). */
+SP_JSON_API(sp_json_t *)
+sp_json_parse_opts(const char *value, const char **return_parse_end,
+                    sp_json_bool_t require_null_terminated);
+SP_JSON_API(sp_json_t *)
+sp_json_parse_length_opts(const char *value, size_t buffer_length, const char **return_parse_end,
+                          sp_json_bool_t require_null_terminated);
 
-/* Render a cJSON entity to text for transfer/storage. */
-CJSON_PUBLIC(char *) cJSON_Print(const cJSON *item);
-/* Render a cJSON entity to text for transfer/storage without any formatting. */
-CJSON_PUBLIC(char *) cJSON_PrintUnformatted(const cJSON *item);
-/* Render a cJSON entity to text using a buffered strategy. prebuffer is a guess at the final size.
+/* Render a sp_json_t entity to text for transfer/storage. */
+SP_JSON_API(char *) sp_json_print(const sp_json_t *item);
+/* Render a sp_json_t entity to text for transfer/storage without any formatting. */
+SP_JSON_API(char *) sp_json_print_unformatted(const sp_json_t *item);
+/* Render a sp_json_t entity to text using a buffered strategy. prebuffer is a guess at the final size.
  * guessing well reduces reallocation. fmt=0 gives unformatted, =1 gives formatted */
-CJSON_PUBLIC(char *) cJSON_PrintBuffered(const cJSON *item, int prebuffer, cJSON_bool fmt);
-/* Render a cJSON entity to text using a buffer already allocated in memory with given length.
+SP_JSON_API(char *) sp_json_print_buffered(const sp_json_t *item, int prebuffer, sp_json_bool_t fmt);
+/* Render a sp_json_t entity to text using a buffer already allocated in memory with given length.
  * Returns 1 on success and 0 on failure. */
-/* NOTE: cJSON is not always 100% accurate in estimating how much memory it will use, so to be safe
+/* NOTE: sp_json_t is not always 100% accurate in estimating how much memory it will use, so to be safe
  * allocate 5 bytes more than you actually need */
-CJSON_PUBLIC(cJSON_bool)
-cJSON_PrintPreallocated(cJSON *item, char *buffer, const int length, const cJSON_bool format);
-/* Delete a cJSON entity and all subentities. */
-CJSON_PUBLIC(void) cJSON_Delete(cJSON *item);
+SP_JSON_API(sp_json_bool_t)
+sp_json_print_preallocated(sp_json_t *item, char *buffer, const int length, const sp_json_bool_t format);
+/* Delete a sp_json_t entity and all subentities. */
+SP_JSON_API(void) sp_json_delete(sp_json_t *item);
 
 /* Returns the number of items in an array (or object). */
-CJSON_PUBLIC(int) cJSON_GetArraySize(const cJSON *array);
+SP_JSON_API(int) sp_json_array_size(const sp_json_t *array);
 /* Retrieve item number "index" from array "array". Returns NULL if unsuccessful. */
-CJSON_PUBLIC(cJSON *) cJSON_GetArrayItem(const cJSON *array, int index);
+SP_JSON_API(sp_json_t *) sp_json_array_get(const sp_json_t *array, int index);
 /* Get item "string" from object. Case insensitive. */
-CJSON_PUBLIC(cJSON *) cJSON_GetObjectItem(const cJSON *const object, const char *const string);
-CJSON_PUBLIC(cJSON *)
-cJSON_GetObjectItemCaseSensitive(const cJSON *const object, const char *const string);
-CJSON_PUBLIC(cJSON_bool) cJSON_HasObjectItem(const cJSON *object, const char *string);
+SP_JSON_API(sp_json_t *) sp_json_object_get(const sp_json_t *const object, const char *const string);
+SP_JSON_API(sp_json_t *)
+sp_json_object_get_case(const sp_json_t *const object, const char *const string);
+SP_JSON_API(sp_json_bool_t) sp_json_object_has(const sp_json_t *object, const char *string);
 /* For analysing failed parses. This returns a pointer to the parse error. You'll probably need to
- * look a few chars back to make sense of it. Defined when cJSON_Parse() returns 0. 0 when
- * cJSON_Parse() succeeds. */
-CJSON_PUBLIC(const char *) cJSON_GetErrorPtr(void);
+ * look a few chars back to make sense of it. Defined when sp_json_parse() returns 0. 0 when
+ * sp_json_parse() succeeds. */
+SP_JSON_API(const char *) sp_json_error_ptr(void);
 
 /* Check item type and return its value */
-CJSON_PUBLIC(char *) cJSON_GetStringValue(const cJSON *const item);
-CJSON_PUBLIC(double) cJSON_GetNumberValue(const cJSON *const item);
-CJSON_PUBLIC(long long) cJSON_GetIntegerValue(const cJSON *const item);
+SP_JSON_API(char *) sp_json_string_value(const sp_json_t *const item);
+SP_JSON_API(double) sp_json_number_value(const sp_json_t *const item);
+SP_JSON_API(long long) sp_json_int_value(const sp_json_t *const item);
 
 /* These functions check the type of an item */
-CJSON_PUBLIC(cJSON_bool) cJSON_IsInvalid(const cJSON *const item);
-CJSON_PUBLIC(cJSON_bool) cJSON_IsBoolean(const cJSON *const item);
-CJSON_PUBLIC(cJSON_bool) cJSON_IsNull(const cJSON *const item);
-CJSON_PUBLIC(cJSON_bool) cJSON_IsInteger(const cJSON *const item);
-CJSON_PUBLIC(cJSON_bool) cJSON_IsNumber(const cJSON *const item);
-CJSON_PUBLIC(cJSON_bool) cJSON_IsString(const cJSON *const item);
-CJSON_PUBLIC(cJSON_bool) cJSON_IsArray(const cJSON *const item);
-CJSON_PUBLIC(cJSON_bool) cJSON_IsObject(const cJSON *const item);
-CJSON_PUBLIC(cJSON_bool) cJSON_IsRaw(const cJSON *const item);
+SP_JSON_API(sp_json_bool_t) sp_json_is_invalid(const sp_json_t *const item);
+SP_JSON_API(sp_json_bool_t) sp_json_is_bool(const sp_json_t *const item);
+SP_JSON_API(sp_json_bool_t) sp_json_is_null(const sp_json_t *const item);
+SP_JSON_API(sp_json_bool_t) sp_json_is_int(const sp_json_t *const item);
+SP_JSON_API(sp_json_bool_t) sp_json_is_number(const sp_json_t *const item);
+SP_JSON_API(sp_json_bool_t) sp_json_is_string(const sp_json_t *const item);
+SP_JSON_API(sp_json_bool_t) sp_json_is_array(const sp_json_t *const item);
+SP_JSON_API(sp_json_bool_t) sp_json_is_object(const sp_json_t *const item);
+SP_JSON_API(sp_json_bool_t) sp_json_is_raw(const sp_json_t *const item);
 
-/* These calls create a cJSON item of the appropriate type. */
-CJSON_PUBLIC(cJSON *) cJSON_CreateNull(void);
-CJSON_PUBLIC(cJSON *) cJSON_CreateBoolean(cJSON_bool boolean);
-CJSON_PUBLIC(cJSON *) cJSON_CreateInteger(long long num);
-CJSON_PUBLIC(cJSON *) cJSON_CreateNumber(double num);
-CJSON_PUBLIC(cJSON *) cJSON_CreateString(const char *string);
+/* These calls create a sp_json_t item of the appropriate type. */
+SP_JSON_API(sp_json_t *) sp_json_null_new(void);
+SP_JSON_API(sp_json_t *) sp_json_bool_new(sp_json_bool_t boolean);
+SP_JSON_API(sp_json_t *) sp_json_int_new(long long num);
+SP_JSON_API(sp_json_t *) sp_json_number_new(double num);
+SP_JSON_API(sp_json_t *) sp_json_string_new(const char *string);
 /* raw json */
-CJSON_PUBLIC(cJSON *) cJSON_CreateRaw(const char *raw);
-CJSON_PUBLIC(cJSON *) cJSON_CreateArray(void);
-CJSON_PUBLIC(cJSON *) cJSON_CreateObject(void);
+SP_JSON_API(sp_json_t *) sp_json_raw_new(const char *raw);
+SP_JSON_API(sp_json_t *) sp_json_array_new(void);
+SP_JSON_API(sp_json_t *) sp_json_object_new(void);
 
 /* Create a string where valuestring references a string so
- * it will not be freed by cJSON_Delete */
-CJSON_PUBLIC(cJSON *) cJSON_CreateStringReference(const char *string);
+ * it will not be freed by sp_json_delete */
+SP_JSON_API(sp_json_t *) sp_json_string_ref_new(const char *string);
 /* Create an object/array that only references it's elements so
- * they will not be freed by cJSON_Delete */
-CJSON_PUBLIC(cJSON *) cJSON_CreateObjectReference(const cJSON *child);
-CJSON_PUBLIC(cJSON *) cJSON_CreateArrayReference(const cJSON *child);
+ * they will not be freed by sp_json_delete */
+SP_JSON_API(sp_json_t *) sp_json_object_ref_new(const sp_json_t *child);
+SP_JSON_API(sp_json_t *) sp_json_array_ref_new(const sp_json_t *child);
 
 /* These utilities create an Array of count items.
  * The parameter count cannot be greater than the number of elements in the number array, otherwise
  * array access will be out of bounds.*/
-CJSON_PUBLIC(cJSON *) cJSON_CreateIntegerArray(const long long *numbers, int count);
-CJSON_PUBLIC(cJSON *) cJSON_CreateFloatArray(const float *numbers, int count);
-CJSON_PUBLIC(cJSON *) cJSON_CreateDoubleArray(const double *numbers, int count);
-CJSON_PUBLIC(cJSON *) cJSON_CreateStringArray(const char *const *strings, int count);
+SP_JSON_API(sp_json_t *) sp_json_int_array_new(const long long *numbers, int count);
+SP_JSON_API(sp_json_t *) sp_json_float_array_new(const float *numbers, int count);
+SP_JSON_API(sp_json_t *) sp_json_double_array_new(const double *numbers, int count);
+SP_JSON_API(sp_json_t *) sp_json_string_array_new(const char *const *strings, int count);
 
 /* Append item to the specified array/object. */
-CJSON_PUBLIC(cJSON_bool) cJSON_AddItemToArray(cJSON *array, cJSON *item);
-CJSON_PUBLIC(cJSON_bool) cJSON_AddItemToObject(cJSON *object, const char *string, cJSON *item);
+SP_JSON_API(sp_json_bool_t) sp_json_array_add(sp_json_t *array, sp_json_t *item);
+SP_JSON_API(sp_json_bool_t) sp_json_object_add(sp_json_t *object, const char *string, sp_json_t *item);
 /* Use this when string is definitely const (i.e. a literal, or as good as), and will definitely
- * survive the cJSON object. WARNING: When this function was used, make sure to always check that
- * (item->type & cJSON_StringIsConst) is zero before writing to `item->string` */
-CJSON_PUBLIC(cJSON_bool) cJSON_AddItemToObjectCS(cJSON *object, const char *string, cJSON *item);
+ * survive the sp_json_t object. WARNING: When this function was used, make sure to always check that
+ * (item->type & SP_JSON_STRING_IS_CONST) is zero before writing to `item->string` */
+SP_JSON_API(sp_json_bool_t) sp_json_object_add_cs(sp_json_t *object, const char *string, sp_json_t *item);
 /* Append reference to item to the specified array/object. Use this when you want to add an existing
- * cJSON to a new cJSON, but don't want to corrupt your existing cJSON. */
-CJSON_PUBLIC(cJSON_bool) cJSON_AddItemReferenceToArray(cJSON *array, cJSON *item);
-CJSON_PUBLIC(cJSON_bool)
-cJSON_AddItemReferenceToObject(cJSON *object, const char *string, cJSON *item);
+ * sp_json_t to a new sp_json_t, but don't want to corrupt your existing sp_json_t. */
+SP_JSON_API(sp_json_bool_t) sp_json_array_add_ref(sp_json_t *array, sp_json_t *item);
+SP_JSON_API(sp_json_bool_t)
+sp_json_object_add_ref(sp_json_t *object, const char *string, sp_json_t *item);
 
 /* Remove/Detach items from Arrays/Objects. */
-CJSON_PUBLIC(cJSON *) cJSON_DetachItemViaPointer(cJSON *parent, cJSON *const item);
-CJSON_PUBLIC(cJSON *) cJSON_DetachItemFromArray(cJSON *array, int which);
-CJSON_PUBLIC(void) cJSON_DeleteItemFromArray(cJSON *array, int which);
-CJSON_PUBLIC(cJSON *) cJSON_DetachItemFromObject(cJSON *object, const char *string);
-CJSON_PUBLIC(cJSON *) cJSON_DetachItemFromObjectCaseSensitive(cJSON *object, const char *string);
-CJSON_PUBLIC(void) cJSON_DeleteItemFromObject(cJSON *object, const char *string);
-CJSON_PUBLIC(void) cJSON_DeleteItemFromObjectCaseSensitive(cJSON *object, const char *string);
+SP_JSON_API(sp_json_t *) sp_json_detach_ptr(sp_json_t *parent, sp_json_t *const item);
+SP_JSON_API(sp_json_t *) sp_json_array_detach(sp_json_t *array, int which);
+SP_JSON_API(void) sp_json_array_delete_item(sp_json_t *array, int which);
+SP_JSON_API(sp_json_t *) sp_json_object_detach(sp_json_t *object, const char *string);
+SP_JSON_API(sp_json_t *) sp_json_object_detach_case(sp_json_t *object, const char *string);
+SP_JSON_API(void) sp_json_object_delete_item(sp_json_t *object, const char *string);
+SP_JSON_API(void) sp_json_object_delete_item_case(sp_json_t *object, const char *string);
 
 /* Update array items. */
-CJSON_PUBLIC(cJSON_bool)
-cJSON_InsertItemInArray(cJSON *array, int which,
-                        cJSON *newitem); /* Shifts pre-existing items to the right. */
-CJSON_PUBLIC(cJSON_bool)
-cJSON_ReplaceItemViaPointer(cJSON *const parent, cJSON *const item, cJSON *replacement);
-CJSON_PUBLIC(cJSON_bool) cJSON_ReplaceItemInArray(cJSON *array, int which, cJSON *newitem);
-CJSON_PUBLIC(cJSON_bool)
-cJSON_ReplaceItemInObject(cJSON *object, const char *string, cJSON *newitem);
-CJSON_PUBLIC(cJSON_bool)
-cJSON_ReplaceItemInObjectCaseSensitive(cJSON *object, const char *string, cJSON *newitem);
+SP_JSON_API(sp_json_bool_t)
+sp_json_array_insert(sp_json_t *array, int which,
+                        sp_json_t *newitem); /* Shifts pre-existing items to the right. */
+SP_JSON_API(sp_json_bool_t)
+sp_json_replace_ptr(sp_json_t *const parent, sp_json_t *const item, sp_json_t *replacement);
+SP_JSON_API(sp_json_bool_t) sp_json_array_replace(sp_json_t *array, int which, sp_json_t *newitem);
+SP_JSON_API(sp_json_bool_t)
+sp_json_object_replace(sp_json_t *object, const char *string, sp_json_t *newitem);
+SP_JSON_API(sp_json_bool_t)
+sp_json_object_replace_case(sp_json_t *object, const char *string, sp_json_t *newitem);
 
-/* Duplicate a cJSON item */
-CJSON_PUBLIC(cJSON *) cJSON_Duplicate(const cJSON *item, cJSON_bool recurse);
-/* Duplicate will create a new, identical cJSON item to the one you pass, in new memory that will
+/* Duplicate a sp_json_t item */
+SP_JSON_API(sp_json_t *) sp_json_dup(const sp_json_t *item, sp_json_bool_t recurse);
+/* Duplicate will create a new, identical sp_json_t item to the one you pass, in new memory that will
  * need to be released. With recurse!=0, it will duplicate any children connected to the item.
  * The item->next and ->prev pointers are always zero on return from Duplicate. */
-/* Recursively compare two cJSON items for equality. If either a or b is NULL or invalid, they will
+/* Recursively compare two sp_json_t items for equality. If either a or b is NULL or invalid, they will
  * be considered unequal. case_sensitive determines if object keys are treated case sensitive (1) or
  * case insensitive (0) */
-CJSON_PUBLIC(cJSON_bool)
-cJSON_Compare(const cJSON *const a, const cJSON *const b, const cJSON_bool case_sensitive);
+SP_JSON_API(sp_json_bool_t)
+sp_json_compare(const sp_json_t *const a, const sp_json_t *const b, const sp_json_bool_t case_sensitive);
 
 /* Minify a strings, remove blank characters(such as ' ', '\t', '\r', '\n') from strings.
  * The input pointer json cannot point to a read-only address area, such as a string constant,
  * but should point to a readable and writable address area. */
-CJSON_PUBLIC(void) cJSON_Minify(char *json);
+SP_JSON_API(void) sp_json_minify(char *json);
 
 /* Helper functions for creating and adding items to an object at the same time.
  * They return the added item or NULL on failure. */
-CJSON_PUBLIC(cJSON *) cJSON_AddNullToObject(cJSON *const object, const char *const name);
-CJSON_PUBLIC(cJSON *) cJSON_AddTrueToObject(cJSON *const object, const char *const name);
-CJSON_PUBLIC(cJSON *) cJSON_AddFalseToObject(cJSON *const object, const char *const name);
-CJSON_PUBLIC(cJSON *)
-cJSON_AddBoolToObject(cJSON *const object, const char *const name, const cJSON_bool boolean);
-CJSON_PUBLIC(cJSON *)
-cJSON_AddIntegerToObject(cJSON *const object, const char *const name, const long long number);
-CJSON_PUBLIC(cJSON *)
-cJSON_AddNumberToObject(cJSON *const object, const char *const name, const double number);
-CJSON_PUBLIC(cJSON *)
-cJSON_AddStringToObject(cJSON *const object, const char *const name, const char *const string);
-CJSON_PUBLIC(cJSON *)
-cJSON_AddRawToObject(cJSON *const object, const char *const name, const char *const raw);
-CJSON_PUBLIC(cJSON *) cJSON_AddObjectToObject(cJSON *const object, const char *const name);
-CJSON_PUBLIC(cJSON *) cJSON_AddArrayToObject(cJSON *const object, const char *const name);
+SP_JSON_API(sp_json_t *) sp_json_object_add_null(sp_json_t *const object, const char *const name);
+SP_JSON_API(sp_json_t *) sp_json_object_add_true(sp_json_t *const object, const char *const name);
+SP_JSON_API(sp_json_t *) sp_json_object_add_false(sp_json_t *const object, const char *const name);
+SP_JSON_API(sp_json_t *)
+sp_json_object_add_bool(sp_json_t *const object, const char *const name, const sp_json_bool_t boolean);
+SP_JSON_API(sp_json_t *)
+sp_json_object_add_int(sp_json_t *const object, const char *const name, const long long number);
+SP_JSON_API(sp_json_t *)
+sp_json_object_add_number(sp_json_t *const object, const char *const name, const double number);
+SP_JSON_API(sp_json_t *)
+sp_json_object_add_string(sp_json_t *const object, const char *const name, const char *const string);
+SP_JSON_API(sp_json_t *)
+sp_json_object_add_raw(sp_json_t *const object, const char *const name, const char *const raw);
+SP_JSON_API(sp_json_t *) sp_json_object_add_object(sp_json_t *const object, const char *const name);
+SP_JSON_API(sp_json_t *) sp_json_object_add_array(sp_json_t *const object, const char *const name);
 
 /* When assigning an integer value, it needs to be propagated to valuedouble too. */
-#define cJSON_SetIntegerValue(object, number)                                                      \
+#define sp_json_set_int_value(object, number)                                                      \
     ((object != NULL) ? (object)->valueint = (number) : (number))
-/* helper for the cJSON_SetNumberValue macro */
-#define cJSON_SetNumberValue(object, number)                                                       \
+/* helper for the sp_json_set_number_value macro */
+#define sp_json_set_number_value(object, number)                                                       \
     ((object != NULL) ? (object)->valuedouble = (number) : (number))
-/* Change the valuestring of a cJSON_String object, only takes effect when type of object is
- * cJSON_String */
-CJSON_PUBLIC(char *) cJSON_SetValuestring(cJSON *object, const char *valuestring);
+/* Change the valuestring of a SP_JSON_STRING object, only takes effect when type of object is
+ * SP_JSON_STRING */
+SP_JSON_API(char *) sp_json_set_valuestring(sp_json_t *object, const char *valuestring);
 
 /* Macro for iterating over an array or object */
-#define cJSON_ArrayForEach(element, array)                                                         \
+#define SP_JSON_ARRAY_FOREACH(element, array)                                                         \
     for (element = (array != NULL) ? (array)->child : NULL; element != NULL;                       \
          element = element->next)
 
-/* malloc/free objects using the malloc/free functions that have been set with cJSON_InitHooks */
-CJSON_PUBLIC(void *) cJSON_malloc(size_t size);
-CJSON_PUBLIC(void) cJSON_free(void *object);
+/* malloc/free objects using the malloc/free functions that have been set with sp_json_init_hooks */
+SP_JSON_API(void *) sp_json_malloc(size_t size);
+SP_JSON_API(void) sp_json_free(void *object);
 
 #ifdef __cplusplus
 } // extern "C"
 #endif
 
-#endif // SPARROW_C_CJSON_H_
+#endif // SPARROW_C_JSON_H_
