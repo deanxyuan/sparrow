@@ -8,7 +8,7 @@
 #include <cstdio>
 #include <sstream>
 
-namespace sparrow {
+namespace sp {
 
 Args::Args(const std::string& description)
     : description_(description), help_flag_(false) {}
@@ -163,4 +163,4 @@ std::string Args::Help() const {
 
 void Args::PrintHelp() const { fputs(Help().c_str(), stderr); }
 
-}  // namespace sparrow
+}  // namespace sp

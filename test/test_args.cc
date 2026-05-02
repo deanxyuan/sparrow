@@ -7,7 +7,7 @@
 #include "sparrow/args.h"
 
 TEST(ArgsTest, IntOption) {
-    sparrow::Args args("test");
+    sp::Args args("test");
     int& port = args.Int("--port", 8080, "listen port");
     ASSERT_EQ(port, 8080);
 
@@ -17,7 +17,7 @@ TEST(ArgsTest, IntOption) {
 }
 
 TEST(ArgsTest, StringOption) {
-    sparrow::Args args("test");
+    sp::Args args("test");
     std::string& host = args.String("--host", "0.0.0.0", "bind addr");
     ASSERT_EQ(host, "0.0.0.0");
 
@@ -27,7 +27,7 @@ TEST(ArgsTest, StringOption) {
 }
 
 TEST(ArgsTest, FlagOption) {
-    sparrow::Args args("test");
+    sp::Args args("test");
     bool& verbose = args.Flag("--verbose", "verbose output");
     ASSERT_TRUE(!verbose);
 
@@ -37,7 +37,7 @@ TEST(ArgsTest, FlagOption) {
 }
 
 TEST(ArgsTest, SpaceSeparated) {
-    sparrow::Args args("test");
+    sp::Args args("test");
     int& port = args.Int("--port", 0, "");
     std::string& host = args.String("--host", "", "");
 
@@ -48,7 +48,7 @@ TEST(ArgsTest, SpaceSeparated) {
 }
 
 TEST(ArgsTest, RestArgs) {
-    sparrow::Args args("test");
+    sp::Args args("test");
     int& port = args.Int("--port", 0, "");
 
     const char* argv[] = {"test", "file1.txt", "--port=100", "file2.txt"};
@@ -60,13 +60,13 @@ TEST(ArgsTest, RestArgs) {
 }
 
 TEST(ArgsTest, HelpFlag) {
-    sparrow::Args args("test");
+    sp::Args args("test");
     const char* argv[] = {"test", "--help"};
     ASSERT_TRUE(!args.Parse(2, const_cast<char**>(argv)));
 }
 
 TEST(ArgsTest, HelpText) {
-    sparrow::Args args("My test program");
+    sp::Args args("My test program");
     args.Int("--port", 8080, "listen port");
     args.String("--host", "localhost", "bind host");
     args.Flag("--verbose", "verbose mode");
@@ -78,7 +78,7 @@ TEST(ArgsTest, HelpText) {
 }
 
 TEST(ArgsTest, Program) {
-    sparrow::Args args("test");
+    sp::Args args("test");
     const char* argv[] = {"myprogram", "--port=100"};
     ASSERT_TRUE(args.Parse(2, const_cast<char**>(argv)));
     ASSERT_EQ(args.Program(), "myprogram");

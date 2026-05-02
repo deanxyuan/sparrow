@@ -8,7 +8,7 @@
 
 #include <string>
 
-namespace sparrow {
+namespace sp {
 // returns the current working directory
 std::string GetWorkDirectory();
 
@@ -28,7 +28,7 @@ void SleepForMicroseconds(int micros);
 
 // Return error description, error code from errno or getlasterror
 std::string ErrorDescription(const std::string &prefix = std::string());
-} // namespace sparrow
+} // namespace sp
 
 // get evn
 

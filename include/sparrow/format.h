@@ -17,7 +17,7 @@
 #include "sparrow/c/format.h"
 #include "sparrow/common.h"
 
-namespace sparrow {
+namespace sp {
 
 namespace internal {
 template <typename T>
@@ -335,5 +335,5 @@ inline std::string unhex(const std::string &input) {
     return output;
 }
 
-} // namespace sparrow
+} // namespace sp
 #endif // SPARROW_FORMAT_H_

@@ -13,19 +13,19 @@
 #include "sparrow/thread_pool.h"
 
 TEST(ThreadPoolTest, SubmitReturnsValue) {
-    sparrow::ThreadPool pool(2);
+    sp::ThreadPool pool(2);
     auto fut = pool.Submit([]() { return 42; });
     ASSERT_EQ(fut.get(), 42);
 }
 
 TEST(ThreadPoolTest, SubmitWithArgs) {
-    sparrow::ThreadPool pool(2);
+    sp::ThreadPool pool(2);
     auto fut = pool.Submit([](int a, int b) { return a + b; }, 10, 20);
     ASSERT_EQ(fut.get(), 30);
 }
 
 TEST(ThreadPoolTest, ParallelExecution) {
-    sparrow::ThreadPool pool(4);
+    sp::ThreadPool pool(4);
     std::vector<std::future<int>> futures;
     for (int i = 0; i < 100; ++i) {
         futures.push_back(pool.Submit([i]() { return i * i; }));
@@ -36,7 +36,7 @@ TEST(ThreadPoolTest, ParallelExecution) {
 }
 
 TEST(ThreadPoolTest, ConcurrentWrites) {
-    sparrow::ThreadPool pool(4);
+    sp::ThreadPool pool(4);
     std::atomic<int> counter(0);
     std::vector<std::future<void>> futures;
     for (int i = 0; i < 1000; ++i) {
@@ -47,7 +47,7 @@ TEST(ThreadPoolTest, ConcurrentWrites) {
 }
 
 TEST(ThreadPoolTest, Size) {
-    sparrow::ThreadPool pool(3);
+    sp::ThreadPool pool(3);
     ASSERT_EQ(pool.Size(), 3u);
 }
 

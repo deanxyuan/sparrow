@@ -9,7 +9,7 @@
 #include "sparrow/ring_buffer.h"
 
 TEST(RingBufferTest, PushPop) {
-    sparrow::RingBuffer<int, 4> rb;
+    sp::RingBuffer<int, 4> rb;
     ASSERT_TRUE(rb.Empty());
 
     int val;
@@ -25,7 +25,7 @@ TEST(RingBufferTest, PushPop) {
 }
 
 TEST(RingBufferTest, FullAndWrap) {
-    sparrow::RingBuffer<int, 4> rb;
+    sp::RingBuffer<int, 4> rb;
     // Capacity 4 means 3 usable slots (1 wasted for full/empty detection)
     ASSERT_TRUE(rb.Push(1));
     ASSERT_TRUE(rb.Push(2));
@@ -50,12 +50,12 @@ TEST(RingBufferTest, FullAndWrap) {
 }
 
 TEST(RingBufferTest, Capacity) {
-    sparrow::RingBuffer<int, 8> rb;
+    sp::RingBuffer<int, 8> rb;
     ASSERT_EQ(rb.capacity(), 8u);
 }
 
 TEST(RingBufferTest, SPSCConcurrent) {
-    sparrow::RingBuffer<int, 64> rb;
+    sp::RingBuffer<int, 64> rb;
     std::atomic<bool> done(false);
     std::atomic<int> sum(0);
 

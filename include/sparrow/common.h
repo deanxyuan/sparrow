@@ -11,7 +11,7 @@
 #include "sparrow/c/types.h"
 #include "sparrow/c/file.h"
 
-namespace sparrow {
+namespace sp {
 
 class Buffer final {
 public:
@@ -48,6 +48,6 @@ private:
     sp_handle_t fd_;
 };
 
-} // namespace sparrow
+} // namespace sp
 
 #endif // SPARROW_COMMON_H_

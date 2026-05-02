@@ -13,7 +13,7 @@
 #include <string>
 
 #include "sparrow/c/hash/murmur_hash.h"
-namespace sparrow {
+namespace sp {
 
 /* compute the hash of key (length len) */
 inline uint32_t hash32(const void *key, int32_t len, uint32_t seed = 0) {
@@ -33,5 +33,5 @@ template <size_t SIZE>
 inline uint32_t hash32(const std::array<char, SIZE> &buff, uint32_t seed = 0) {
     return murmur_hash_32(buff.data(), SIZE, seed);
 }
-} // namespace sparrow
+} // namespace sp
 #endif /* SPARROW_HASH_H_ */

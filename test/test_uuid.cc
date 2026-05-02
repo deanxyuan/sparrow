@@ -7,13 +7,13 @@
 #include "sparrow/uuid.h"
 
 TEST(UUIDTest, GenerateIsValid) {
-    sparrow::UUID u = sparrow::UUID::Generate();
+    sp::UUID u = sp::UUID::Generate();
     std::string s = u.ToString();
-    ASSERT_TRUE(sparrow::UUID::IsValid(s));
+    ASSERT_TRUE(sp::UUID::IsValid(s));
 }
 
 TEST(UUIDTest, ToStringFormat) {
-    sparrow::UUID u = sparrow::UUID::Generate();
+    sp::UUID u = sp::UUID::Generate();
     std::string s = u.ToString();
     ASSERT_EQ(s.size(), 36u);
     ASSERT_EQ(s[8], '-');
@@ -23,48 +23,48 @@ TEST(UUIDTest, ToStringFormat) {
 }
 
 TEST(UUIDTest, Version4) {
-    sparrow::UUID u = sparrow::UUID::Generate();
+    sp::UUID u = sp::UUID::Generate();
     std::string s = u.ToString();
     // Version nibble is at position 14 (the char after the second hyphen)
     ASSERT_EQ(s[14], '4');
 }
 
 TEST(UUIDTest, Variant1) {
-    sparrow::UUID u = sparrow::UUID::Generate();
+    sp::UUID u = sp::UUID::Generate();
     // Variant bits: data[8] high 2 bits = 10
     ASSERT_EQ((u.Data()[8] >> 6) & 0x03, 2u);
 }
 
 TEST(UUIDTest, Uniqueness) {
-    sparrow::UUID u1 = sparrow::UUID::Generate();
-    sparrow::UUID u2 = sparrow::UUID::Generate();
+    sp::UUID u1 = sp::UUID::Generate();
+    sp::UUID u2 = sp::UUID::Generate();
     ASSERT_NE(u1.ToString(), u2.ToString());
     ASSERT_TRUE(u1 != u2);
 }
 
 TEST(UUIDTest, DefaultIsZero) {
-    sparrow::UUID u;
+    sp::UUID u;
     ASSERT_EQ(u.ToString(), "00000000-0000-0000-0000-000000000000");
 }
 
 TEST(UUIDTest, FromStringRoundtrip) {
-    sparrow::UUID u1 = sparrow::UUID::Generate();
+    sp::UUID u1 = sp::UUID::Generate();
     std::string s = u1.ToString();
-    sparrow::UUID u2 = sparrow::UUID::FromString(s);
+    sp::UUID u2 = sp::UUID::FromString(s);
     ASSERT_EQ(u1.ToString(), u2.ToString());
     ASSERT_TRUE(u1 == u2);
 }
 
 TEST(UUIDTest, IsValid) {
-    ASSERT_TRUE(sparrow::UUID::IsValid("550e8400-e29b-41d4-a716-446655440000"));
-    ASSERT_TRUE(sparrow::UUID::IsValid("550E8400-E29B-41D4-A716-446655440000"));
-    ASSERT_TRUE(!sparrow::UUID::IsValid("not-a-uuid"));
-    ASSERT_TRUE(!sparrow::UUID::IsValid(""));
-    ASSERT_TRUE(!sparrow::UUID::IsValid("550e8400-e29b-41d4-a716-44665544000"));  // too short
+    ASSERT_TRUE(sp::UUID::IsValid("550e8400-e29b-41d4-a716-446655440000"));
+    ASSERT_TRUE(sp::UUID::IsValid("550E8400-E29B-41D4-A716-446655440000"));
+    ASSERT_TRUE(!sp::UUID::IsValid("not-a-uuid"));
+    ASSERT_TRUE(!sp::UUID::IsValid(""));
+    ASSERT_TRUE(!sp::UUID::IsValid("550e8400-e29b-41d4-a716-44665544000"));  // too short
 }
 
 TEST(UUIDTest, FromStringInvalid) {
-    sparrow::UUID u = sparrow::UUID::FromString("bad");
+    sp::UUID u = sp::UUID::FromString("bad");
     ASSERT_EQ(u.ToString(), "00000000-0000-0000-0000-000000000000");
 }
 

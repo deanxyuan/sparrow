@@ -10,7 +10,7 @@
 
 #include <string>
 
-namespace sparrow {
+namespace sp {
 
 #ifdef _WIN32
 namespace api {
@@ -320,4 +320,4 @@ void BaseFile::Reset() {
     }
 }
 
-} // namespace sparrow
+} // namespace sp

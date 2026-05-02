@@ -9,7 +9,7 @@
 #include <string>
 #include <vector>
 
-namespace sparrow {
+namespace sp {
 
 // ---- Concatenation ----
 
@@ -126,6 +126,6 @@ inline std::string ToString<double>(const double& v) { return std::to_string(v);
 template <>
 inline std::string ToString<long double>(const long double& v) { return std::to_string(v); }
 
-}  // namespace sparrow
+}  // namespace sp
 
 #endif  // SPARROW_STR_H_

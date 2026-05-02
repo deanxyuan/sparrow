@@ -11,7 +11,7 @@
 #include <unordered_map>
 #include <utility>
 
-namespace sparrow {
+namespace sp {
 
 template <typename Key, typename Value>
 class LRUCache {
@@ -63,6 +63,6 @@ private:
     std::unordered_map<Key, typename decltype(list_)::iterator> map_;
 };
 
-}  // namespace sparrow
+}  // namespace sp
 
 #endif  // SPARROW_LRU_CACHE_H_

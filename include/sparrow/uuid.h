@@ -9,7 +9,7 @@
 #include <stdint.h>
 #include <string>
 
-namespace sparrow {
+namespace sp {
 
 class UUID {
 public:
@@ -37,6 +37,6 @@ private:
     uint8_t data_[16];
 };
 
-}  // namespace sparrow
+}  // namespace sp
 
 #endif  // SPARROW_UUID_H_

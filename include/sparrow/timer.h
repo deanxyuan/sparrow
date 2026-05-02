@@ -10,7 +10,7 @@
 #include <cstdio>
 #include <string>
 
-namespace sparrow {
+namespace sp {
 
 class StopWatch {
 public:
@@ -73,6 +73,6 @@ private:
     StopWatch sw_;
 };
 
-}  // namespace sparrow
+}  // namespace sp
 
 #endif  // SPARROW_TIMER_H_

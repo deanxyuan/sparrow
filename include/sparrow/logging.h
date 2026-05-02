@@ -8,7 +8,7 @@
 #include <sstream>
 #include <string>
 
-namespace sparrow {
+namespace sp {
 namespace logging {
 
 enum Level { TRACE = 0, DEBUG = 1, INFO = 2, WARN = 3, ERROR = 4, FATAL = 5, OFF = 6 };
@@ -41,22 +41,22 @@ private:
 };
 
 }  // namespace logging
-}  // namespace sparrow
+}  // namespace sp
 
 #ifndef SPARROW_MIN_LOG_LEVEL
-#define SPARROW_MIN_LOG_LEVEL ::sparrow::logging::TRACE
+#define SPARROW_MIN_LOG_LEVEL ::sp::logging::TRACE
 #endif
 
 #define SP_LOG(level) \
     for (bool _sp_log_cond_ = (level) >= SPARROW_MIN_LOG_LEVEL; \
          _sp_log_cond_; _sp_log_cond_ = false) \
-        ::sparrow::logging::LogStream(level, __FILE__, __LINE__)
+        ::sp::logging::LogStream(level, __FILE__, __LINE__)
 
-#define SP_LOG_TRACE SP_LOG(::sparrow::logging::TRACE)
-#define SP_LOG_DEBUG SP_LOG(::sparrow::logging::DEBUG)
-#define SP_LOG_INFO  SP_LOG(::sparrow::logging::INFO)
-#define SP_LOG_WARN  SP_LOG(::sparrow::logging::WARN)
-#define SP_LOG_ERROR SP_LOG(::sparrow::logging::ERROR)
-#define SP_LOG_FATAL SP_LOG(::sparrow::logging::FATAL)
+#define SP_LOG_TRACE SP_LOG(::sp::logging::TRACE)
+#define SP_LOG_DEBUG SP_LOG(::sp::logging::DEBUG)
+#define SP_LOG_INFO  SP_LOG(::sp::logging::INFO)
+#define SP_LOG_WARN  SP_LOG(::sp::logging::WARN)
+#define SP_LOG_ERROR SP_LOG(::sp::logging::ERROR)
+#define SP_LOG_FATAL SP_LOG(::sp::logging::FATAL)
 
 #endif  // SPARROW_LOGGING_H_

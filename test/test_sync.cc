@@ -12,14 +12,14 @@
 #include "sparrow/sync.h"
 
 TEST(SyncTest, LatchBasic) {
-    sparrow::Latch latch(1);
+    sp::Latch latch(1);
     latch.CountDown();
     latch.Wait();  // should not block
     ASSERT_TRUE(true);
 }
 
 TEST(SyncTest, LatchMultiCount) {
-    sparrow::Latch latch(3);
+    sp::Latch latch(3);
     std::atomic<int> value(0);
     std::thread t([&]() {
         latch.Wait();
@@ -33,14 +33,14 @@ TEST(SyncTest, LatchMultiCount) {
 }
 
 TEST(SyncTest, LatchCountDownBy) {
-    sparrow::Latch latch(5);
+    sp::Latch latch(5);
     latch.CountDown(5);
     latch.Wait();
     ASSERT_TRUE(true);
 }
 
 TEST(SyncTest, SemaphoreBasic) {
-    sparrow::Semaphore sem(1);
+    sp::Semaphore sem(1);
     sem.Acquire();
     std::atomic<bool> done(false);
     std::thread t([&]() {
@@ -55,7 +55,7 @@ TEST(SyncTest, SemaphoreBasic) {
 }
 
 TEST(SyncTest, SemaphoreMultiRelease) {
-    sparrow::Semaphore sem(0);
+    sp::Semaphore sem(0);
     std::atomic<int> count(0);
     std::vector<std::thread> threads;
     for (int i = 0; i < 3; ++i) {
@@ -72,7 +72,7 @@ TEST(SyncTest, SemaphoreMultiRelease) {
 }
 
 TEST(SyncTest, OnceFlagRunsOnce) {
-    sparrow::OnceFlag once;
+    sp::OnceFlag once;
     int count = 0;
     auto fn = [&]() { ++count; };
     std::vector<std::thread> threads;

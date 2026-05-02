@@ -10,7 +10,7 @@
 #include <string>
 #include <vector>
 
-namespace sparrow {
+namespace sp {
 
 class Config {
 public:
@@ -41,6 +41,6 @@ private:
     std::map<std::string, std::map<std::string, std::string>> data_;
 };
 
-}  // namespace sparrow
+}  // namespace sp
 
 #endif  // SPARROW_CONFIG_H_

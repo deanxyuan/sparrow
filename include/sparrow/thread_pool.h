@@ -14,7 +14,7 @@
 #include <thread>
 #include <vector>
 
-namespace sparrow {
+namespace sp {
 
 class ThreadPool {
 public:
@@ -82,6 +82,6 @@ auto ThreadPool::Submit(F&& f, Args&&... args) -> std::future<decltype(f(args...
     return result;
 }
 
-}  // namespace sparrow
+}  // namespace sp
 
 #endif  // SPARROW_THREAD_POOL_H_

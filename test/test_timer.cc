@@ -7,7 +7,7 @@
 #include "sparrow/timer.h"
 
 TEST(TimerTest, StopWatchMeasuresTime) {
-    sparrow::StopWatch sw;
+    sp::StopWatch sw;
     // Busy wait a tiny bit
     volatile int x = 0;
     for (int i = 0; i < 100000; ++i) x += i;
@@ -16,7 +16,7 @@ TEST(TimerTest, StopWatchMeasuresTime) {
 }
 
 TEST(TimerTest, StopWatchReset) {
-    sparrow::StopWatch sw;
+    sp::StopWatch sw;
     volatile int x = 0;
     for (int i = 0; i < 100000; ++i) x += i;
     (void)x;
@@ -27,18 +27,18 @@ TEST(TimerTest, StopWatchReset) {
 }
 
 TEST(TimerTest, StopWatchElapsedMs) {
-    sparrow::StopWatch sw;
+    sp::StopWatch sw;
     ASSERT_GE(sw.ElapsedMs(), 0);
 }
 
 TEST(TimerTest, DeadlineExpired) {
-    sparrow::Deadline dl(0);
+    sp::Deadline dl(0);
     ASSERT_TRUE(dl.IsExpired());
     ASSERT_EQ(dl.RemainingMs(), 0);
 }
 
 TEST(TimerTest, DeadlineNotExpired) {
-    sparrow::Deadline dl(60000);  // 60 seconds
+    sp::Deadline dl(60000);  // 60 seconds
     ASSERT_TRUE(!dl.IsExpired());
     ASSERT_GT(dl.RemainingMs(), 0);
 }
@@ -46,7 +46,7 @@ TEST(TimerTest, DeadlineNotExpired) {
 TEST(TimerTest, ScopedTimer) {
     // Just verify it doesn't crash
     {
-        sparrow::ScopedTimer t("test_scope");
+        sp::ScopedTimer t("test_scope");
     }
     ASSERT_TRUE(true);
 }

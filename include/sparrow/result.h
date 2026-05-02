@@ -11,7 +11,7 @@
 #include <type_traits>
 #include <utility>
 
-namespace sparrow {
+namespace sp {
 
 template <typename T, typename E = std::string>
 class Result {
@@ -77,6 +77,6 @@ private:
     bool ok_;
 };
 
-}  // namespace sparrow
+}  // namespace sp
 
 #endif  // SPARROW_RESULT_H_

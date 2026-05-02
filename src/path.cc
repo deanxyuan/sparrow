@@ -8,7 +8,7 @@
 #include <string>
 #include <vector>
 
-namespace sparrow {
+namespace sp {
 namespace path {
 
 std::string Dirname(const std::string& path) {
@@ -91,4 +91,4 @@ std::string Normalize(const std::string& path) {
 }
 
 }  // namespace path
-}  // namespace sparrow
+}  // namespace sp

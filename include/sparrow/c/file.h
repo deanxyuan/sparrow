@@ -67,7 +67,7 @@ int sp_file_exists(const char *p);
 #ifdef __cplusplus
 } /* end extern "C" */
 
-namespace sparrow {
+namespace sp {
 namespace api {
 typedef sp_handle_t Handle;
 using where = sp_where_t;
@@ -81,7 +81,7 @@ const int CREATE = FS_CREATE;
 const int TRUNCATE = FS_TRUNCATE;
 }  // namespace option
 }  // namespace api
-}  // namespace sparrow
+}  // namespace sp
 
 #endif
 

@@ -8,7 +8,7 @@
 #include <cstdlib>
 #include <sstream>
 
-namespace sparrow {
+namespace sp {
 
 URL URL::Parse(const std::string& url_str) {
     URL url;
@@ -128,4 +128,4 @@ std::string UrlDecode(const std::string& input) {
     return result;
 }
 
-}  // namespace sparrow
+}  // namespace sp

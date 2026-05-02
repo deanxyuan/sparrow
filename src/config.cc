@@ -10,7 +10,7 @@
 #include <fstream>
 #include <sstream>
 
-namespace sparrow {
+namespace sp {
 
 static std::string TrimLine(const std::string& line) {
     size_t start = 0;
@@ -157,4 +157,4 @@ std::vector<std::string> Config::Keys(const std::string& section) const {
     return result;
 }
 
-}  // namespace sparrow
+}  // namespace sp

@@ -10,7 +10,7 @@
 #include <time.h>
 #include <mutex>
 
-namespace sparrow {
+namespace sp {
 namespace logging {
 
 namespace {
@@ -89,4 +89,4 @@ void WriteLog(Level level, const char* file, int line, const std::string& messag
 }
 
 }  // namespace logging
-}  // namespace sparrow
+}  // namespace sp

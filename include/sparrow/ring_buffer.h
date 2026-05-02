@@ -9,7 +9,7 @@
 #include <atomic>
 #include <cstddef>
 
-namespace sparrow {
+namespace sp {
 
 template <typename T, size_t Capacity>
 class RingBuffer {
@@ -61,6 +61,6 @@ private:
     std::atomic<size_t> tail_;
 };
 
-}  // namespace sparrow
+}  // namespace sp
 
 #endif  // SPARROW_RING_BUFFER_H_

@@ -10,29 +10,29 @@
 
 TEST(CompressionTest, GzipRoundtrip) {
     std::string original = "Hello, World! This is a test of gzip compression.";
-    std::string compressed = sparrow::GzipCompress(original);
+    std::string compressed = sp::GzipCompress(original);
     ASSERT_TRUE(!compressed.empty());
-    std::string decompressed = sparrow::GzipDecompress(compressed);
+    std::string decompressed = sp::GzipDecompress(compressed);
     ASSERT_EQ(original, decompressed);
 }
 
 TEST(CompressionTest, ZlibRoundtrip) {
     std::string original = "Hello, World! This is a test of zlib compression.";
-    std::string compressed = sparrow::ZlibCompress(original);
+    std::string compressed = sp::ZlibCompress(original);
     ASSERT_TRUE(!compressed.empty());
-    std::string decompressed = sparrow::ZlibDecompress(compressed);
+    std::string decompressed = sp::ZlibDecompress(compressed);
     ASSERT_EQ(original, decompressed);
 }
 
 TEST(CompressionTest, CompressReducesSize) {
     std::string original(1000, 'A');  // 1000 As
-    std::string compressed = sparrow::GzipCompress(original);
+    std::string compressed = sp::GzipCompress(original);
     ASSERT_LT(compressed.size(), original.size());
 }
 
 TEST(CompressionTest, EmptyInput) {
-    ASSERT_EQ(sparrow::GzipCompress(std::string()), "");
-    ASSERT_EQ(sparrow::GzipDecompress(std::string()), "");
+    ASSERT_EQ(sp::GzipCompress(std::string()), "");
+    ASSERT_EQ(sp::GzipDecompress(std::string()), "");
 }
 #else
 TEST(CompressionTest, Skipped) {

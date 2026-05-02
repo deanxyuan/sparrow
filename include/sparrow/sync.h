@@ -10,7 +10,7 @@
 #include <condition_variable>
 #include <mutex>
 
-namespace sparrow {
+namespace sp {
 
 class Latch {
 public:
@@ -77,6 +77,6 @@ private:
     std::mutex mutex_;
 };
 
-}  // namespace sparrow
+}  // namespace sp
 
 #endif  // SPARROW_SYNC_H_

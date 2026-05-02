@@ -13,7 +13,7 @@
 #include <random>
 #include <string>
 
-namespace sparrow {
+namespace sp {
 
 namespace internal {
 
@@ -64,6 +64,6 @@ inline void Shuffle(Container& container) {
     std::shuffle(container.begin(), container.end(), internal::Engine());
 }
 
-}  // namespace sparrow
+}  // namespace sp
 
 #endif  // SPARROW_RANDOM_H_

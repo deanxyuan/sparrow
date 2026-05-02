@@ -9,7 +9,7 @@
 #include <map>
 #include <string>
 
-namespace sparrow {
+namespace sp {
 
 class URL {
 public:
@@ -37,6 +37,6 @@ private:
 std::string UrlEncode(const std::string& input);
 std::string UrlDecode(const std::string& input);
 
-}  // namespace sparrow
+}  // namespace sp
 
 #endif  // SPARROW_URL_H_

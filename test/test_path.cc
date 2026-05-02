@@ -6,7 +6,7 @@
 #include "test/util/testutil.h"
 #include "sparrow/path.h"
 
-using namespace sparrow::path;
+using namespace sp::path;
 
 TEST(PathTest, Join) {
     ASSERT_EQ(Join("foo", "bar"), "foo/bar");

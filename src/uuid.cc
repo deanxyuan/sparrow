@@ -20,7 +20,7 @@
 #include <unistd.h>
 #endif
 
-namespace sparrow {
+namespace sp {
 
 UUID::UUID() { std::memset(data_, 0, sizeof(data_)); }
 
@@ -108,4 +108,4 @@ bool UUID::operator==(const UUID& other) const {
     return std::memcmp(data_, other.data_, 16) == 0;
 }
 
-}  // namespace sparrow
+}  // namespace sp

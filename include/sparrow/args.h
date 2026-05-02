@@ -10,7 +10,7 @@
 #include <string>
 #include <vector>
 
-namespace sparrow {
+namespace sp {
 
 class Args {
 public:
@@ -60,6 +60,6 @@ private:
     bool help_flag_;
 };
 
-}  // namespace sparrow
+}  // namespace sp
 
 #endif  // SPARROW_ARGS_H_

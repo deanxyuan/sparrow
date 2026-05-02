@@ -29,28 +29,28 @@ protected:
     LogCapture capture_;
 
     void SetUp() override {
-        ::sparrow::logging::SetLevel(::sparrow::logging::TRACE);
-        ::sparrow::logging::SetCallback(nullptr, nullptr);
+        ::sp::logging::SetLevel(::sp::logging::TRACE);
+        ::sp::logging::SetCallback(nullptr, nullptr);
     }
     void TearDown() override {
-        ::sparrow::logging::SetLevel(::sparrow::logging::TRACE);
-        ::sparrow::logging::SetCallback(nullptr, nullptr);
+        ::sp::logging::SetLevel(::sp::logging::TRACE);
+        ::sp::logging::SetCallback(nullptr, nullptr);
     }
 };
 
 TEST_F(LoggingTest, StreamOutput) {
-    ::sparrow::logging::SetCallback(LogCapture::Callback, &capture_);
+    ::sp::logging::SetCallback(LogCapture::Callback, &capture_);
 
     SP_LOG_INFO << "test message " << 42;
     ASSERT_EQ(capture_.messages.size(), 1u);
     ASSERT_NE(capture_.messages[0].find("INFO"), std::string::npos);
     ASSERT_NE(capture_.messages[0].find("test message 42"), std::string::npos);
-    ASSERT_EQ(capture_.levels[0], ::sparrow::logging::INFO);
+    ASSERT_EQ(capture_.levels[0], ::sp::logging::INFO);
 }
 
 TEST_F(LoggingTest, LevelFiltering) {
-    ::sparrow::logging::SetLevel(::sparrow::logging::WARN);
-    ::sparrow::logging::SetCallback(LogCapture::Callback, &capture_);
+    ::sp::logging::SetLevel(::sp::logging::WARN);
+    ::sp::logging::SetCallback(LogCapture::Callback, &capture_);
 
     SP_LOG_DEBUG << "should not appear";
     SP_LOG_INFO << "should not appear";
@@ -58,18 +58,18 @@ TEST_F(LoggingTest, LevelFiltering) {
     SP_LOG_ERROR << "should appear";
 
     ASSERT_EQ(capture_.messages.size(), 2u);
-    ASSERT_EQ(capture_.levels[0], ::sparrow::logging::WARN);
-    ASSERT_EQ(capture_.levels[1], ::sparrow::logging::ERROR);
+    ASSERT_EQ(capture_.levels[0], ::sp::logging::WARN);
+    ASSERT_EQ(capture_.levels[1], ::sp::logging::ERROR);
 }
 
 TEST_F(LoggingTest, GetSetLevel) {
-    ASSERT_EQ(::sparrow::logging::GetLevel(), ::sparrow::logging::TRACE);
-    ::sparrow::logging::SetLevel(::sparrow::logging::ERROR);
-    ASSERT_EQ(::sparrow::logging::GetLevel(), ::sparrow::logging::ERROR);
+    ASSERT_EQ(::sp::logging::GetLevel(), ::sp::logging::TRACE);
+    ::sp::logging::SetLevel(::sp::logging::ERROR);
+    ASSERT_EQ(::sp::logging::GetLevel(), ::sp::logging::ERROR);
 }
 
 TEST_F(LoggingTest, ThreadSafety) {
-    ::sparrow::logging::SetCallback(LogCapture::Callback, &capture_);
+    ::sp::logging::SetCallback(LogCapture::Callback, &capture_);
 
     std::vector<std::thread> threads;
     for (int i = 0; i < 4; ++i) {

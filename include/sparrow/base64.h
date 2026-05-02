@@ -10,7 +10,7 @@
 #include "sparrow/c/types.h"
 #include "sparrow/common.h"
 
-namespace sparrow {
+namespace sp {
 
 inline std::string Base64Encode(const void* data, int length) {
     sp_buffer_t* arr = nullptr;
@@ -56,6 +56,6 @@ inline std::string Base64UrlDecode(const std::string& input,
     return Base64UrlDecode(input.data(), static_cast<int>(input.size()), policy);
 }
 
-}  // namespace sparrow
+}  // namespace sp
 
 #endif  // SPARROW_BASE64_H_

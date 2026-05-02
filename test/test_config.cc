@@ -7,7 +7,7 @@
 #include "sparrow/config.h"
 
 TEST(ConfigTest, ParseBasic) {
-    sparrow::Config cfg;
+    sp::Config cfg;
     ASSERT_TRUE(cfg.ParseString("[server]\nhost=localhost\nport=8080\n[log]\nlevel=debug"));
 
     ASSERT_EQ(cfg.GetString("server", "host"), "localhost");
@@ -16,7 +16,7 @@ TEST(ConfigTest, ParseBasic) {
 }
 
 TEST(ConfigTest, DefaultValue) {
-    sparrow::Config cfg;
+    sp::Config cfg;
     ASSERT_TRUE(cfg.ParseString("[a]\nx=1"));
     ASSERT_EQ(cfg.GetString("a", "missing", "def"), "def");
     ASSERT_EQ(cfg.GetInt("a", "missing", 99), 99);
@@ -24,14 +24,14 @@ TEST(ConfigTest, DefaultValue) {
 }
 
 TEST(ConfigTest, Comments) {
-    sparrow::Config cfg;
+    sp::Config cfg;
     ASSERT_TRUE(cfg.ParseString("[db]\n; this is a comment\nhost=localhost # inline\nport=5432"));
     ASSERT_EQ(cfg.GetString("db", "host"), "localhost");
     ASSERT_EQ(cfg.GetInt("db", "port"), 5432);
 }
 
 TEST(ConfigTest, Bool) {
-    sparrow::Config cfg;
+    sp::Config cfg;
     ASSERT_TRUE(cfg.ParseString("[f]\nenabled=true\ndisabled=false\nyes=yes\nno=no\none=1\nzero=0"));
     ASSERT_TRUE(cfg.GetBool("f", "enabled"));
     ASSERT_TRUE(!cfg.GetBool("f", "disabled"));
@@ -42,13 +42,13 @@ TEST(ConfigTest, Bool) {
 }
 
 TEST(ConfigTest, TrimValues) {
-    sparrow::Config cfg;
+    sp::Config cfg;
     ASSERT_TRUE(cfg.ParseString("[s]\nkey =  value with spaces  "));
     ASSERT_EQ(cfg.GetString("s", "key"), "value with spaces");
 }
 
 TEST(ConfigTest, HasSectionAndKey) {
-    sparrow::Config cfg;
+    sp::Config cfg;
     ASSERT_TRUE(cfg.ParseString("[a]\nx=1\n[a]\ny=2"));
     ASSERT_TRUE(cfg.HasSection("a"));
     ASSERT_TRUE(cfg.HasKey("a", "x"));
@@ -58,7 +58,7 @@ TEST(ConfigTest, HasSectionAndKey) {
 }
 
 TEST(ConfigTest, SectionsAndKeys) {
-    sparrow::Config cfg;
+    sp::Config cfg;
     ASSERT_TRUE(cfg.ParseString("[a]\nx=1\ny=2\n[b]\nz=3"));
     auto sections = cfg.Sections();
     ASSERT_EQ(sections.size(), 2u);
@@ -67,7 +67,7 @@ TEST(ConfigTest, SectionsAndKeys) {
 }
 
 TEST(ConfigTest, GlobalSection) {
-    sparrow::Config cfg;
+    sp::Config cfg;
     ASSERT_TRUE(cfg.ParseString("x=1\ny=2\n[section]\nz=3"));
     ASSERT_EQ(cfg.GetInt("", "x"), 1);
     ASSERT_EQ(cfg.GetInt("", "y"), 2);
@@ -75,13 +75,13 @@ TEST(ConfigTest, GlobalSection) {
 
 TEST(ConfigTest, ParseError) {
     std::string err;
-    sparrow::Config cfg;
+    sp::Config cfg;
     ASSERT_TRUE(!cfg.ParseString("[bad", &err));
     ASSERT_NE(err.find("missing closing"), std::string::npos);
 }
 
 TEST(ConfigTest, IntAndDouble) {
-    sparrow::Config cfg;
+    sp::Config cfg;
     ASSERT_TRUE(cfg.ParseString("[n]\nint_val=-42\ndouble_val=3.14159"));
     ASSERT_EQ(cfg.GetInt("n", "int_val"), -42);
     ASSERT_GT(cfg.GetDouble("n", "double_val"), 3.14);

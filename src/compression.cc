@@ -9,7 +9,7 @@
 #include <cstring>
 #include <zlib.h>
 
-namespace sparrow {
+namespace sp {
 
 static std::string ZlibError(int code) {
     switch (code) {
@@ -141,4 +141,4 @@ std::string ZlibDecompress(const void* data, size_t length) {
     return output;
 }
 
-}  // namespace sparrow
+}  // namespace sp

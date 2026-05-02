@@ -8,7 +8,7 @@
 
 #include <string>
 
-namespace sparrow {
+namespace sp {
 
 std::string GzipCompress(const void* data, size_t length, int level = 6);
 std::string GzipDecompress(const void* data, size_t length);
@@ -30,6 +30,6 @@ inline std::string ZlibDecompress(const std::string& input) {
     return ZlibDecompress(input.data(), input.size());
 }
 
-}  // namespace sparrow
+}  // namespace sp
 
 #endif  // SPARROW_COMPRESSION_H_

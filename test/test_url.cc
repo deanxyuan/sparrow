@@ -7,7 +7,7 @@
 #include "sparrow/url.h"
 
 TEST(UrlTest, ParseFull) {
-    auto url = sparrow::URL::Parse("https://example.com:8080/path/to?key=val#section");
+    auto url = sp::URL::Parse("https://example.com:8080/path/to?key=val#section");
     ASSERT_EQ(url.Scheme(), "https");
     ASSERT_EQ(url.Host(), "example.com");
     ASSERT_EQ(url.Port(), 8080);
@@ -17,7 +17,7 @@ TEST(UrlTest, ParseFull) {
 }
 
 TEST(UrlTest, ParseMinimal) {
-    auto url = sparrow::URL::Parse("http://example.com");
+    auto url = sp::URL::Parse("http://example.com");
     ASSERT_EQ(url.Scheme(), "http");
     ASSERT_EQ(url.Host(), "example.com");
     ASSERT_EQ(url.Port(), 0);
@@ -26,19 +26,19 @@ TEST(UrlTest, ParseMinimal) {
 }
 
 TEST(UrlTest, ParseNoScheme) {
-    auto url = sparrow::URL::Parse("example.com/path");
+    auto url = sp::URL::Parse("example.com/path");
     ASSERT_EQ(url.Scheme(), "");
     ASSERT_EQ(url.Host(), "example.com");
     ASSERT_EQ(url.Path(), "/path");
 }
 
 TEST(UrlTest, ToStringRoundtrip) {
-    auto url = sparrow::URL::Parse("https://example.com:443/path?a=1&b=2#top");
+    auto url = sp::URL::Parse("https://example.com:443/path?a=1&b=2#top");
     ASSERT_EQ(url.ToString(), "https://example.com:443/path?a=1&b=2#top");
 }
 
 TEST(UrlTest, QueryParams) {
-    auto url = sparrow::URL::Parse("http://x.com/?a=1&b=2&c=");
+    auto url = sp::URL::Parse("http://x.com/?a=1&b=2&c=");
     auto params = url.QueryParams();
     ASSERT_EQ(params.size(), 3u);
     ASSERT_EQ(params["a"], "1");
@@ -47,13 +47,13 @@ TEST(UrlTest, QueryParams) {
 }
 
 TEST(UrlTest, UrlEncodeDecode) {
-    std::string encoded = sparrow::UrlEncode("hello world & more");
+    std::string encoded = sp::UrlEncode("hello world & more");
     ASSERT_EQ(encoded, "hello+world+%26+more");
-    ASSERT_EQ(sparrow::UrlDecode(encoded), "hello world & more");
+    ASSERT_EQ(sp::UrlDecode(encoded), "hello world & more");
 }
 
 TEST(UrlTest, UrlEncodeSafeChars) {
-    std::string encoded = sparrow::UrlEncode("abc-_.~XYZ");
+    std::string encoded = sp::UrlEncode("abc-_.~XYZ");
     ASSERT_EQ(encoded, "abc-_.~XYZ");
 }
 

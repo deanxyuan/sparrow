@@ -8,7 +8,7 @@
 #include <string>
 #include <vector>
 
-namespace sparrow {
+namespace sp {
 namespace path {
 
 #ifdef _WIN32
@@ -55,6 +55,6 @@ inline bool IsRoot(const std::string& path) {
 std::string Normalize(const std::string& path);
 
 }  // namespace path
-}  // namespace sparrow
+}  // namespace sp
 
 #endif  // SPARROW_PATH_H_

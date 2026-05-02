@@ -33,7 +33,7 @@
 #include <sstream>
 #include <string>
 
-namespace sparrow {
+namespace sp {
 namespace internal {
 class NextLineInterface {
 
@@ -185,6 +185,6 @@ private:
     }
     std::stringstream stream_;
 };
-} // namespace sparrow
+} // namespace sp
 
 #endif // SPARROW_INCLUDE_TEXT_READER_H_

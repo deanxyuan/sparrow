@@ -7,7 +7,7 @@
 #include "sparrow/lru_cache.h"
 
 TEST(LRUCacheTest, PutGet) {
-    sparrow::LRUCache<std::string, int> cache(3);
+    sp::LRUCache<std::string, int> cache(3);
     cache.Put("a", 1);
     cache.Put("b", 2);
     ASSERT_TRUE(cache.Contains("a"));
@@ -17,7 +17,7 @@ TEST(LRUCacheTest, PutGet) {
 }
 
 TEST(LRUCacheTest, Eviction) {
-    sparrow::LRUCache<int, int> cache(2);
+    sp::LRUCache<int, int> cache(2);
     cache.Put(1, 100);
     cache.Put(2, 200);
     cache.Put(3, 300);  // evicts 1
@@ -28,7 +28,7 @@ TEST(LRUCacheTest, Eviction) {
 }
 
 TEST(LRUCacheTest, GetUpdatesLRU) {
-    sparrow::LRUCache<int, int> cache(2);
+    sp::LRUCache<int, int> cache(2);
     cache.Put(1, 100);
     cache.Put(2, 200);
     cache.Get(1);        // access 1, makes 2 LRU
@@ -39,7 +39,7 @@ TEST(LRUCacheTest, GetUpdatesLRU) {
 }
 
 TEST(LRUCacheTest, Erase) {
-    sparrow::LRUCache<int, int> cache(3);
+    sp::LRUCache<int, int> cache(3);
     cache.Put(1, 100);
     cache.Put(2, 200);
     cache.Erase(1);
@@ -48,7 +48,7 @@ TEST(LRUCacheTest, Erase) {
 }
 
 TEST(LRUCacheTest, Clear) {
-    sparrow::LRUCache<int, int> cache(3);
+    sp::LRUCache<int, int> cache(3);
     cache.Put(1, 100);
     cache.Put(2, 200);
     cache.Clear();

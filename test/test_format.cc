@@ -10,7 +10,7 @@
 #include "sparrow/format.h"
 #include "sparrow/date.h"
 
-using namespace sparrow;
+using namespace sp;
 
 TEST(FormatTest, StringSplitByChars) {
     std::vector<std::string> result;

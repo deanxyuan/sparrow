@@ -12,7 +12,7 @@
 
 #include "platform.h"
 
-namespace sparrow {
+namespace sp {
 #ifdef _WIN32
 static std::string WindowsErrorMessage(DWORD error_code) {
     std::string message;
@@ -146,4 +146,4 @@ std::string ErrorDescription(const std::string &prefix) {
     ss << ": " << error_code << " [" << desc << "]";
     return ss.str();
 }
-} // namespace sparrow
+} // namespace sp

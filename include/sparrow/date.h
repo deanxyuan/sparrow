@@ -11,7 +11,7 @@
 #include <string>
 
 #include "sparrow/c/time.h"
-namespace sparrow {
+namespace sp {
 
 // format '2022-08-29 19:46:09'
 inline std::string DateTimeString() {
@@ -75,5 +75,5 @@ inline int64_t GetMonotonicNanoseconds() {
     return SP_TIMESPEC_NANOS(ts);
 }
 
-} // namespace sparrow
+} // namespace sp
 #endif // SPARROW_DATE_H_

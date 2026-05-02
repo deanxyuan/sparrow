@@ -6,7 +6,7 @@
 
 #include <vector>
 
-namespace sparrow {
+namespace sp {
 namespace test {
 
 namespace {
@@ -45,4 +45,4 @@ int RunAllTests() {
 }
 
 }  // namespace test
-}  // namespace sparrow
+}  // namespace sp

@@ -15,7 +15,7 @@
 #include <string>
 #include <type_traits>
 
-namespace sparrow {
+namespace sp {
 namespace test {
 
 class StringView {
@@ -174,15 +174,15 @@ public:
 bool RegisterTest(const char* base, const char* name, void (*func)());
 
 }  // namespace test
-}  // namespace sparrow
+}  // namespace sp
 
-#define ASSERT_TRUE(c)  ::sparrow::test::Tester(__FILE__, __LINE__).Is((c), #c)
-#define ASSERT_EQ(a, b) ::sparrow::test::Tester(__FILE__, __LINE__).IsEq((a), (b))
-#define ASSERT_NE(a, b) ::sparrow::test::Tester(__FILE__, __LINE__).IsNe((a), (b))
-#define ASSERT_GE(a, b) ::sparrow::test::Tester(__FILE__, __LINE__).IsGe((a), (b))
-#define ASSERT_GT(a, b) ::sparrow::test::Tester(__FILE__, __LINE__).IsGt((a), (b))
-#define ASSERT_LE(a, b) ::sparrow::test::Tester(__FILE__, __LINE__).IsLe((a), (b))
-#define ASSERT_LT(a, b) ::sparrow::test::Tester(__FILE__, __LINE__).IsLt((a), (b))
+#define ASSERT_TRUE(c)  ::sp::test::Tester(__FILE__, __LINE__).Is((c), #c)
+#define ASSERT_EQ(a, b) ::sp::test::Tester(__FILE__, __LINE__).IsEq((a), (b))
+#define ASSERT_NE(a, b) ::sp::test::Tester(__FILE__, __LINE__).IsNe((a), (b))
+#define ASSERT_GE(a, b) ::sp::test::Tester(__FILE__, __LINE__).IsGe((a), (b))
+#define ASSERT_GT(a, b) ::sp::test::Tester(__FILE__, __LINE__).IsGt((a), (b))
+#define ASSERT_LE(a, b) ::sp::test::Tester(__FILE__, __LINE__).IsLe((a), (b))
+#define ASSERT_LT(a, b) ::sp::test::Tester(__FILE__, __LINE__).IsLt((a), (b))
 
 #define TCONCAT(a, b)  TCONCAT1(a, b)
 #define TCONCAT1(a, b) a##b
@@ -197,7 +197,7 @@ bool RegisterTest(const char* base, const char* name, void (*func)());
         }                                                                      \
     };                                                                         \
     bool TCONCAT(_Test_ignored_, __LINE__) =                                   \
-        ::sparrow::test::RegisterTest(#TestSuit, #TestName,                    \
+        ::sp::test::RegisterTest(#TestSuit, #TestName,                    \
                                       &TCONCAT(_Test_, __LINE__)::_RunIt);    \
     void TCONCAT(_Test_, __LINE__)::_Run()
 
@@ -220,11 +220,11 @@ public:
         }                                                                      \
     };                                                                         \
     bool TCONCAT(_Test_ignored_, __LINE__) =                                   \
-        ::sparrow::test::RegisterTest(#FixtureClass, #TestName,                \
+        ::sp::test::RegisterTest(#FixtureClass, #TestName,                \
                                       &TCONCAT(_Test_, __LINE__)::_RunIt);    \
     void TCONCAT(_Test_, __LINE__)::_Run()
 
 #define RUN_ALL_TESTS()                                                        \
-    int main() { return ::sparrow::test::RunAllTests(); }
+    int main() { return ::sp::test::RunAllTests(); }
 
 #endif  // SPARROW_TEST_TESTUTIL_H_

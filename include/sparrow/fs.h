@@ -9,7 +9,7 @@
 
 #include "sparrow/c/file.h"
 
-namespace sparrow {
+namespace sp {
 namespace fs {
 constexpr int READ_ONLY = FS_READ_ONLY;
 constexpr int WRITE_ONLY = FS_WRITE_ONLY;
@@ -56,6 +56,6 @@ public:
 private:
     api::Handle fd_;
 };
-} // namespace sparrow
+} // namespace sp
 
 #endif // SPARROW_FS_H_
