@@ -12,9 +12,9 @@
 
 namespace sp {
 
-class Config {
+class IniConfig {
 public:
-    Config() = default;
+    IniConfig() = default;
 
     bool LoadFile(const std::string& path, std::string* error = nullptr);
     bool ParseString(const std::string& content, std::string* error = nullptr);

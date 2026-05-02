@@ -78,7 +78,7 @@ std::string base = sp::path::Basename(p);
 
 | Header | Key API |
 |--------|---------|
-| `config.h` | `Config::LoadFile, GetString, GetInt, GetDouble, GetBool` |
+| `config.h` | `IniConfig::LoadFile, GetString, GetInt, GetDouble, GetBool` |
 | `args.h` | `Args::Int, Args::String, Args::Flag, Parse, Help` |
 
 ### Concurrency

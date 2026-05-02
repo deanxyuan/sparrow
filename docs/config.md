@@ -1,4 +1,4 @@
-# Config
+# IniConfig
 
 INI-style configuration file parser. Supports sections, key-value pairs, and typed accessors.
 
@@ -26,7 +26,7 @@ path = /var/log/app.log
 ```cpp
 #include "sparrow/config.h"
 
-sp::Config cfg;
+sp::IniConfig cfg;
 
 // Parse from file
 std::string error;

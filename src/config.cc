@@ -30,7 +30,7 @@ static std::string StripComment(const std::string& line) {
     return line;
 }
 
-bool Config::LoadFile(const std::string& path, std::string* error) {
+bool IniConfig::LoadFile(const std::string& path, std::string* error) {
     std::ifstream file(path.c_str());
     if (!file.is_open()) {
         if (error) *error = "cannot open file: " + path;
@@ -41,7 +41,7 @@ bool Config::LoadFile(const std::string& path, std::string* error) {
     return ParseString(ss.str(), error);
 }
 
-bool Config::ParseString(const std::string& content, std::string* error) {
+bool IniConfig::ParseString(const std::string& content, std::string* error) {
     data_.clear();
     std::string current_section;
     std::istringstream stream(content);
@@ -94,7 +94,7 @@ bool Config::ParseString(const std::string& content, std::string* error) {
     return true;
 }
 
-std::string Config::GetString(const std::string& section, const std::string& key,
+std::string IniConfig::GetString(const std::string& section, const std::string& key,
                                const std::string& default_val) const {
     auto si = data_.find(section);
     if (si == data_.end()) return default_val;
@@ -103,7 +103,7 @@ std::string Config::GetString(const std::string& section, const std::string& key
     return ki->second;
 }
 
-int Config::GetInt(const std::string& section, const std::string& key, int default_val) const {
+int IniConfig::GetInt(const std::string& section, const std::string& key, int default_val) const {
     std::string s = GetString(section, key, "");
     if (s.empty()) return default_val;
     char* end = nullptr;
@@ -112,7 +112,7 @@ int Config::GetInt(const std::string& section, const std::string& key, int defau
     return static_cast<int>(v);
 }
 
-double Config::GetDouble(const std::string& section, const std::string& key,
+double IniConfig::GetDouble(const std::string& section, const std::string& key,
                           double default_val) const {
     std::string s = GetString(section, key, "");
     if (s.empty()) return default_val;
@@ -122,7 +122,7 @@ double Config::GetDouble(const std::string& section, const std::string& key,
     return v;
 }
 
-bool Config::GetBool(const std::string& section, const std::string& key, bool default_val) const {
+bool IniConfig::GetBool(const std::string& section, const std::string& key, bool default_val) const {
     std::string s = GetString(section, key, "");
     if (s.empty()) return default_val;
     std::string lower = s;
@@ -132,23 +132,23 @@ bool Config::GetBool(const std::string& section, const std::string& key, bool de
     return default_val;
 }
 
-bool Config::HasSection(const std::string& section) const {
+bool IniConfig::HasSection(const std::string& section) const {
     return data_.find(section) != data_.end();
 }
 
-bool Config::HasKey(const std::string& section, const std::string& key) const {
+bool IniConfig::HasKey(const std::string& section, const std::string& key) const {
     auto si = data_.find(section);
     if (si == data_.end()) return false;
     return si->second.find(key) != si->second.end();
 }
 
-std::vector<std::string> Config::Sections() const {
+std::vector<std::string> IniConfig::Sections() const {
     std::vector<std::string> result;
     for (const auto& pair : data_) result.push_back(pair.first);
     return result;
 }
 
-std::vector<std::string> Config::Keys(const std::string& section) const {
+std::vector<std::string> IniConfig::Keys(const std::string& section) const {
     std::vector<std::string> result;
     auto si = data_.find(section);
     if (si != data_.end()) {
