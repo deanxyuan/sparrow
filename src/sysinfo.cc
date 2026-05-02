@@ -83,6 +83,27 @@ uint32_t GetCachedTID() {
     return thread_id;
 }
 
+int GetCPUCount() {
+#ifdef _WIN32
+    SYSTEM_INFO si;
+    GetSystemInfo(&si);
+    return static_cast<int>(si.dwNumberOfProcessors);
+#else
+    return static_cast<int>(sysconf(_SC_NPROCESSORS_ONLN));
+#endif
+}
+
+std::string GetHostname() {
+    char buf[256] = {0};
+#ifdef _WIN32
+    DWORD size = sizeof(buf);
+    if (!GetComputerNameA(buf, &size)) return "";
+#else
+    if (gethostname(buf, sizeof(buf)) != 0) return "";
+#endif
+    return std::string(buf);
+}
+
 std::string GetEnv(const std::string &name) {
 #ifdef _WIN32
     uint32_t buff_size = 260;

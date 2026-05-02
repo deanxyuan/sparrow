@@ -4,32 +4,41 @@
 //
 #ifndef SPARROW_SYSINFO_H_
 #define SPARROW_SYSINFO_H_
-#include <stdint.h>
 
+#include <cstdint>
 #include <string>
 
 namespace sp {
-// returns the current working directory
+
+// Current working directory.
 std::string GetWorkDirectory();
 
-// returns the current process id
+// Current process ID.
 uint32_t GetPID();
 
-// returns the current thread id
+// Current thread ID (system-wide, cached after first call).
 uint32_t GetTID();
 
+// Cached thread ID — avoids syscall on repeated access.
 uint32_t GetCachedTID();
 
-std::string GetEnv(const std::string &name);
-bool SetEnv(const std::string &name, const std::string &value, bool overwrite);
-bool DeleteEnv(const std::string &name);
+// Number of logical CPU cores.
+int GetCPUCount();
 
+// System hostname.
+std::string GetHostname();
+
+// Environment variables.
+std::string GetEnv(const std::string& name);
+bool SetEnv(const std::string& name, const std::string& value, bool overwrite);
+bool DeleteEnv(const std::string& name);
+
+// Sleep for the given number of microseconds.
 void SleepForMicroseconds(int micros);
 
-// Return error description, error code from errno or getlasterror
-std::string ErrorDescription(const std::string &prefix = std::string());
-} // namespace sp
+// Last system error description (errno on POSIX, GetLastError on Windows).
+std::string ErrorDescription(const std::string& prefix = std::string());
 
-// get evn
+}  // namespace sp
 
-#endif // SPARROW_SYSINFO_H_
+#endif  // SPARROW_SYSINFO_H_
