@@ -40,14 +40,17 @@ else()
 endif()
 
 set(SPARROW_SOURCES
+    src/args.cc
     src/base64.cc
     src/config.cc
     src/format.cc
     src/json.c
     src/logging.cc
+    src/path.cc
     src/sysinfo.cc
     src/time.cc
     src/types.c
+    src/url.cc
     src/uuid.cc
 
     # filesystem
