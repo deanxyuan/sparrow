@@ -41,6 +41,11 @@ void sp_system_clock(struct sp_time_sepc_t *ts) {
     ts->tv_nsec = tb.millitm * 1000 * 1000;
 }
 void sp_steady_clock(struct sp_time_sepc_t *ts) {
+    static bool initialized = false;
+    if (!initialized) {
+        sp_time_init();
+        initialized = true;
+    }
     LARGE_INTEGER performance_count;
     QueryPerformanceCounter(&performance_count);
     LONGLONG diff = performance_count.QuadPart - g_start_time.QuadPart;
