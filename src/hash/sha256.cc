@@ -14,7 +14,7 @@
 // limitations under the License.
 //
 
-#include "sparrow/hash/sha256.h"
+#include "sparrow/impl/hash/sha256.h"
 
 #include <stdint.h>
 #include <stdio.h>

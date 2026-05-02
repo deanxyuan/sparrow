@@ -22,7 +22,7 @@
 
 /* cJSON */
 /* JSON parser in C. */
-#include "sparrow/json.h"
+#include "sparrow/impl/json.h"
 
 #include <string.h>
 #include <stdio.h>

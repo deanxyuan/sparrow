@@ -13,8 +13,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 //
-#include "sparrow/time.h"
+#include "sparrow/impl/time.h"
 
+#include <string.h>
 #include <time.h>
 
 #ifdef _WIN32
@@ -74,7 +75,7 @@ void sp_steady_clock(struct sp_time_sepc_t *ts) {
 }
 #endif // _WIN32
 
-int sp_format_time(const char *fmt, char buff[32]) {
+int sp_format_time(const char *fmt, char out[32]) {
     time_t timer = time(NULL);
 
     struct tm stm;
@@ -88,6 +89,10 @@ int sp_format_time(const char *fmt, char buff[32]) {
     // "%F %T" 2020-05-10 01:43:06
     char buff[64] = {0};
 
-    return (int)strftime(buff, sizeof(buff), fmt, &stm);
+    int n = (int)strftime(buff, sizeof(buff), fmt, &stm);
+    if (n > 0 && n < 32) {
+        memcpy(out, buff, n + 1);
+    }
+    return n;
 }
 } // extern "C"

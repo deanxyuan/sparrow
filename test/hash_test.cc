@@ -2,8 +2,8 @@
 
 #include <gtest/gtest.h>
 
-#include "sparrow/hash/sha1.h"
-#include "sparrow/hash/md5.h"
+#include "sparrow/impl/hash/sha1.h"
+#include "sparrow/impl/hash/md5.h"
 
 static std::string HashResultToReadableString(char *input, int32_t len) {
     std::string result;

@@ -31,7 +31,7 @@ typedef void *sp_handle_t;
 typedef int sp_handle_t;
 #endif
 
-#define INVALID_FILE_HANDLE (sp_handle_t)(-1);
+#define INVALID_FILE_HANDLE ((sp_handle_t)(-1))
 
 #define FS_READ_ONLY     1
 #define FS_WRITE_ONLY    2
@@ -79,6 +79,23 @@ int sp_file_exists(const char *p);
 
 #ifdef __cplusplus
 } /* end extern "C" */
+
+namespace sparrow {
+namespace api {
+typedef sp_handle_t Handle;
+using where = sp_where_t;
+const Handle INVALID_FILE_DESCRIPTOR = INVALID_FILE_HANDLE;
+
+namespace option {
+const int READ_ONLY = FS_READ_ONLY;
+const int WRITE_ONLY = FS_WRITE_ONLY;
+const int READ_WRITE = FS_READ_WRITE;
+const int CREATE = FS_CREATE;
+const int TRUNCATE = FS_TRUNCATE;
+}  // namespace option
+}  // namespace api
+}  // namespace sparrow
+
 #endif
 
 #endif // SPARROW_IMPL_FILE_H_

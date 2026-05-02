@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include "sparrow/base64.h"
+#include "sparrow/impl/base64.h"
 
 #include <stddef.h>
 #include <algorithm>
@@ -12,7 +12,7 @@
 
 extern "C" {
 
-constexpr char kPaddingChar = '=';
+static const char kPaddingChar = '=';
 
 // Base64url maps {+, /} to {-, _} in order for the encoded content to be safe
 // to use in a URL. These characters will be translated by this implementation.
@@ -27,7 +27,7 @@ static void ReplaceChars(struct FlexibleArray *input, char old_char, char new_ch
     }
 }
 
-static void ReplaceChars(std::string &input, char old_char, char new_char) {
+static void ReplaceCharsInString(std::string &input, char old_char, char new_char) {
     int count = static_cast<int>(input.size());
     for (int i = 0; i < count; i++) {
         if (input[i] == old_char) {
@@ -102,8 +102,8 @@ int Base64UrlDecode(const void *input_ptr, int input_size, Base64UrlDecodePolicy
         base64_input.append(input.data(), input.size());
 
         // Substitute the base64url URL-safe characters to their base64 equivalents.
-        ReplaceChars(base64_input, '-', '+');
-        ReplaceChars(base64_input, '_', '/');
+        ReplaceCharsInString(base64_input, '-', '+');
+        ReplaceCharsInString(base64_input, '_', '/');
 
         // Append the necessary padding characters.
         base64_input.resize(base64_input_size, '=');

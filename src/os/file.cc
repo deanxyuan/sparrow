@@ -14,10 +14,13 @@
 // limitations under the License.
 //
 
-#include "sparrow/file.h"
+#include "sparrow/impl/file.h"
+#include "sparrow/fs.h"
 #include "src/os/platform.h"
 
 #include <stdio.h>
+
+#include <string>
 
 namespace sparrow {
 
@@ -99,10 +102,10 @@ int64_t GetPosition(Handle fd) {
 bool SetPosition(Handle fd, int64_t offset, where wh) {
     DWORD dwMoveMethod = 0;
     switch (wh) {
-    case where::BEGIN:
+    case FSW_BEGIN:
         dwMoveMethod = FILE_BEGIN;
         break;
-    case where::CURRENT:
+    case FSW_CURRENT:
         dwMoveMethod = FILE_CURRENT;
         break;
     default:
@@ -234,10 +237,10 @@ int64_t GetPosition(Handle fd) { return static_cast<int64_t>(::lseek(fd, 0, SEEK
 bool SetPosition(Handle fd, int64_t offset, where wh) {
     int move_method = 0;
     switch (wh) {
-    case where::BEGIN:
+    case FSW_BEGIN:
         move_method = SEEK_SET;
         break;
-    case where::CURRENT:
+    case FSW_CURRENT:
         move_method = SEEK_CUR;
         break;
     default:
@@ -255,11 +258,11 @@ bool ReserveFileSpace(Handle fd, int64_t offset, int64_t length) {
 
 int64_t GetFileSize(Handle fd) {
     int64_t backup = GetPosition(fd);
-    if (backup == -1 || !SetPosition(fd, 0, api::where::END)) {
+    if (backup == -1 || !SetPosition(fd, 0, FSW_END)) {
         return -1;
     }
     int64_t size = GetPosition(fd);
-    SetPosition(fd, backup, api::where::BEGIN);
+    SetPosition(fd, backup, FSW_BEGIN);
     return size;
 }
 

@@ -19,7 +19,7 @@
 
 /* Written by Ulrich Drepper <drepper@gnu.ai.mit.edu>, 1995.  */
 
-#include "sparrow/hash/md5.h"
+#include "sparrow/impl/hash/md5.h"
 
 #include <stdint.h>
 #include <stdlib.h>

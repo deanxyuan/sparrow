@@ -21,7 +21,7 @@
       Robert Klep <robert@ilse.nl>  -- Expansion function fix
 */
 
-#include "sparrow/hash/sha1.h"
+#include "sparrow/impl/hash/sha1.h"
 
 #include <stdint.h>
 #include <stdlib.h>
