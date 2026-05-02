@@ -21,6 +21,7 @@
 #include "sparrow/logging.h"
 #include "sparrow/lru_cache.h"
 #include "sparrow/path.h"
+#include "sparrow/pp.h"
 #include "sparrow/random.h"
 #include "sparrow/result.h"
 #include "sparrow/ring_buffer.h"

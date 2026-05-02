@@ -1,0 +1,963 @@
+//
+// Copyright 2025 The Sparrow Authors.
+// SPDX-License-Identifier: Apache-2.0
+//
+
+#ifndef SP_PP_H_
+#define SP_PP_H_
+
+// Preprocessor metaprogramming utilities (limit: 128).
+
+// ---- Concatenation ----
+
+#define SP_PP_CONCAT(a, b) SP_PP_CONCAT_I(a, b)
+#define SP_PP_CONCAT_I(a, b) a ## b
+
+// ---- Arithmetic ----
+
+#define SP_PP_INC_0 1
+#define SP_PP_INC_1 2
+#define SP_PP_INC_2 3
+#define SP_PP_INC_3 4
+#define SP_PP_INC_4 5
+#define SP_PP_INC_5 6
+#define SP_PP_INC_6 7
+#define SP_PP_INC_7 8
+#define SP_PP_INC_8 9
+#define SP_PP_INC_9 10
+#define SP_PP_INC_10 11
+#define SP_PP_INC_11 12
+#define SP_PP_INC_12 13
+#define SP_PP_INC_13 14
+#define SP_PP_INC_14 15
+#define SP_PP_INC_15 16
+#define SP_PP_INC_16 17
+#define SP_PP_INC_17 18
+#define SP_PP_INC_18 19
+#define SP_PP_INC_19 20
+#define SP_PP_INC_20 21
+#define SP_PP_INC_21 22
+#define SP_PP_INC_22 23
+#define SP_PP_INC_23 24
+#define SP_PP_INC_24 25
+#define SP_PP_INC_25 26
+#define SP_PP_INC_26 27
+#define SP_PP_INC_27 28
+#define SP_PP_INC_28 29
+#define SP_PP_INC_29 30
+#define SP_PP_INC_30 31
+#define SP_PP_INC_31 32
+#define SP_PP_INC_32 33
+#define SP_PP_INC_33 34
+#define SP_PP_INC_34 35
+#define SP_PP_INC_35 36
+#define SP_PP_INC_36 37
+#define SP_PP_INC_37 38
+#define SP_PP_INC_38 39
+#define SP_PP_INC_39 40
+#define SP_PP_INC_40 41
+#define SP_PP_INC_41 42
+#define SP_PP_INC_42 43
+#define SP_PP_INC_43 44
+#define SP_PP_INC_44 45
+#define SP_PP_INC_45 46
+#define SP_PP_INC_46 47
+#define SP_PP_INC_47 48
+#define SP_PP_INC_48 49
+#define SP_PP_INC_49 50
+#define SP_PP_INC_50 51
+#define SP_PP_INC_51 52
+#define SP_PP_INC_52 53
+#define SP_PP_INC_53 54
+#define SP_PP_INC_54 55
+#define SP_PP_INC_55 56
+#define SP_PP_INC_56 57
+#define SP_PP_INC_57 58
+#define SP_PP_INC_58 59
+#define SP_PP_INC_59 60
+#define SP_PP_INC_60 61
+#define SP_PP_INC_61 62
+#define SP_PP_INC_62 63
+#define SP_PP_INC_63 64
+#define SP_PP_INC_64 65
+#define SP_PP_INC_65 66
+#define SP_PP_INC_66 67
+#define SP_PP_INC_67 68
+#define SP_PP_INC_68 69
+#define SP_PP_INC_69 70
+#define SP_PP_INC_70 71
+#define SP_PP_INC_71 72
+#define SP_PP_INC_72 73
+#define SP_PP_INC_73 74
+#define SP_PP_INC_74 75
+#define SP_PP_INC_75 76
+#define SP_PP_INC_76 77
+#define SP_PP_INC_77 78
+#define SP_PP_INC_78 79
+#define SP_PP_INC_79 80
+#define SP_PP_INC_80 81
+#define SP_PP_INC_81 82
+#define SP_PP_INC_82 83
+#define SP_PP_INC_83 84
+#define SP_PP_INC_84 85
+#define SP_PP_INC_85 86
+#define SP_PP_INC_86 87
+#define SP_PP_INC_87 88
+#define SP_PP_INC_88 89
+#define SP_PP_INC_89 90
+#define SP_PP_INC_90 91
+#define SP_PP_INC_91 92
+#define SP_PP_INC_92 93
+#define SP_PP_INC_93 94
+#define SP_PP_INC_94 95
+#define SP_PP_INC_95 96
+#define SP_PP_INC_96 97
+#define SP_PP_INC_97 98
+#define SP_PP_INC_98 99
+#define SP_PP_INC_99 100
+#define SP_PP_INC_100 101
+#define SP_PP_INC_101 102
+#define SP_PP_INC_102 103
+#define SP_PP_INC_103 104
+#define SP_PP_INC_104 105
+#define SP_PP_INC_105 106
+#define SP_PP_INC_106 107
+#define SP_PP_INC_107 108
+#define SP_PP_INC_108 109
+#define SP_PP_INC_109 110
+#define SP_PP_INC_110 111
+#define SP_PP_INC_111 112
+#define SP_PP_INC_112 113
+#define SP_PP_INC_113 114
+#define SP_PP_INC_114 115
+#define SP_PP_INC_115 116
+#define SP_PP_INC_116 117
+#define SP_PP_INC_117 118
+#define SP_PP_INC_118 119
+#define SP_PP_INC_119 120
+#define SP_PP_INC_120 121
+#define SP_PP_INC_121 122
+#define SP_PP_INC_122 123
+#define SP_PP_INC_123 124
+#define SP_PP_INC_124 125
+#define SP_PP_INC_125 126
+#define SP_PP_INC_126 127
+#define SP_PP_INC_127 128
+#define SP_PP_DEC_1 0
+#define SP_PP_DEC_2 1
+#define SP_PP_DEC_3 2
+#define SP_PP_DEC_4 3
+#define SP_PP_DEC_5 4
+#define SP_PP_DEC_6 5
+#define SP_PP_DEC_7 6
+#define SP_PP_DEC_8 7
+#define SP_PP_DEC_9 8
+#define SP_PP_DEC_10 9
+#define SP_PP_DEC_11 10
+#define SP_PP_DEC_12 11
+#define SP_PP_DEC_13 12
+#define SP_PP_DEC_14 13
+#define SP_PP_DEC_15 14
+#define SP_PP_DEC_16 15
+#define SP_PP_DEC_17 16
+#define SP_PP_DEC_18 17
+#define SP_PP_DEC_19 18
+#define SP_PP_DEC_20 19
+#define SP_PP_DEC_21 20
+#define SP_PP_DEC_22 21
+#define SP_PP_DEC_23 22
+#define SP_PP_DEC_24 23
+#define SP_PP_DEC_25 24
+#define SP_PP_DEC_26 25
+#define SP_PP_DEC_27 26
+#define SP_PP_DEC_28 27
+#define SP_PP_DEC_29 28
+#define SP_PP_DEC_30 29
+#define SP_PP_DEC_31 30
+#define SP_PP_DEC_32 31
+#define SP_PP_DEC_33 32
+#define SP_PP_DEC_34 33
+#define SP_PP_DEC_35 34
+#define SP_PP_DEC_36 35
+#define SP_PP_DEC_37 36
+#define SP_PP_DEC_38 37
+#define SP_PP_DEC_39 38
+#define SP_PP_DEC_40 39
+#define SP_PP_DEC_41 40
+#define SP_PP_DEC_42 41
+#define SP_PP_DEC_43 42
+#define SP_PP_DEC_44 43
+#define SP_PP_DEC_45 44
+#define SP_PP_DEC_46 45
+#define SP_PP_DEC_47 46
+#define SP_PP_DEC_48 47
+#define SP_PP_DEC_49 48
+#define SP_PP_DEC_50 49
+#define SP_PP_DEC_51 50
+#define SP_PP_DEC_52 51
+#define SP_PP_DEC_53 52
+#define SP_PP_DEC_54 53
+#define SP_PP_DEC_55 54
+#define SP_PP_DEC_56 55
+#define SP_PP_DEC_57 56
+#define SP_PP_DEC_58 57
+#define SP_PP_DEC_59 58
+#define SP_PP_DEC_60 59
+#define SP_PP_DEC_61 60
+#define SP_PP_DEC_62 61
+#define SP_PP_DEC_63 62
+#define SP_PP_DEC_64 63
+#define SP_PP_DEC_65 64
+#define SP_PP_DEC_66 65
+#define SP_PP_DEC_67 66
+#define SP_PP_DEC_68 67
+#define SP_PP_DEC_69 68
+#define SP_PP_DEC_70 69
+#define SP_PP_DEC_71 70
+#define SP_PP_DEC_72 71
+#define SP_PP_DEC_73 72
+#define SP_PP_DEC_74 73
+#define SP_PP_DEC_75 74
+#define SP_PP_DEC_76 75
+#define SP_PP_DEC_77 76
+#define SP_PP_DEC_78 77
+#define SP_PP_DEC_79 78
+#define SP_PP_DEC_80 79
+#define SP_PP_DEC_81 80
+#define SP_PP_DEC_82 81
+#define SP_PP_DEC_83 82
+#define SP_PP_DEC_84 83
+#define SP_PP_DEC_85 84
+#define SP_PP_DEC_86 85
+#define SP_PP_DEC_87 86
+#define SP_PP_DEC_88 87
+#define SP_PP_DEC_89 88
+#define SP_PP_DEC_90 89
+#define SP_PP_DEC_91 90
+#define SP_PP_DEC_92 91
+#define SP_PP_DEC_93 92
+#define SP_PP_DEC_94 93
+#define SP_PP_DEC_95 94
+#define SP_PP_DEC_96 95
+#define SP_PP_DEC_97 96
+#define SP_PP_DEC_98 97
+#define SP_PP_DEC_99 98
+#define SP_PP_DEC_100 99
+#define SP_PP_DEC_101 100
+#define SP_PP_DEC_102 101
+#define SP_PP_DEC_103 102
+#define SP_PP_DEC_104 103
+#define SP_PP_DEC_105 104
+#define SP_PP_DEC_106 105
+#define SP_PP_DEC_107 106
+#define SP_PP_DEC_108 107
+#define SP_PP_DEC_109 108
+#define SP_PP_DEC_110 109
+#define SP_PP_DEC_111 110
+#define SP_PP_DEC_112 111
+#define SP_PP_DEC_113 112
+#define SP_PP_DEC_114 113
+#define SP_PP_DEC_115 114
+#define SP_PP_DEC_116 115
+#define SP_PP_DEC_117 116
+#define SP_PP_DEC_118 117
+#define SP_PP_DEC_119 118
+#define SP_PP_DEC_120 119
+#define SP_PP_DEC_121 120
+#define SP_PP_DEC_122 121
+#define SP_PP_DEC_123 122
+#define SP_PP_DEC_124 123
+#define SP_PP_DEC_125 124
+#define SP_PP_DEC_126 125
+#define SP_PP_DEC_127 126
+#define SP_PP_DEC_128 127
+#define SP_PP_DEC_0 0
+
+#define SP_PP_INC(n)  SP_PP_CONCAT(SP_PP_INC_, n)
+#define SP_PP_DEC(n)  SP_PP_CONCAT(SP_PP_DEC_, n)
+
+// ---- Boolean ----
+
+#define SP_PP_BOOL(n) SP_PP_CONCAT(SP_PP_BOOL_, n)
+#define SP_PP_BOOL_0 0
+#define SP_PP_BOOL_1 1
+#define SP_PP_BOOL_2 1
+#define SP_PP_BOOL_3 1
+#define SP_PP_BOOL_4 1
+#define SP_PP_BOOL_5 1
+#define SP_PP_BOOL_6 1
+#define SP_PP_BOOL_7 1
+#define SP_PP_BOOL_8 1
+#define SP_PP_BOOL_9 1
+#define SP_PP_BOOL_10 1
+#define SP_PP_BOOL_11 1
+#define SP_PP_BOOL_12 1
+#define SP_PP_BOOL_13 1
+#define SP_PP_BOOL_14 1
+#define SP_PP_BOOL_15 1
+#define SP_PP_BOOL_16 1
+#define SP_PP_BOOL_17 1
+#define SP_PP_BOOL_18 1
+#define SP_PP_BOOL_19 1
+#define SP_PP_BOOL_20 1
+#define SP_PP_BOOL_21 1
+#define SP_PP_BOOL_22 1
+#define SP_PP_BOOL_23 1
+#define SP_PP_BOOL_24 1
+#define SP_PP_BOOL_25 1
+#define SP_PP_BOOL_26 1
+#define SP_PP_BOOL_27 1
+#define SP_PP_BOOL_28 1
+#define SP_PP_BOOL_29 1
+#define SP_PP_BOOL_30 1
+#define SP_PP_BOOL_31 1
+#define SP_PP_BOOL_32 1
+#define SP_PP_BOOL_33 1
+#define SP_PP_BOOL_34 1
+#define SP_PP_BOOL_35 1
+#define SP_PP_BOOL_36 1
+#define SP_PP_BOOL_37 1
+#define SP_PP_BOOL_38 1
+#define SP_PP_BOOL_39 1
+#define SP_PP_BOOL_40 1
+#define SP_PP_BOOL_41 1
+#define SP_PP_BOOL_42 1
+#define SP_PP_BOOL_43 1
+#define SP_PP_BOOL_44 1
+#define SP_PP_BOOL_45 1
+#define SP_PP_BOOL_46 1
+#define SP_PP_BOOL_47 1
+#define SP_PP_BOOL_48 1
+#define SP_PP_BOOL_49 1
+#define SP_PP_BOOL_50 1
+#define SP_PP_BOOL_51 1
+#define SP_PP_BOOL_52 1
+#define SP_PP_BOOL_53 1
+#define SP_PP_BOOL_54 1
+#define SP_PP_BOOL_55 1
+#define SP_PP_BOOL_56 1
+#define SP_PP_BOOL_57 1
+#define SP_PP_BOOL_58 1
+#define SP_PP_BOOL_59 1
+#define SP_PP_BOOL_60 1
+#define SP_PP_BOOL_61 1
+#define SP_PP_BOOL_62 1
+#define SP_PP_BOOL_63 1
+#define SP_PP_BOOL_64 1
+#define SP_PP_BOOL_65 1
+#define SP_PP_BOOL_66 1
+#define SP_PP_BOOL_67 1
+#define SP_PP_BOOL_68 1
+#define SP_PP_BOOL_69 1
+#define SP_PP_BOOL_70 1
+#define SP_PP_BOOL_71 1
+#define SP_PP_BOOL_72 1
+#define SP_PP_BOOL_73 1
+#define SP_PP_BOOL_74 1
+#define SP_PP_BOOL_75 1
+#define SP_PP_BOOL_76 1
+#define SP_PP_BOOL_77 1
+#define SP_PP_BOOL_78 1
+#define SP_PP_BOOL_79 1
+#define SP_PP_BOOL_80 1
+#define SP_PP_BOOL_81 1
+#define SP_PP_BOOL_82 1
+#define SP_PP_BOOL_83 1
+#define SP_PP_BOOL_84 1
+#define SP_PP_BOOL_85 1
+#define SP_PP_BOOL_86 1
+#define SP_PP_BOOL_87 1
+#define SP_PP_BOOL_88 1
+#define SP_PP_BOOL_89 1
+#define SP_PP_BOOL_90 1
+#define SP_PP_BOOL_91 1
+#define SP_PP_BOOL_92 1
+#define SP_PP_BOOL_93 1
+#define SP_PP_BOOL_94 1
+#define SP_PP_BOOL_95 1
+#define SP_PP_BOOL_96 1
+#define SP_PP_BOOL_97 1
+#define SP_PP_BOOL_98 1
+#define SP_PP_BOOL_99 1
+#define SP_PP_BOOL_100 1
+#define SP_PP_BOOL_101 1
+#define SP_PP_BOOL_102 1
+#define SP_PP_BOOL_103 1
+#define SP_PP_BOOL_104 1
+#define SP_PP_BOOL_105 1
+#define SP_PP_BOOL_106 1
+#define SP_PP_BOOL_107 1
+#define SP_PP_BOOL_108 1
+#define SP_PP_BOOL_109 1
+#define SP_PP_BOOL_110 1
+#define SP_PP_BOOL_111 1
+#define SP_PP_BOOL_112 1
+#define SP_PP_BOOL_113 1
+#define SP_PP_BOOL_114 1
+#define SP_PP_BOOL_115 1
+#define SP_PP_BOOL_116 1
+#define SP_PP_BOOL_117 1
+#define SP_PP_BOOL_118 1
+#define SP_PP_BOOL_119 1
+#define SP_PP_BOOL_120 1
+#define SP_PP_BOOL_121 1
+#define SP_PP_BOOL_122 1
+#define SP_PP_BOOL_123 1
+#define SP_PP_BOOL_124 1
+#define SP_PP_BOOL_125 1
+#define SP_PP_BOOL_126 1
+#define SP_PP_BOOL_127 1
+#define SP_PP_BOOL_128 1
+
+// ---- Conditional ----
+
+#define SP_PP_IF(cond, t, f) SP_PP_CONCAT(SP_PP_IF_, cond)(t, f)
+#define SP_PP_IF_0(t, f) f
+#define SP_PP_IF_1(t, f) t
+
+// ---- Repetition ----
+
+// SP_PP_REPEAT(n, macro, data)
+// Expands to: macro(0, data) macro(1, data) ... macro(n-1, data)
+
+#define SP_PP_REPEAT_0(m, d)
+#define SP_PP_REPEAT_1(m, d) SP_PP_REPEAT_0(m, d) m(0, d)
+#define SP_PP_REPEAT_2(m, d) SP_PP_REPEAT_1(m, d) m(1, d)
+#define SP_PP_REPEAT_3(m, d) SP_PP_REPEAT_2(m, d) m(2, d)
+#define SP_PP_REPEAT_4(m, d) SP_PP_REPEAT_3(m, d) m(3, d)
+#define SP_PP_REPEAT_5(m, d) SP_PP_REPEAT_4(m, d) m(4, d)
+#define SP_PP_REPEAT_6(m, d) SP_PP_REPEAT_5(m, d) m(5, d)
+#define SP_PP_REPEAT_7(m, d) SP_PP_REPEAT_6(m, d) m(6, d)
+#define SP_PP_REPEAT_8(m, d) SP_PP_REPEAT_7(m, d) m(7, d)
+#define SP_PP_REPEAT_9(m, d) SP_PP_REPEAT_8(m, d) m(8, d)
+#define SP_PP_REPEAT_10(m, d) SP_PP_REPEAT_9(m, d) m(9, d)
+#define SP_PP_REPEAT_11(m, d) SP_PP_REPEAT_10(m, d) m(10, d)
+#define SP_PP_REPEAT_12(m, d) SP_PP_REPEAT_11(m, d) m(11, d)
+#define SP_PP_REPEAT_13(m, d) SP_PP_REPEAT_12(m, d) m(12, d)
+#define SP_PP_REPEAT_14(m, d) SP_PP_REPEAT_13(m, d) m(13, d)
+#define SP_PP_REPEAT_15(m, d) SP_PP_REPEAT_14(m, d) m(14, d)
+#define SP_PP_REPEAT_16(m, d) SP_PP_REPEAT_15(m, d) m(15, d)
+#define SP_PP_REPEAT_17(m, d) SP_PP_REPEAT_16(m, d) m(16, d)
+#define SP_PP_REPEAT_18(m, d) SP_PP_REPEAT_17(m, d) m(17, d)
+#define SP_PP_REPEAT_19(m, d) SP_PP_REPEAT_18(m, d) m(18, d)
+#define SP_PP_REPEAT_20(m, d) SP_PP_REPEAT_19(m, d) m(19, d)
+#define SP_PP_REPEAT_21(m, d) SP_PP_REPEAT_20(m, d) m(20, d)
+#define SP_PP_REPEAT_22(m, d) SP_PP_REPEAT_21(m, d) m(21, d)
+#define SP_PP_REPEAT_23(m, d) SP_PP_REPEAT_22(m, d) m(22, d)
+#define SP_PP_REPEAT_24(m, d) SP_PP_REPEAT_23(m, d) m(23, d)
+#define SP_PP_REPEAT_25(m, d) SP_PP_REPEAT_24(m, d) m(24, d)
+#define SP_PP_REPEAT_26(m, d) SP_PP_REPEAT_25(m, d) m(25, d)
+#define SP_PP_REPEAT_27(m, d) SP_PP_REPEAT_26(m, d) m(26, d)
+#define SP_PP_REPEAT_28(m, d) SP_PP_REPEAT_27(m, d) m(27, d)
+#define SP_PP_REPEAT_29(m, d) SP_PP_REPEAT_28(m, d) m(28, d)
+#define SP_PP_REPEAT_30(m, d) SP_PP_REPEAT_29(m, d) m(29, d)
+#define SP_PP_REPEAT_31(m, d) SP_PP_REPEAT_30(m, d) m(30, d)
+#define SP_PP_REPEAT_32(m, d) SP_PP_REPEAT_31(m, d) m(31, d)
+#define SP_PP_REPEAT_33(m, d) SP_PP_REPEAT_32(m, d) m(32, d)
+#define SP_PP_REPEAT_34(m, d) SP_PP_REPEAT_33(m, d) m(33, d)
+#define SP_PP_REPEAT_35(m, d) SP_PP_REPEAT_34(m, d) m(34, d)
+#define SP_PP_REPEAT_36(m, d) SP_PP_REPEAT_35(m, d) m(35, d)
+#define SP_PP_REPEAT_37(m, d) SP_PP_REPEAT_36(m, d) m(36, d)
+#define SP_PP_REPEAT_38(m, d) SP_PP_REPEAT_37(m, d) m(37, d)
+#define SP_PP_REPEAT_39(m, d) SP_PP_REPEAT_38(m, d) m(38, d)
+#define SP_PP_REPEAT_40(m, d) SP_PP_REPEAT_39(m, d) m(39, d)
+#define SP_PP_REPEAT_41(m, d) SP_PP_REPEAT_40(m, d) m(40, d)
+#define SP_PP_REPEAT_42(m, d) SP_PP_REPEAT_41(m, d) m(41, d)
+#define SP_PP_REPEAT_43(m, d) SP_PP_REPEAT_42(m, d) m(42, d)
+#define SP_PP_REPEAT_44(m, d) SP_PP_REPEAT_43(m, d) m(43, d)
+#define SP_PP_REPEAT_45(m, d) SP_PP_REPEAT_44(m, d) m(44, d)
+#define SP_PP_REPEAT_46(m, d) SP_PP_REPEAT_45(m, d) m(45, d)
+#define SP_PP_REPEAT_47(m, d) SP_PP_REPEAT_46(m, d) m(46, d)
+#define SP_PP_REPEAT_48(m, d) SP_PP_REPEAT_47(m, d) m(47, d)
+#define SP_PP_REPEAT_49(m, d) SP_PP_REPEAT_48(m, d) m(48, d)
+#define SP_PP_REPEAT_50(m, d) SP_PP_REPEAT_49(m, d) m(49, d)
+#define SP_PP_REPEAT_51(m, d) SP_PP_REPEAT_50(m, d) m(50, d)
+#define SP_PP_REPEAT_52(m, d) SP_PP_REPEAT_51(m, d) m(51, d)
+#define SP_PP_REPEAT_53(m, d) SP_PP_REPEAT_52(m, d) m(52, d)
+#define SP_PP_REPEAT_54(m, d) SP_PP_REPEAT_53(m, d) m(53, d)
+#define SP_PP_REPEAT_55(m, d) SP_PP_REPEAT_54(m, d) m(54, d)
+#define SP_PP_REPEAT_56(m, d) SP_PP_REPEAT_55(m, d) m(55, d)
+#define SP_PP_REPEAT_57(m, d) SP_PP_REPEAT_56(m, d) m(56, d)
+#define SP_PP_REPEAT_58(m, d) SP_PP_REPEAT_57(m, d) m(57, d)
+#define SP_PP_REPEAT_59(m, d) SP_PP_REPEAT_58(m, d) m(58, d)
+#define SP_PP_REPEAT_60(m, d) SP_PP_REPEAT_59(m, d) m(59, d)
+#define SP_PP_REPEAT_61(m, d) SP_PP_REPEAT_60(m, d) m(60, d)
+#define SP_PP_REPEAT_62(m, d) SP_PP_REPEAT_61(m, d) m(61, d)
+#define SP_PP_REPEAT_63(m, d) SP_PP_REPEAT_62(m, d) m(62, d)
+#define SP_PP_REPEAT_64(m, d) SP_PP_REPEAT_63(m, d) m(63, d)
+#define SP_PP_REPEAT_65(m, d) SP_PP_REPEAT_64(m, d) m(64, d)
+#define SP_PP_REPEAT_66(m, d) SP_PP_REPEAT_65(m, d) m(65, d)
+#define SP_PP_REPEAT_67(m, d) SP_PP_REPEAT_66(m, d) m(66, d)
+#define SP_PP_REPEAT_68(m, d) SP_PP_REPEAT_67(m, d) m(67, d)
+#define SP_PP_REPEAT_69(m, d) SP_PP_REPEAT_68(m, d) m(68, d)
+#define SP_PP_REPEAT_70(m, d) SP_PP_REPEAT_69(m, d) m(69, d)
+#define SP_PP_REPEAT_71(m, d) SP_PP_REPEAT_70(m, d) m(70, d)
+#define SP_PP_REPEAT_72(m, d) SP_PP_REPEAT_71(m, d) m(71, d)
+#define SP_PP_REPEAT_73(m, d) SP_PP_REPEAT_72(m, d) m(72, d)
+#define SP_PP_REPEAT_74(m, d) SP_PP_REPEAT_73(m, d) m(73, d)
+#define SP_PP_REPEAT_75(m, d) SP_PP_REPEAT_74(m, d) m(74, d)
+#define SP_PP_REPEAT_76(m, d) SP_PP_REPEAT_75(m, d) m(75, d)
+#define SP_PP_REPEAT_77(m, d) SP_PP_REPEAT_76(m, d) m(76, d)
+#define SP_PP_REPEAT_78(m, d) SP_PP_REPEAT_77(m, d) m(77, d)
+#define SP_PP_REPEAT_79(m, d) SP_PP_REPEAT_78(m, d) m(78, d)
+#define SP_PP_REPEAT_80(m, d) SP_PP_REPEAT_79(m, d) m(79, d)
+#define SP_PP_REPEAT_81(m, d) SP_PP_REPEAT_80(m, d) m(80, d)
+#define SP_PP_REPEAT_82(m, d) SP_PP_REPEAT_81(m, d) m(81, d)
+#define SP_PP_REPEAT_83(m, d) SP_PP_REPEAT_82(m, d) m(82, d)
+#define SP_PP_REPEAT_84(m, d) SP_PP_REPEAT_83(m, d) m(83, d)
+#define SP_PP_REPEAT_85(m, d) SP_PP_REPEAT_84(m, d) m(84, d)
+#define SP_PP_REPEAT_86(m, d) SP_PP_REPEAT_85(m, d) m(85, d)
+#define SP_PP_REPEAT_87(m, d) SP_PP_REPEAT_86(m, d) m(86, d)
+#define SP_PP_REPEAT_88(m, d) SP_PP_REPEAT_87(m, d) m(87, d)
+#define SP_PP_REPEAT_89(m, d) SP_PP_REPEAT_88(m, d) m(88, d)
+#define SP_PP_REPEAT_90(m, d) SP_PP_REPEAT_89(m, d) m(89, d)
+#define SP_PP_REPEAT_91(m, d) SP_PP_REPEAT_90(m, d) m(90, d)
+#define SP_PP_REPEAT_92(m, d) SP_PP_REPEAT_91(m, d) m(91, d)
+#define SP_PP_REPEAT_93(m, d) SP_PP_REPEAT_92(m, d) m(92, d)
+#define SP_PP_REPEAT_94(m, d) SP_PP_REPEAT_93(m, d) m(93, d)
+#define SP_PP_REPEAT_95(m, d) SP_PP_REPEAT_94(m, d) m(94, d)
+#define SP_PP_REPEAT_96(m, d) SP_PP_REPEAT_95(m, d) m(95, d)
+#define SP_PP_REPEAT_97(m, d) SP_PP_REPEAT_96(m, d) m(96, d)
+#define SP_PP_REPEAT_98(m, d) SP_PP_REPEAT_97(m, d) m(97, d)
+#define SP_PP_REPEAT_99(m, d) SP_PP_REPEAT_98(m, d) m(98, d)
+#define SP_PP_REPEAT_100(m, d) SP_PP_REPEAT_99(m, d) m(99, d)
+#define SP_PP_REPEAT_101(m, d) SP_PP_REPEAT_100(m, d) m(100, d)
+#define SP_PP_REPEAT_102(m, d) SP_PP_REPEAT_101(m, d) m(101, d)
+#define SP_PP_REPEAT_103(m, d) SP_PP_REPEAT_102(m, d) m(102, d)
+#define SP_PP_REPEAT_104(m, d) SP_PP_REPEAT_103(m, d) m(103, d)
+#define SP_PP_REPEAT_105(m, d) SP_PP_REPEAT_104(m, d) m(104, d)
+#define SP_PP_REPEAT_106(m, d) SP_PP_REPEAT_105(m, d) m(105, d)
+#define SP_PP_REPEAT_107(m, d) SP_PP_REPEAT_106(m, d) m(106, d)
+#define SP_PP_REPEAT_108(m, d) SP_PP_REPEAT_107(m, d) m(107, d)
+#define SP_PP_REPEAT_109(m, d) SP_PP_REPEAT_108(m, d) m(108, d)
+#define SP_PP_REPEAT_110(m, d) SP_PP_REPEAT_109(m, d) m(109, d)
+#define SP_PP_REPEAT_111(m, d) SP_PP_REPEAT_110(m, d) m(110, d)
+#define SP_PP_REPEAT_112(m, d) SP_PP_REPEAT_111(m, d) m(111, d)
+#define SP_PP_REPEAT_113(m, d) SP_PP_REPEAT_112(m, d) m(112, d)
+#define SP_PP_REPEAT_114(m, d) SP_PP_REPEAT_113(m, d) m(113, d)
+#define SP_PP_REPEAT_115(m, d) SP_PP_REPEAT_114(m, d) m(114, d)
+#define SP_PP_REPEAT_116(m, d) SP_PP_REPEAT_115(m, d) m(115, d)
+#define SP_PP_REPEAT_117(m, d) SP_PP_REPEAT_116(m, d) m(116, d)
+#define SP_PP_REPEAT_118(m, d) SP_PP_REPEAT_117(m, d) m(117, d)
+#define SP_PP_REPEAT_119(m, d) SP_PP_REPEAT_118(m, d) m(118, d)
+#define SP_PP_REPEAT_120(m, d) SP_PP_REPEAT_119(m, d) m(119, d)
+#define SP_PP_REPEAT_121(m, d) SP_PP_REPEAT_120(m, d) m(120, d)
+#define SP_PP_REPEAT_122(m, d) SP_PP_REPEAT_121(m, d) m(121, d)
+#define SP_PP_REPEAT_123(m, d) SP_PP_REPEAT_122(m, d) m(122, d)
+#define SP_PP_REPEAT_124(m, d) SP_PP_REPEAT_123(m, d) m(123, d)
+#define SP_PP_REPEAT_125(m, d) SP_PP_REPEAT_124(m, d) m(124, d)
+#define SP_PP_REPEAT_126(m, d) SP_PP_REPEAT_125(m, d) m(125, d)
+#define SP_PP_REPEAT_127(m, d) SP_PP_REPEAT_126(m, d) m(126, d)
+#define SP_PP_REPEAT_128(m, d) SP_PP_REPEAT_127(m, d) m(127, d)
+
+#define SP_PP_REPEAT(n, m, d) SP_PP_CONCAT(SP_PP_REPEAT_, n)(m, d)
+
+// ---- ENUM_PARAMS ----
+
+// SP_PP_ENUM_PARAMS(n, T) -> T0, T1, ..., T(n-1)
+
+#define SP_PP_ENUM_PARAMS_0(T)
+#define SP_PP_ENUM_PARAMS_1(T) T##0
+#define SP_PP_ENUM_PARAMS_2(T) SP_PP_ENUM_PARAMS_1(T), T##1
+#define SP_PP_ENUM_PARAMS_3(T) SP_PP_ENUM_PARAMS_2(T), T##2
+#define SP_PP_ENUM_PARAMS_4(T) SP_PP_ENUM_PARAMS_3(T), T##3
+#define SP_PP_ENUM_PARAMS_5(T) SP_PP_ENUM_PARAMS_4(T), T##4
+#define SP_PP_ENUM_PARAMS_6(T) SP_PP_ENUM_PARAMS_5(T), T##5
+#define SP_PP_ENUM_PARAMS_7(T) SP_PP_ENUM_PARAMS_6(T), T##6
+#define SP_PP_ENUM_PARAMS_8(T) SP_PP_ENUM_PARAMS_7(T), T##7
+#define SP_PP_ENUM_PARAMS_9(T) SP_PP_ENUM_PARAMS_8(T), T##8
+#define SP_PP_ENUM_PARAMS_10(T) SP_PP_ENUM_PARAMS_9(T), T##9
+#define SP_PP_ENUM_PARAMS_11(T) SP_PP_ENUM_PARAMS_10(T), T##10
+#define SP_PP_ENUM_PARAMS_12(T) SP_PP_ENUM_PARAMS_11(T), T##11
+#define SP_PP_ENUM_PARAMS_13(T) SP_PP_ENUM_PARAMS_12(T), T##12
+#define SP_PP_ENUM_PARAMS_14(T) SP_PP_ENUM_PARAMS_13(T), T##13
+#define SP_PP_ENUM_PARAMS_15(T) SP_PP_ENUM_PARAMS_14(T), T##14
+#define SP_PP_ENUM_PARAMS_16(T) SP_PP_ENUM_PARAMS_15(T), T##15
+#define SP_PP_ENUM_PARAMS_17(T) SP_PP_ENUM_PARAMS_16(T), T##16
+#define SP_PP_ENUM_PARAMS_18(T) SP_PP_ENUM_PARAMS_17(T), T##17
+#define SP_PP_ENUM_PARAMS_19(T) SP_PP_ENUM_PARAMS_18(T), T##18
+#define SP_PP_ENUM_PARAMS_20(T) SP_PP_ENUM_PARAMS_19(T), T##19
+#define SP_PP_ENUM_PARAMS_21(T) SP_PP_ENUM_PARAMS_20(T), T##20
+#define SP_PP_ENUM_PARAMS_22(T) SP_PP_ENUM_PARAMS_21(T), T##21
+#define SP_PP_ENUM_PARAMS_23(T) SP_PP_ENUM_PARAMS_22(T), T##22
+#define SP_PP_ENUM_PARAMS_24(T) SP_PP_ENUM_PARAMS_23(T), T##23
+#define SP_PP_ENUM_PARAMS_25(T) SP_PP_ENUM_PARAMS_24(T), T##24
+#define SP_PP_ENUM_PARAMS_26(T) SP_PP_ENUM_PARAMS_25(T), T##25
+#define SP_PP_ENUM_PARAMS_27(T) SP_PP_ENUM_PARAMS_26(T), T##26
+#define SP_PP_ENUM_PARAMS_28(T) SP_PP_ENUM_PARAMS_27(T), T##27
+#define SP_PP_ENUM_PARAMS_29(T) SP_PP_ENUM_PARAMS_28(T), T##28
+#define SP_PP_ENUM_PARAMS_30(T) SP_PP_ENUM_PARAMS_29(T), T##29
+#define SP_PP_ENUM_PARAMS_31(T) SP_PP_ENUM_PARAMS_30(T), T##30
+#define SP_PP_ENUM_PARAMS_32(T) SP_PP_ENUM_PARAMS_31(T), T##31
+#define SP_PP_ENUM_PARAMS_33(T) SP_PP_ENUM_PARAMS_32(T), T##32
+#define SP_PP_ENUM_PARAMS_34(T) SP_PP_ENUM_PARAMS_33(T), T##33
+#define SP_PP_ENUM_PARAMS_35(T) SP_PP_ENUM_PARAMS_34(T), T##34
+#define SP_PP_ENUM_PARAMS_36(T) SP_PP_ENUM_PARAMS_35(T), T##35
+#define SP_PP_ENUM_PARAMS_37(T) SP_PP_ENUM_PARAMS_36(T), T##36
+#define SP_PP_ENUM_PARAMS_38(T) SP_PP_ENUM_PARAMS_37(T), T##37
+#define SP_PP_ENUM_PARAMS_39(T) SP_PP_ENUM_PARAMS_38(T), T##38
+#define SP_PP_ENUM_PARAMS_40(T) SP_PP_ENUM_PARAMS_39(T), T##39
+#define SP_PP_ENUM_PARAMS_41(T) SP_PP_ENUM_PARAMS_40(T), T##40
+#define SP_PP_ENUM_PARAMS_42(T) SP_PP_ENUM_PARAMS_41(T), T##41
+#define SP_PP_ENUM_PARAMS_43(T) SP_PP_ENUM_PARAMS_42(T), T##42
+#define SP_PP_ENUM_PARAMS_44(T) SP_PP_ENUM_PARAMS_43(T), T##43
+#define SP_PP_ENUM_PARAMS_45(T) SP_PP_ENUM_PARAMS_44(T), T##44
+#define SP_PP_ENUM_PARAMS_46(T) SP_PP_ENUM_PARAMS_45(T), T##45
+#define SP_PP_ENUM_PARAMS_47(T) SP_PP_ENUM_PARAMS_46(T), T##46
+#define SP_PP_ENUM_PARAMS_48(T) SP_PP_ENUM_PARAMS_47(T), T##47
+#define SP_PP_ENUM_PARAMS_49(T) SP_PP_ENUM_PARAMS_48(T), T##48
+#define SP_PP_ENUM_PARAMS_50(T) SP_PP_ENUM_PARAMS_49(T), T##49
+#define SP_PP_ENUM_PARAMS_51(T) SP_PP_ENUM_PARAMS_50(T), T##50
+#define SP_PP_ENUM_PARAMS_52(T) SP_PP_ENUM_PARAMS_51(T), T##51
+#define SP_PP_ENUM_PARAMS_53(T) SP_PP_ENUM_PARAMS_52(T), T##52
+#define SP_PP_ENUM_PARAMS_54(T) SP_PP_ENUM_PARAMS_53(T), T##53
+#define SP_PP_ENUM_PARAMS_55(T) SP_PP_ENUM_PARAMS_54(T), T##54
+#define SP_PP_ENUM_PARAMS_56(T) SP_PP_ENUM_PARAMS_55(T), T##55
+#define SP_PP_ENUM_PARAMS_57(T) SP_PP_ENUM_PARAMS_56(T), T##56
+#define SP_PP_ENUM_PARAMS_58(T) SP_PP_ENUM_PARAMS_57(T), T##57
+#define SP_PP_ENUM_PARAMS_59(T) SP_PP_ENUM_PARAMS_58(T), T##58
+#define SP_PP_ENUM_PARAMS_60(T) SP_PP_ENUM_PARAMS_59(T), T##59
+#define SP_PP_ENUM_PARAMS_61(T) SP_PP_ENUM_PARAMS_60(T), T##60
+#define SP_PP_ENUM_PARAMS_62(T) SP_PP_ENUM_PARAMS_61(T), T##61
+#define SP_PP_ENUM_PARAMS_63(T) SP_PP_ENUM_PARAMS_62(T), T##62
+#define SP_PP_ENUM_PARAMS_64(T) SP_PP_ENUM_PARAMS_63(T), T##63
+#define SP_PP_ENUM_PARAMS_65(T) SP_PP_ENUM_PARAMS_64(T), T##64
+#define SP_PP_ENUM_PARAMS_66(T) SP_PP_ENUM_PARAMS_65(T), T##65
+#define SP_PP_ENUM_PARAMS_67(T) SP_PP_ENUM_PARAMS_66(T), T##66
+#define SP_PP_ENUM_PARAMS_68(T) SP_PP_ENUM_PARAMS_67(T), T##67
+#define SP_PP_ENUM_PARAMS_69(T) SP_PP_ENUM_PARAMS_68(T), T##68
+#define SP_PP_ENUM_PARAMS_70(T) SP_PP_ENUM_PARAMS_69(T), T##69
+#define SP_PP_ENUM_PARAMS_71(T) SP_PP_ENUM_PARAMS_70(T), T##70
+#define SP_PP_ENUM_PARAMS_72(T) SP_PP_ENUM_PARAMS_71(T), T##71
+#define SP_PP_ENUM_PARAMS_73(T) SP_PP_ENUM_PARAMS_72(T), T##72
+#define SP_PP_ENUM_PARAMS_74(T) SP_PP_ENUM_PARAMS_73(T), T##73
+#define SP_PP_ENUM_PARAMS_75(T) SP_PP_ENUM_PARAMS_74(T), T##74
+#define SP_PP_ENUM_PARAMS_76(T) SP_PP_ENUM_PARAMS_75(T), T##75
+#define SP_PP_ENUM_PARAMS_77(T) SP_PP_ENUM_PARAMS_76(T), T##76
+#define SP_PP_ENUM_PARAMS_78(T) SP_PP_ENUM_PARAMS_77(T), T##77
+#define SP_PP_ENUM_PARAMS_79(T) SP_PP_ENUM_PARAMS_78(T), T##78
+#define SP_PP_ENUM_PARAMS_80(T) SP_PP_ENUM_PARAMS_79(T), T##79
+#define SP_PP_ENUM_PARAMS_81(T) SP_PP_ENUM_PARAMS_80(T), T##80
+#define SP_PP_ENUM_PARAMS_82(T) SP_PP_ENUM_PARAMS_81(T), T##81
+#define SP_PP_ENUM_PARAMS_83(T) SP_PP_ENUM_PARAMS_82(T), T##82
+#define SP_PP_ENUM_PARAMS_84(T) SP_PP_ENUM_PARAMS_83(T), T##83
+#define SP_PP_ENUM_PARAMS_85(T) SP_PP_ENUM_PARAMS_84(T), T##84
+#define SP_PP_ENUM_PARAMS_86(T) SP_PP_ENUM_PARAMS_85(T), T##85
+#define SP_PP_ENUM_PARAMS_87(T) SP_PP_ENUM_PARAMS_86(T), T##86
+#define SP_PP_ENUM_PARAMS_88(T) SP_PP_ENUM_PARAMS_87(T), T##87
+#define SP_PP_ENUM_PARAMS_89(T) SP_PP_ENUM_PARAMS_88(T), T##88
+#define SP_PP_ENUM_PARAMS_90(T) SP_PP_ENUM_PARAMS_89(T), T##89
+#define SP_PP_ENUM_PARAMS_91(T) SP_PP_ENUM_PARAMS_90(T), T##90
+#define SP_PP_ENUM_PARAMS_92(T) SP_PP_ENUM_PARAMS_91(T), T##91
+#define SP_PP_ENUM_PARAMS_93(T) SP_PP_ENUM_PARAMS_92(T), T##92
+#define SP_PP_ENUM_PARAMS_94(T) SP_PP_ENUM_PARAMS_93(T), T##93
+#define SP_PP_ENUM_PARAMS_95(T) SP_PP_ENUM_PARAMS_94(T), T##94
+#define SP_PP_ENUM_PARAMS_96(T) SP_PP_ENUM_PARAMS_95(T), T##95
+#define SP_PP_ENUM_PARAMS_97(T) SP_PP_ENUM_PARAMS_96(T), T##96
+#define SP_PP_ENUM_PARAMS_98(T) SP_PP_ENUM_PARAMS_97(T), T##97
+#define SP_PP_ENUM_PARAMS_99(T) SP_PP_ENUM_PARAMS_98(T), T##98
+#define SP_PP_ENUM_PARAMS_100(T) SP_PP_ENUM_PARAMS_99(T), T##99
+#define SP_PP_ENUM_PARAMS_101(T) SP_PP_ENUM_PARAMS_100(T), T##100
+#define SP_PP_ENUM_PARAMS_102(T) SP_PP_ENUM_PARAMS_101(T), T##101
+#define SP_PP_ENUM_PARAMS_103(T) SP_PP_ENUM_PARAMS_102(T), T##102
+#define SP_PP_ENUM_PARAMS_104(T) SP_PP_ENUM_PARAMS_103(T), T##103
+#define SP_PP_ENUM_PARAMS_105(T) SP_PP_ENUM_PARAMS_104(T), T##104
+#define SP_PP_ENUM_PARAMS_106(T) SP_PP_ENUM_PARAMS_105(T), T##105
+#define SP_PP_ENUM_PARAMS_107(T) SP_PP_ENUM_PARAMS_106(T), T##106
+#define SP_PP_ENUM_PARAMS_108(T) SP_PP_ENUM_PARAMS_107(T), T##107
+#define SP_PP_ENUM_PARAMS_109(T) SP_PP_ENUM_PARAMS_108(T), T##108
+#define SP_PP_ENUM_PARAMS_110(T) SP_PP_ENUM_PARAMS_109(T), T##109
+#define SP_PP_ENUM_PARAMS_111(T) SP_PP_ENUM_PARAMS_110(T), T##110
+#define SP_PP_ENUM_PARAMS_112(T) SP_PP_ENUM_PARAMS_111(T), T##111
+#define SP_PP_ENUM_PARAMS_113(T) SP_PP_ENUM_PARAMS_112(T), T##112
+#define SP_PP_ENUM_PARAMS_114(T) SP_PP_ENUM_PARAMS_113(T), T##113
+#define SP_PP_ENUM_PARAMS_115(T) SP_PP_ENUM_PARAMS_114(T), T##114
+#define SP_PP_ENUM_PARAMS_116(T) SP_PP_ENUM_PARAMS_115(T), T##115
+#define SP_PP_ENUM_PARAMS_117(T) SP_PP_ENUM_PARAMS_116(T), T##116
+#define SP_PP_ENUM_PARAMS_118(T) SP_PP_ENUM_PARAMS_117(T), T##117
+#define SP_PP_ENUM_PARAMS_119(T) SP_PP_ENUM_PARAMS_118(T), T##118
+#define SP_PP_ENUM_PARAMS_120(T) SP_PP_ENUM_PARAMS_119(T), T##119
+#define SP_PP_ENUM_PARAMS_121(T) SP_PP_ENUM_PARAMS_120(T), T##120
+#define SP_PP_ENUM_PARAMS_122(T) SP_PP_ENUM_PARAMS_121(T), T##121
+#define SP_PP_ENUM_PARAMS_123(T) SP_PP_ENUM_PARAMS_122(T), T##122
+#define SP_PP_ENUM_PARAMS_124(T) SP_PP_ENUM_PARAMS_123(T), T##123
+#define SP_PP_ENUM_PARAMS_125(T) SP_PP_ENUM_PARAMS_124(T), T##124
+#define SP_PP_ENUM_PARAMS_126(T) SP_PP_ENUM_PARAMS_125(T), T##125
+#define SP_PP_ENUM_PARAMS_127(T) SP_PP_ENUM_PARAMS_126(T), T##126
+#define SP_PP_ENUM_PARAMS_128(T) SP_PP_ENUM_PARAMS_127(T), T##127
+
+#define SP_PP_ENUM_PARAMS(n, T) SP_PP_CONCAT(SP_PP_ENUM_PARAMS_, n)(T)
+
+// ---- ENUM_BINARY_PARAMS ----
+
+// SP_PP_ENUM_BINARY_PARAMS(n, T, p) -> T p0, T p1, ..., T p(n-1)
+
+#define SP_PP_ENUM_BINARY_PARAMS_0(T, p)
+#define SP_PP_ENUM_BINARY_PARAMS_1(T, p) T p##0
+#define SP_PP_ENUM_BINARY_PARAMS_2(T, p) SP_PP_ENUM_BINARY_PARAMS_1(T, p), T p##1
+#define SP_PP_ENUM_BINARY_PARAMS_3(T, p) SP_PP_ENUM_BINARY_PARAMS_2(T, p), T p##2
+#define SP_PP_ENUM_BINARY_PARAMS_4(T, p) SP_PP_ENUM_BINARY_PARAMS_3(T, p), T p##3
+#define SP_PP_ENUM_BINARY_PARAMS_5(T, p) SP_PP_ENUM_BINARY_PARAMS_4(T, p), T p##4
+#define SP_PP_ENUM_BINARY_PARAMS_6(T, p) SP_PP_ENUM_BINARY_PARAMS_5(T, p), T p##5
+#define SP_PP_ENUM_BINARY_PARAMS_7(T, p) SP_PP_ENUM_BINARY_PARAMS_6(T, p), T p##6
+#define SP_PP_ENUM_BINARY_PARAMS_8(T, p) SP_PP_ENUM_BINARY_PARAMS_7(T, p), T p##7
+#define SP_PP_ENUM_BINARY_PARAMS_9(T, p) SP_PP_ENUM_BINARY_PARAMS_8(T, p), T p##8
+#define SP_PP_ENUM_BINARY_PARAMS_10(T, p) SP_PP_ENUM_BINARY_PARAMS_9(T, p), T p##9
+#define SP_PP_ENUM_BINARY_PARAMS_11(T, p) SP_PP_ENUM_BINARY_PARAMS_10(T, p), T p##10
+#define SP_PP_ENUM_BINARY_PARAMS_12(T, p) SP_PP_ENUM_BINARY_PARAMS_11(T, p), T p##11
+#define SP_PP_ENUM_BINARY_PARAMS_13(T, p) SP_PP_ENUM_BINARY_PARAMS_12(T, p), T p##12
+#define SP_PP_ENUM_BINARY_PARAMS_14(T, p) SP_PP_ENUM_BINARY_PARAMS_13(T, p), T p##13
+#define SP_PP_ENUM_BINARY_PARAMS_15(T, p) SP_PP_ENUM_BINARY_PARAMS_14(T, p), T p##14
+#define SP_PP_ENUM_BINARY_PARAMS_16(T, p) SP_PP_ENUM_BINARY_PARAMS_15(T, p), T p##15
+#define SP_PP_ENUM_BINARY_PARAMS_17(T, p) SP_PP_ENUM_BINARY_PARAMS_16(T, p), T p##16
+#define SP_PP_ENUM_BINARY_PARAMS_18(T, p) SP_PP_ENUM_BINARY_PARAMS_17(T, p), T p##17
+#define SP_PP_ENUM_BINARY_PARAMS_19(T, p) SP_PP_ENUM_BINARY_PARAMS_18(T, p), T p##18
+#define SP_PP_ENUM_BINARY_PARAMS_20(T, p) SP_PP_ENUM_BINARY_PARAMS_19(T, p), T p##19
+#define SP_PP_ENUM_BINARY_PARAMS_21(T, p) SP_PP_ENUM_BINARY_PARAMS_20(T, p), T p##20
+#define SP_PP_ENUM_BINARY_PARAMS_22(T, p) SP_PP_ENUM_BINARY_PARAMS_21(T, p), T p##21
+#define SP_PP_ENUM_BINARY_PARAMS_23(T, p) SP_PP_ENUM_BINARY_PARAMS_22(T, p), T p##22
+#define SP_PP_ENUM_BINARY_PARAMS_24(T, p) SP_PP_ENUM_BINARY_PARAMS_23(T, p), T p##23
+#define SP_PP_ENUM_BINARY_PARAMS_25(T, p) SP_PP_ENUM_BINARY_PARAMS_24(T, p), T p##24
+#define SP_PP_ENUM_BINARY_PARAMS_26(T, p) SP_PP_ENUM_BINARY_PARAMS_25(T, p), T p##25
+#define SP_PP_ENUM_BINARY_PARAMS_27(T, p) SP_PP_ENUM_BINARY_PARAMS_26(T, p), T p##26
+#define SP_PP_ENUM_BINARY_PARAMS_28(T, p) SP_PP_ENUM_BINARY_PARAMS_27(T, p), T p##27
+#define SP_PP_ENUM_BINARY_PARAMS_29(T, p) SP_PP_ENUM_BINARY_PARAMS_28(T, p), T p##28
+#define SP_PP_ENUM_BINARY_PARAMS_30(T, p) SP_PP_ENUM_BINARY_PARAMS_29(T, p), T p##29
+#define SP_PP_ENUM_BINARY_PARAMS_31(T, p) SP_PP_ENUM_BINARY_PARAMS_30(T, p), T p##30
+#define SP_PP_ENUM_BINARY_PARAMS_32(T, p) SP_PP_ENUM_BINARY_PARAMS_31(T, p), T p##31
+#define SP_PP_ENUM_BINARY_PARAMS_33(T, p) SP_PP_ENUM_BINARY_PARAMS_32(T, p), T p##32
+#define SP_PP_ENUM_BINARY_PARAMS_34(T, p) SP_PP_ENUM_BINARY_PARAMS_33(T, p), T p##33
+#define SP_PP_ENUM_BINARY_PARAMS_35(T, p) SP_PP_ENUM_BINARY_PARAMS_34(T, p), T p##34
+#define SP_PP_ENUM_BINARY_PARAMS_36(T, p) SP_PP_ENUM_BINARY_PARAMS_35(T, p), T p##35
+#define SP_PP_ENUM_BINARY_PARAMS_37(T, p) SP_PP_ENUM_BINARY_PARAMS_36(T, p), T p##36
+#define SP_PP_ENUM_BINARY_PARAMS_38(T, p) SP_PP_ENUM_BINARY_PARAMS_37(T, p), T p##37
+#define SP_PP_ENUM_BINARY_PARAMS_39(T, p) SP_PP_ENUM_BINARY_PARAMS_38(T, p), T p##38
+#define SP_PP_ENUM_BINARY_PARAMS_40(T, p) SP_PP_ENUM_BINARY_PARAMS_39(T, p), T p##39
+#define SP_PP_ENUM_BINARY_PARAMS_41(T, p) SP_PP_ENUM_BINARY_PARAMS_40(T, p), T p##40
+#define SP_PP_ENUM_BINARY_PARAMS_42(T, p) SP_PP_ENUM_BINARY_PARAMS_41(T, p), T p##41
+#define SP_PP_ENUM_BINARY_PARAMS_43(T, p) SP_PP_ENUM_BINARY_PARAMS_42(T, p), T p##42
+#define SP_PP_ENUM_BINARY_PARAMS_44(T, p) SP_PP_ENUM_BINARY_PARAMS_43(T, p), T p##43
+#define SP_PP_ENUM_BINARY_PARAMS_45(T, p) SP_PP_ENUM_BINARY_PARAMS_44(T, p), T p##44
+#define SP_PP_ENUM_BINARY_PARAMS_46(T, p) SP_PP_ENUM_BINARY_PARAMS_45(T, p), T p##45
+#define SP_PP_ENUM_BINARY_PARAMS_47(T, p) SP_PP_ENUM_BINARY_PARAMS_46(T, p), T p##46
+#define SP_PP_ENUM_BINARY_PARAMS_48(T, p) SP_PP_ENUM_BINARY_PARAMS_47(T, p), T p##47
+#define SP_PP_ENUM_BINARY_PARAMS_49(T, p) SP_PP_ENUM_BINARY_PARAMS_48(T, p), T p##48
+#define SP_PP_ENUM_BINARY_PARAMS_50(T, p) SP_PP_ENUM_BINARY_PARAMS_49(T, p), T p##49
+#define SP_PP_ENUM_BINARY_PARAMS_51(T, p) SP_PP_ENUM_BINARY_PARAMS_50(T, p), T p##50
+#define SP_PP_ENUM_BINARY_PARAMS_52(T, p) SP_PP_ENUM_BINARY_PARAMS_51(T, p), T p##51
+#define SP_PP_ENUM_BINARY_PARAMS_53(T, p) SP_PP_ENUM_BINARY_PARAMS_52(T, p), T p##52
+#define SP_PP_ENUM_BINARY_PARAMS_54(T, p) SP_PP_ENUM_BINARY_PARAMS_53(T, p), T p##53
+#define SP_PP_ENUM_BINARY_PARAMS_55(T, p) SP_PP_ENUM_BINARY_PARAMS_54(T, p), T p##54
+#define SP_PP_ENUM_BINARY_PARAMS_56(T, p) SP_PP_ENUM_BINARY_PARAMS_55(T, p), T p##55
+#define SP_PP_ENUM_BINARY_PARAMS_57(T, p) SP_PP_ENUM_BINARY_PARAMS_56(T, p), T p##56
+#define SP_PP_ENUM_BINARY_PARAMS_58(T, p) SP_PP_ENUM_BINARY_PARAMS_57(T, p), T p##57
+#define SP_PP_ENUM_BINARY_PARAMS_59(T, p) SP_PP_ENUM_BINARY_PARAMS_58(T, p), T p##58
+#define SP_PP_ENUM_BINARY_PARAMS_60(T, p) SP_PP_ENUM_BINARY_PARAMS_59(T, p), T p##59
+#define SP_PP_ENUM_BINARY_PARAMS_61(T, p) SP_PP_ENUM_BINARY_PARAMS_60(T, p), T p##60
+#define SP_PP_ENUM_BINARY_PARAMS_62(T, p) SP_PP_ENUM_BINARY_PARAMS_61(T, p), T p##61
+#define SP_PP_ENUM_BINARY_PARAMS_63(T, p) SP_PP_ENUM_BINARY_PARAMS_62(T, p), T p##62
+#define SP_PP_ENUM_BINARY_PARAMS_64(T, p) SP_PP_ENUM_BINARY_PARAMS_63(T, p), T p##63
+#define SP_PP_ENUM_BINARY_PARAMS_65(T, p) SP_PP_ENUM_BINARY_PARAMS_64(T, p), T p##64
+#define SP_PP_ENUM_BINARY_PARAMS_66(T, p) SP_PP_ENUM_BINARY_PARAMS_65(T, p), T p##65
+#define SP_PP_ENUM_BINARY_PARAMS_67(T, p) SP_PP_ENUM_BINARY_PARAMS_66(T, p), T p##66
+#define SP_PP_ENUM_BINARY_PARAMS_68(T, p) SP_PP_ENUM_BINARY_PARAMS_67(T, p), T p##67
+#define SP_PP_ENUM_BINARY_PARAMS_69(T, p) SP_PP_ENUM_BINARY_PARAMS_68(T, p), T p##68
+#define SP_PP_ENUM_BINARY_PARAMS_70(T, p) SP_PP_ENUM_BINARY_PARAMS_69(T, p), T p##69
+#define SP_PP_ENUM_BINARY_PARAMS_71(T, p) SP_PP_ENUM_BINARY_PARAMS_70(T, p), T p##70
+#define SP_PP_ENUM_BINARY_PARAMS_72(T, p) SP_PP_ENUM_BINARY_PARAMS_71(T, p), T p##71
+#define SP_PP_ENUM_BINARY_PARAMS_73(T, p) SP_PP_ENUM_BINARY_PARAMS_72(T, p), T p##72
+#define SP_PP_ENUM_BINARY_PARAMS_74(T, p) SP_PP_ENUM_BINARY_PARAMS_73(T, p), T p##73
+#define SP_PP_ENUM_BINARY_PARAMS_75(T, p) SP_PP_ENUM_BINARY_PARAMS_74(T, p), T p##74
+#define SP_PP_ENUM_BINARY_PARAMS_76(T, p) SP_PP_ENUM_BINARY_PARAMS_75(T, p), T p##75
+#define SP_PP_ENUM_BINARY_PARAMS_77(T, p) SP_PP_ENUM_BINARY_PARAMS_76(T, p), T p##76
+#define SP_PP_ENUM_BINARY_PARAMS_78(T, p) SP_PP_ENUM_BINARY_PARAMS_77(T, p), T p##77
+#define SP_PP_ENUM_BINARY_PARAMS_79(T, p) SP_PP_ENUM_BINARY_PARAMS_78(T, p), T p##78
+#define SP_PP_ENUM_BINARY_PARAMS_80(T, p) SP_PP_ENUM_BINARY_PARAMS_79(T, p), T p##79
+#define SP_PP_ENUM_BINARY_PARAMS_81(T, p) SP_PP_ENUM_BINARY_PARAMS_80(T, p), T p##80
+#define SP_PP_ENUM_BINARY_PARAMS_82(T, p) SP_PP_ENUM_BINARY_PARAMS_81(T, p), T p##81
+#define SP_PP_ENUM_BINARY_PARAMS_83(T, p) SP_PP_ENUM_BINARY_PARAMS_82(T, p), T p##82
+#define SP_PP_ENUM_BINARY_PARAMS_84(T, p) SP_PP_ENUM_BINARY_PARAMS_83(T, p), T p##83
+#define SP_PP_ENUM_BINARY_PARAMS_85(T, p) SP_PP_ENUM_BINARY_PARAMS_84(T, p), T p##84
+#define SP_PP_ENUM_BINARY_PARAMS_86(T, p) SP_PP_ENUM_BINARY_PARAMS_85(T, p), T p##85
+#define SP_PP_ENUM_BINARY_PARAMS_87(T, p) SP_PP_ENUM_BINARY_PARAMS_86(T, p), T p##86
+#define SP_PP_ENUM_BINARY_PARAMS_88(T, p) SP_PP_ENUM_BINARY_PARAMS_87(T, p), T p##87
+#define SP_PP_ENUM_BINARY_PARAMS_89(T, p) SP_PP_ENUM_BINARY_PARAMS_88(T, p), T p##88
+#define SP_PP_ENUM_BINARY_PARAMS_90(T, p) SP_PP_ENUM_BINARY_PARAMS_89(T, p), T p##89
+#define SP_PP_ENUM_BINARY_PARAMS_91(T, p) SP_PP_ENUM_BINARY_PARAMS_90(T, p), T p##90
+#define SP_PP_ENUM_BINARY_PARAMS_92(T, p) SP_PP_ENUM_BINARY_PARAMS_91(T, p), T p##91
+#define SP_PP_ENUM_BINARY_PARAMS_93(T, p) SP_PP_ENUM_BINARY_PARAMS_92(T, p), T p##92
+#define SP_PP_ENUM_BINARY_PARAMS_94(T, p) SP_PP_ENUM_BINARY_PARAMS_93(T, p), T p##93
+#define SP_PP_ENUM_BINARY_PARAMS_95(T, p) SP_PP_ENUM_BINARY_PARAMS_94(T, p), T p##94
+#define SP_PP_ENUM_BINARY_PARAMS_96(T, p) SP_PP_ENUM_BINARY_PARAMS_95(T, p), T p##95
+#define SP_PP_ENUM_BINARY_PARAMS_97(T, p) SP_PP_ENUM_BINARY_PARAMS_96(T, p), T p##96
+#define SP_PP_ENUM_BINARY_PARAMS_98(T, p) SP_PP_ENUM_BINARY_PARAMS_97(T, p), T p##97
+#define SP_PP_ENUM_BINARY_PARAMS_99(T, p) SP_PP_ENUM_BINARY_PARAMS_98(T, p), T p##98
+#define SP_PP_ENUM_BINARY_PARAMS_100(T, p) SP_PP_ENUM_BINARY_PARAMS_99(T, p), T p##99
+#define SP_PP_ENUM_BINARY_PARAMS_101(T, p) SP_PP_ENUM_BINARY_PARAMS_100(T, p), T p##100
+#define SP_PP_ENUM_BINARY_PARAMS_102(T, p) SP_PP_ENUM_BINARY_PARAMS_101(T, p), T p##101
+#define SP_PP_ENUM_BINARY_PARAMS_103(T, p) SP_PP_ENUM_BINARY_PARAMS_102(T, p), T p##102
+#define SP_PP_ENUM_BINARY_PARAMS_104(T, p) SP_PP_ENUM_BINARY_PARAMS_103(T, p), T p##103
+#define SP_PP_ENUM_BINARY_PARAMS_105(T, p) SP_PP_ENUM_BINARY_PARAMS_104(T, p), T p##104
+#define SP_PP_ENUM_BINARY_PARAMS_106(T, p) SP_PP_ENUM_BINARY_PARAMS_105(T, p), T p##105
+#define SP_PP_ENUM_BINARY_PARAMS_107(T, p) SP_PP_ENUM_BINARY_PARAMS_106(T, p), T p##106
+#define SP_PP_ENUM_BINARY_PARAMS_108(T, p) SP_PP_ENUM_BINARY_PARAMS_107(T, p), T p##107
+#define SP_PP_ENUM_BINARY_PARAMS_109(T, p) SP_PP_ENUM_BINARY_PARAMS_108(T, p), T p##108
+#define SP_PP_ENUM_BINARY_PARAMS_110(T, p) SP_PP_ENUM_BINARY_PARAMS_109(T, p), T p##109
+#define SP_PP_ENUM_BINARY_PARAMS_111(T, p) SP_PP_ENUM_BINARY_PARAMS_110(T, p), T p##110
+#define SP_PP_ENUM_BINARY_PARAMS_112(T, p) SP_PP_ENUM_BINARY_PARAMS_111(T, p), T p##111
+#define SP_PP_ENUM_BINARY_PARAMS_113(T, p) SP_PP_ENUM_BINARY_PARAMS_112(T, p), T p##112
+#define SP_PP_ENUM_BINARY_PARAMS_114(T, p) SP_PP_ENUM_BINARY_PARAMS_113(T, p), T p##113
+#define SP_PP_ENUM_BINARY_PARAMS_115(T, p) SP_PP_ENUM_BINARY_PARAMS_114(T, p), T p##114
+#define SP_PP_ENUM_BINARY_PARAMS_116(T, p) SP_PP_ENUM_BINARY_PARAMS_115(T, p), T p##115
+#define SP_PP_ENUM_BINARY_PARAMS_117(T, p) SP_PP_ENUM_BINARY_PARAMS_116(T, p), T p##116
+#define SP_PP_ENUM_BINARY_PARAMS_118(T, p) SP_PP_ENUM_BINARY_PARAMS_117(T, p), T p##117
+#define SP_PP_ENUM_BINARY_PARAMS_119(T, p) SP_PP_ENUM_BINARY_PARAMS_118(T, p), T p##118
+#define SP_PP_ENUM_BINARY_PARAMS_120(T, p) SP_PP_ENUM_BINARY_PARAMS_119(T, p), T p##119
+#define SP_PP_ENUM_BINARY_PARAMS_121(T, p) SP_PP_ENUM_BINARY_PARAMS_120(T, p), T p##120
+#define SP_PP_ENUM_BINARY_PARAMS_122(T, p) SP_PP_ENUM_BINARY_PARAMS_121(T, p), T p##121
+#define SP_PP_ENUM_BINARY_PARAMS_123(T, p) SP_PP_ENUM_BINARY_PARAMS_122(T, p), T p##122
+#define SP_PP_ENUM_BINARY_PARAMS_124(T, p) SP_PP_ENUM_BINARY_PARAMS_123(T, p), T p##123
+#define SP_PP_ENUM_BINARY_PARAMS_125(T, p) SP_PP_ENUM_BINARY_PARAMS_124(T, p), T p##124
+#define SP_PP_ENUM_BINARY_PARAMS_126(T, p) SP_PP_ENUM_BINARY_PARAMS_125(T, p), T p##125
+#define SP_PP_ENUM_BINARY_PARAMS_127(T, p) SP_PP_ENUM_BINARY_PARAMS_126(T, p), T p##126
+#define SP_PP_ENUM_BINARY_PARAMS_128(T, p) SP_PP_ENUM_BINARY_PARAMS_127(T, p), T p##127
+
+#define SP_PP_ENUM_BINARY_PARAMS(n, T, p) SP_PP_CONCAT(SP_PP_ENUM_BINARY_PARAMS_, n)(T, p)
+
+// ---- ENUM (comma-separated REPEAT) ----
+
+// SP_PP_ENUM(n, macro, data) -> macro(0, data), macro(1, data), ...
+
+#define SP_PP_ENUM_0(m, d)
+#define SP_PP_ENUM_1(m, d) m(0, d)
+#define SP_PP_ENUM_2(m, d) SP_PP_ENUM_1(m, d), m(1, d)
+#define SP_PP_ENUM_3(m, d) SP_PP_ENUM_2(m, d), m(2, d)
+#define SP_PP_ENUM_4(m, d) SP_PP_ENUM_3(m, d), m(3, d)
+#define SP_PP_ENUM_5(m, d) SP_PP_ENUM_4(m, d), m(4, d)
+#define SP_PP_ENUM_6(m, d) SP_PP_ENUM_5(m, d), m(5, d)
+#define SP_PP_ENUM_7(m, d) SP_PP_ENUM_6(m, d), m(6, d)
+#define SP_PP_ENUM_8(m, d) SP_PP_ENUM_7(m, d), m(7, d)
+#define SP_PP_ENUM_9(m, d) SP_PP_ENUM_8(m, d), m(8, d)
+#define SP_PP_ENUM_10(m, d) SP_PP_ENUM_9(m, d), m(9, d)
+#define SP_PP_ENUM_11(m, d) SP_PP_ENUM_10(m, d), m(10, d)
+#define SP_PP_ENUM_12(m, d) SP_PP_ENUM_11(m, d), m(11, d)
+#define SP_PP_ENUM_13(m, d) SP_PP_ENUM_12(m, d), m(12, d)
+#define SP_PP_ENUM_14(m, d) SP_PP_ENUM_13(m, d), m(13, d)
+#define SP_PP_ENUM_15(m, d) SP_PP_ENUM_14(m, d), m(14, d)
+#define SP_PP_ENUM_16(m, d) SP_PP_ENUM_15(m, d), m(15, d)
+#define SP_PP_ENUM_17(m, d) SP_PP_ENUM_16(m, d), m(16, d)
+#define SP_PP_ENUM_18(m, d) SP_PP_ENUM_17(m, d), m(17, d)
+#define SP_PP_ENUM_19(m, d) SP_PP_ENUM_18(m, d), m(18, d)
+#define SP_PP_ENUM_20(m, d) SP_PP_ENUM_19(m, d), m(19, d)
+#define SP_PP_ENUM_21(m, d) SP_PP_ENUM_20(m, d), m(20, d)
+#define SP_PP_ENUM_22(m, d) SP_PP_ENUM_21(m, d), m(21, d)
+#define SP_PP_ENUM_23(m, d) SP_PP_ENUM_22(m, d), m(22, d)
+#define SP_PP_ENUM_24(m, d) SP_PP_ENUM_23(m, d), m(23, d)
+#define SP_PP_ENUM_25(m, d) SP_PP_ENUM_24(m, d), m(24, d)
+#define SP_PP_ENUM_26(m, d) SP_PP_ENUM_25(m, d), m(25, d)
+#define SP_PP_ENUM_27(m, d) SP_PP_ENUM_26(m, d), m(26, d)
+#define SP_PP_ENUM_28(m, d) SP_PP_ENUM_27(m, d), m(27, d)
+#define SP_PP_ENUM_29(m, d) SP_PP_ENUM_28(m, d), m(28, d)
+#define SP_PP_ENUM_30(m, d) SP_PP_ENUM_29(m, d), m(29, d)
+#define SP_PP_ENUM_31(m, d) SP_PP_ENUM_30(m, d), m(30, d)
+#define SP_PP_ENUM_32(m, d) SP_PP_ENUM_31(m, d), m(31, d)
+#define SP_PP_ENUM_33(m, d) SP_PP_ENUM_32(m, d), m(32, d)
+#define SP_PP_ENUM_34(m, d) SP_PP_ENUM_33(m, d), m(33, d)
+#define SP_PP_ENUM_35(m, d) SP_PP_ENUM_34(m, d), m(34, d)
+#define SP_PP_ENUM_36(m, d) SP_PP_ENUM_35(m, d), m(35, d)
+#define SP_PP_ENUM_37(m, d) SP_PP_ENUM_36(m, d), m(36, d)
+#define SP_PP_ENUM_38(m, d) SP_PP_ENUM_37(m, d), m(37, d)
+#define SP_PP_ENUM_39(m, d) SP_PP_ENUM_38(m, d), m(38, d)
+#define SP_PP_ENUM_40(m, d) SP_PP_ENUM_39(m, d), m(39, d)
+#define SP_PP_ENUM_41(m, d) SP_PP_ENUM_40(m, d), m(40, d)
+#define SP_PP_ENUM_42(m, d) SP_PP_ENUM_41(m, d), m(41, d)
+#define SP_PP_ENUM_43(m, d) SP_PP_ENUM_42(m, d), m(42, d)
+#define SP_PP_ENUM_44(m, d) SP_PP_ENUM_43(m, d), m(43, d)
+#define SP_PP_ENUM_45(m, d) SP_PP_ENUM_44(m, d), m(44, d)
+#define SP_PP_ENUM_46(m, d) SP_PP_ENUM_45(m, d), m(45, d)
+#define SP_PP_ENUM_47(m, d) SP_PP_ENUM_46(m, d), m(46, d)
+#define SP_PP_ENUM_48(m, d) SP_PP_ENUM_47(m, d), m(47, d)
+#define SP_PP_ENUM_49(m, d) SP_PP_ENUM_48(m, d), m(48, d)
+#define SP_PP_ENUM_50(m, d) SP_PP_ENUM_49(m, d), m(49, d)
+#define SP_PP_ENUM_51(m, d) SP_PP_ENUM_50(m, d), m(50, d)
+#define SP_PP_ENUM_52(m, d) SP_PP_ENUM_51(m, d), m(51, d)
+#define SP_PP_ENUM_53(m, d) SP_PP_ENUM_52(m, d), m(52, d)
+#define SP_PP_ENUM_54(m, d) SP_PP_ENUM_53(m, d), m(53, d)
+#define SP_PP_ENUM_55(m, d) SP_PP_ENUM_54(m, d), m(54, d)
+#define SP_PP_ENUM_56(m, d) SP_PP_ENUM_55(m, d), m(55, d)
+#define SP_PP_ENUM_57(m, d) SP_PP_ENUM_56(m, d), m(56, d)
+#define SP_PP_ENUM_58(m, d) SP_PP_ENUM_57(m, d), m(57, d)
+#define SP_PP_ENUM_59(m, d) SP_PP_ENUM_58(m, d), m(58, d)
+#define SP_PP_ENUM_60(m, d) SP_PP_ENUM_59(m, d), m(59, d)
+#define SP_PP_ENUM_61(m, d) SP_PP_ENUM_60(m, d), m(60, d)
+#define SP_PP_ENUM_62(m, d) SP_PP_ENUM_61(m, d), m(61, d)
+#define SP_PP_ENUM_63(m, d) SP_PP_ENUM_62(m, d), m(62, d)
+#define SP_PP_ENUM_64(m, d) SP_PP_ENUM_63(m, d), m(63, d)
+#define SP_PP_ENUM_65(m, d) SP_PP_ENUM_64(m, d), m(64, d)
+#define SP_PP_ENUM_66(m, d) SP_PP_ENUM_65(m, d), m(65, d)
+#define SP_PP_ENUM_67(m, d) SP_PP_ENUM_66(m, d), m(66, d)
+#define SP_PP_ENUM_68(m, d) SP_PP_ENUM_67(m, d), m(67, d)
+#define SP_PP_ENUM_69(m, d) SP_PP_ENUM_68(m, d), m(68, d)
+#define SP_PP_ENUM_70(m, d) SP_PP_ENUM_69(m, d), m(69, d)
+#define SP_PP_ENUM_71(m, d) SP_PP_ENUM_70(m, d), m(70, d)
+#define SP_PP_ENUM_72(m, d) SP_PP_ENUM_71(m, d), m(71, d)
+#define SP_PP_ENUM_73(m, d) SP_PP_ENUM_72(m, d), m(72, d)
+#define SP_PP_ENUM_74(m, d) SP_PP_ENUM_73(m, d), m(73, d)
+#define SP_PP_ENUM_75(m, d) SP_PP_ENUM_74(m, d), m(74, d)
+#define SP_PP_ENUM_76(m, d) SP_PP_ENUM_75(m, d), m(75, d)
+#define SP_PP_ENUM_77(m, d) SP_PP_ENUM_76(m, d), m(76, d)
+#define SP_PP_ENUM_78(m, d) SP_PP_ENUM_77(m, d), m(77, d)
+#define SP_PP_ENUM_79(m, d) SP_PP_ENUM_78(m, d), m(78, d)
+#define SP_PP_ENUM_80(m, d) SP_PP_ENUM_79(m, d), m(79, d)
+#define SP_PP_ENUM_81(m, d) SP_PP_ENUM_80(m, d), m(80, d)
+#define SP_PP_ENUM_82(m, d) SP_PP_ENUM_81(m, d), m(81, d)
+#define SP_PP_ENUM_83(m, d) SP_PP_ENUM_82(m, d), m(82, d)
+#define SP_PP_ENUM_84(m, d) SP_PP_ENUM_83(m, d), m(83, d)
+#define SP_PP_ENUM_85(m, d) SP_PP_ENUM_84(m, d), m(84, d)
+#define SP_PP_ENUM_86(m, d) SP_PP_ENUM_85(m, d), m(85, d)
+#define SP_PP_ENUM_87(m, d) SP_PP_ENUM_86(m, d), m(86, d)
+#define SP_PP_ENUM_88(m, d) SP_PP_ENUM_87(m, d), m(87, d)
+#define SP_PP_ENUM_89(m, d) SP_PP_ENUM_88(m, d), m(88, d)
+#define SP_PP_ENUM_90(m, d) SP_PP_ENUM_89(m, d), m(89, d)
+#define SP_PP_ENUM_91(m, d) SP_PP_ENUM_90(m, d), m(90, d)
+#define SP_PP_ENUM_92(m, d) SP_PP_ENUM_91(m, d), m(91, d)
+#define SP_PP_ENUM_93(m, d) SP_PP_ENUM_92(m, d), m(92, d)
+#define SP_PP_ENUM_94(m, d) SP_PP_ENUM_93(m, d), m(93, d)
+#define SP_PP_ENUM_95(m, d) SP_PP_ENUM_94(m, d), m(94, d)
+#define SP_PP_ENUM_96(m, d) SP_PP_ENUM_95(m, d), m(95, d)
+#define SP_PP_ENUM_97(m, d) SP_PP_ENUM_96(m, d), m(96, d)
+#define SP_PP_ENUM_98(m, d) SP_PP_ENUM_97(m, d), m(97, d)
+#define SP_PP_ENUM_99(m, d) SP_PP_ENUM_98(m, d), m(98, d)
+#define SP_PP_ENUM_100(m, d) SP_PP_ENUM_99(m, d), m(99, d)
+#define SP_PP_ENUM_101(m, d) SP_PP_ENUM_100(m, d), m(100, d)
+#define SP_PP_ENUM_102(m, d) SP_PP_ENUM_101(m, d), m(101, d)
+#define SP_PP_ENUM_103(m, d) SP_PP_ENUM_102(m, d), m(102, d)
+#define SP_PP_ENUM_104(m, d) SP_PP_ENUM_103(m, d), m(103, d)
+#define SP_PP_ENUM_105(m, d) SP_PP_ENUM_104(m, d), m(104, d)
+#define SP_PP_ENUM_106(m, d) SP_PP_ENUM_105(m, d), m(105, d)
+#define SP_PP_ENUM_107(m, d) SP_PP_ENUM_106(m, d), m(106, d)
+#define SP_PP_ENUM_108(m, d) SP_PP_ENUM_107(m, d), m(107, d)
+#define SP_PP_ENUM_109(m, d) SP_PP_ENUM_108(m, d), m(108, d)
+#define SP_PP_ENUM_110(m, d) SP_PP_ENUM_109(m, d), m(109, d)
+#define SP_PP_ENUM_111(m, d) SP_PP_ENUM_110(m, d), m(110, d)
+#define SP_PP_ENUM_112(m, d) SP_PP_ENUM_111(m, d), m(111, d)
+#define SP_PP_ENUM_113(m, d) SP_PP_ENUM_112(m, d), m(112, d)
+#define SP_PP_ENUM_114(m, d) SP_PP_ENUM_113(m, d), m(113, d)
+#define SP_PP_ENUM_115(m, d) SP_PP_ENUM_114(m, d), m(114, d)
+#define SP_PP_ENUM_116(m, d) SP_PP_ENUM_115(m, d), m(115, d)
+#define SP_PP_ENUM_117(m, d) SP_PP_ENUM_116(m, d), m(116, d)
+#define SP_PP_ENUM_118(m, d) SP_PP_ENUM_117(m, d), m(117, d)
+#define SP_PP_ENUM_119(m, d) SP_PP_ENUM_118(m, d), m(118, d)
+#define SP_PP_ENUM_120(m, d) SP_PP_ENUM_119(m, d), m(119, d)
+#define SP_PP_ENUM_121(m, d) SP_PP_ENUM_120(m, d), m(120, d)
+#define SP_PP_ENUM_122(m, d) SP_PP_ENUM_121(m, d), m(121, d)
+#define SP_PP_ENUM_123(m, d) SP_PP_ENUM_122(m, d), m(122, d)
+#define SP_PP_ENUM_124(m, d) SP_PP_ENUM_123(m, d), m(123, d)
+#define SP_PP_ENUM_125(m, d) SP_PP_ENUM_124(m, d), m(124, d)
+#define SP_PP_ENUM_126(m, d) SP_PP_ENUM_125(m, d), m(125, d)
+#define SP_PP_ENUM_127(m, d) SP_PP_ENUM_126(m, d), m(126, d)
+#define SP_PP_ENUM_128(m, d) SP_PP_ENUM_127(m, d), m(127, d)
+
+#define SP_PP_ENUM(n, m, d) SP_PP_CONCAT(SP_PP_ENUM_, n)(m, d)
+
+#endif  // SP_PP_H_
