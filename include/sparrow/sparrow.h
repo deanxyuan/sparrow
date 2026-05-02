@@ -18,6 +18,7 @@
 #include "sparrow/format.h"
 #include "sparrow/fs.h"
 #include "sparrow/hash.h"
+#include "sparrow/json.h"
 #include "sparrow/logging.h"
 #include "sparrow/lru_cache.h"
 #include "sparrow/path.h"
