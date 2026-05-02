@@ -21,6 +21,8 @@ aux_source_directory(${PROJECT_SOURCE_DIR}/src/base64 SP_BASE64_SRC)
 aux_source_directory(${PROJECT_SOURCE_DIR}/src/hash SP_HASH_SRC)
 aux_source_directory(${PROJECT_SOURCE_DIR}/src/os SP_OS_SRC)
 
+list(REMOVE_ITEM SP_ROOT_SRC "${PROJECT_SOURCE_DIR}/src/compression.cc")
+
 if(BUILD_SHARED_LIBRARY)
     add_library(sparrow SHARED "")
 else()
@@ -68,6 +70,17 @@ target_sources(sparrow PRIVATE
     ${PROJECT_SOURCE_DIR}/src/config.cc
     ${PROJECT_SOURCE_DIR}/src/uuid.cc
 )
+
+option(ENABLE_COMPRESSION "Enable zlib compression module" OFF)
+if(ENABLE_COMPRESSION)
+    find_package(ZLIB REQUIRED)
+    target_sources(sparrow PRIVATE ${PROJECT_SOURCE_DIR}/src/compression.cc)
+    target_link_libraries(sparrow PUBLIC ZLIB::ZLIB)
+    target_compile_definitions(sparrow PRIVATE SPARROW_HAS_COMPRESSION=1)
+    message(STATUS "compression module enabled")
+else()
+    message(STATUS "compression module disabled (set -DENABLE_COMPRESSION=ON)")
+endif()
 
 if(WIN32)
     set(BASE_LIBRARIES wsock32 ws2_32)
