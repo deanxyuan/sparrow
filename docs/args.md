@@ -7,7 +7,7 @@ Command-line argument parser. Define typed options, then parse `argc/argv`. Retu
 ```cpp
 #include "sparrow/args.h"
 
-sparrow::Args args("My Program — does something useful");
+sp::Args args("My Program — does something useful");
 
 int& port        = args.Int("--port", 8080, "listen port");
 double& timeout  = args.Double("--timeout", 5.0, "request timeout");

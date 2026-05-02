@@ -8,7 +8,7 @@ Compile-time and runtime log level filtering. Supports custom callbacks for inte
 #include "sparrow/logging.h"
 
 // Set minimum log level (default: TRACE)
-sparrow::logging::SetLevel(sparrow::logging::INFO);
+sp::logging::SetLevel(sp::logging::INFO);
 
 // Built-in macro-based logging
 SP_LOG_TRACE("trace message: %d", var);
@@ -25,7 +25,7 @@ Define `SPARROW_MIN_LOG_LEVEL` to strip log calls at compile time:
 
 ```cpp
 // Only INFO and above are compiled in
-#define SPARROW_MIN_LOG_LEVEL sparrow::logging::INFO
+#define SPARROW_MIN_LOG_LEVEL sp::logging::INFO
 #include "sparrow/logging.h"
 ```
 
@@ -37,11 +37,31 @@ void MyCallback(int level, const char* message, void* userdata) {
     fputs(message, out);
 }
 
-sparrow::logging::SetCallback(MyCallback, stderr);
+sp::logging::SetCallback(MyCallback, stderr);
 // All log output now goes through MyCallback
 ```
 
-## Log Format
+## External Library Integration
+
+Define `SP_LOG_*` macros before including `logging.h` to redirect output:
+
+```cpp
+// spdlog
+#include <spdlog/spdlog.h>
+#define SP_LOG_INFO(...)  SPDLOG_INFO(__VA_ARGS__)
+#define SP_LOG_ERROR(...) SPDLOG_ERROR(__VA_ARGS__)
+#include "sparrow/logging.h"
+
+// glog
+#define SP_LOG_INFO  LOG(INFO)
+#define SP_LOG_WARN  LOG(WARNING)
+#define SP_LOG_ERROR LOG(ERROR)
+#include "sparrow/logging.h"
+```
+
+When `SP_LOG_*` is not pre-defined, the built-in `LogStream` is used.
+
+## Log Format (built-in)
 
 ```
 2025-01-15 14:30:22.456 [INFO ] server listening on port 8080 (main.cc:42)

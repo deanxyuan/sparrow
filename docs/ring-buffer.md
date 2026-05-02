@@ -10,7 +10,7 @@ Capacity must be a power of 2. Thread-safe without locks — one thread pushes, 
 #include "sparrow/ring_buffer.h"
 
 // Capacity must be a power of 2
-sparrow::RingBuffer<int, 1024> rb;
+sp::RingBuffer<int, 1024> rb;
 
 // Producer: push one item, returns false if full
 if (!rb.Push(42)) {
@@ -37,7 +37,7 @@ constexpr size_t cap = rb.capacity();
 #include <thread>
 #include <cstdio>
 
-sparrow::RingBuffer<int, 256> buf;
+sp::RingBuffer<int, 256> buf;
 
 void producer() {
     for (int i = 0; i < 1000; ) {

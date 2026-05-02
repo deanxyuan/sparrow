@@ -8,7 +8,7 @@ Fixed-size thread pool that executes submitted tasks and returns results via `st
 #include "sparrow/thread_pool.h"
 
 // Create pool. 0 = auto-detect (hardware_concurrency, fallback to 4)
-sparrow::ThreadPool pool(4);
+sp::ThreadPool pool(4);
 
 // Submit a callable, get a future
 auto fut = pool.Submit([](int a, int b) {
@@ -31,7 +31,7 @@ printf("threads: %zu\n", pool.Size());
 #include <cstdio>
 
 int main() {
-    sparrow::ThreadPool pool;
+    sp::ThreadPool pool;
     std::vector<std::future<int>> results;
 
     for (int i = 0; i < 100; ++i) {

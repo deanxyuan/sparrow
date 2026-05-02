@@ -26,7 +26,7 @@ path = /var/log/app.log
 ```cpp
 #include "sparrow/config.h"
 
-sparrow::Config cfg;
+sp::Config cfg;
 
 // Parse from file
 std::string error;
