@@ -23,7 +23,6 @@ extern "C" {
 
 #include <stdint.h>
 
-#include "sparrow/c/export.h"
 
 #ifdef _WIN32
 typedef void *sp_handle_t;

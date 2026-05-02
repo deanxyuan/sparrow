@@ -21,7 +21,6 @@
 extern "C" {
 #endif
 
-#include "sparrow/c/export.h"
 
 #pragma pack(push, 1)
 struct FlexibleArray {
@@ -30,9 +29,9 @@ struct FlexibleArray {
 };
 #pragma pack(pop)
 
-SPARROW_API struct FlexibleArray *FlexibleArrayInit(int len);
-SPARROW_API struct FlexibleArray *FlexibleArrayInitWithData(const void *data, int len);
-SPARROW_API void FlexibleArrayFree(struct FlexibleArray *ptr);
+struct FlexibleArray *FlexibleArrayInit(int len);
+struct FlexibleArray *FlexibleArrayInitWithData(const void *data, int len);
+void FlexibleArrayFree(struct FlexibleArray *ptr);
 
 #ifdef __cplusplus
 } /* end extern "C" */

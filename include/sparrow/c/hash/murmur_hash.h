@@ -24,11 +24,10 @@ extern "C" {
 #include <stddef.h>
 #include <stdint.h>
 
-#include "sparrow/c/export.h"
 
 /* compute the hash of key (length len) */
-SPARROW_API uint32_t murmur_hash_32(const void *key, int len, uint32_t seed);
-SPARROW_API uint64_t murmur_hash_64(const void *key, int len, uint64_t seed);
+uint32_t murmur_hash_32(const void *key, int len, uint32_t seed);
+uint64_t murmur_hash_64(const void *key, int len, uint64_t seed);
 
 #ifdef __cplusplus
 } /* end extern "C" */

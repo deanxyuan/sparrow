@@ -78,12 +78,6 @@ else()
     message(STATUS "System is little endian")
 endif()
 
-if(BUILD_SHARED_LIBRARY)
-    target_compile_definitions(sparrow PRIVATE SPARROW_SHARED_LIBRARY=1)
-endif()
-
-target_compile_definitions(sparrow PRIVATE SPARROW_COMPILE_LIBRARY=1)
-
 if(WIN32)
     target_link_libraries(sparrow PUBLIC wsock32 ws2_32)
 else()

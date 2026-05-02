@@ -21,16 +21,15 @@
 extern "C" {
 #endif
 
-#include "sparrow/c/export.h"
 #include "sparrow/c/types.h"
 
 // Encodes the input string in base64.
-SPARROW_API void Base64Encode(const void *input, int input_size, struct FlexibleArray **output);
+void Base64Encode(const void *input, int input_size, struct FlexibleArray **output);
 
 // Decodes the base64 input string.  Returns 0 if successful and -1 otherwise.
 // The output string is only modified if successful. The decoding can
 // be done in-place.
-SPARROW_API int Base64Decode(const void *input, int input_size, struct FlexibleArray **output);
+int Base64Decode(const void *input, int input_size, struct FlexibleArray **output);
 
 enum Base64UrlEncodePolicy {
     // Include the trailing padding in the output, when necessary.
@@ -45,7 +44,7 @@ enum Base64UrlEncodePolicy {
 //
 // The |policy| defines whether padding should be included or omitted from the
 // encoded |*output|.
-SPARROW_API void Base64UrlEncode(const void *input, int input_size, Base64UrlEncodePolicy policy,
+void Base64UrlEncode(const void *input, int input_size, Base64UrlEncodePolicy policy,
                                  struct FlexibleArray **output);
 
 enum Base64UrlDecodePolicy {
@@ -64,7 +63,7 @@ enum Base64UrlDecodePolicy {
 //
 // The |policy| defines whether padding will be required, ignored or disallowed
 // altogether. Returns 0 if successful and -1 otherwise.
-SPARROW_API int Base64UrlDecode(const void *input, int input_size, Base64UrlDecodePolicy policy,
+int Base64UrlDecode(const void *input, int input_size, Base64UrlDecodePolicy policy,
                                 struct FlexibleArray **output);
 
 #ifdef __cplusplus

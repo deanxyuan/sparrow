@@ -26,7 +26,6 @@ extern "C" {
 #include <stddef.h>
 #include <stdint.h>
 
-#include "sparrow/c/export.h"
 
 #define SHA1_DIGEST_SIZE 20
 
@@ -44,36 +43,36 @@ struct sha1_ctx {
 };
 
 /* Initialize structure containing state of computation. */
-SPARROW_API void sha1_init_ctx(struct sha1_ctx *ctx);
+void sha1_init_ctx(struct sha1_ctx *ctx);
 
 /* Starting with the result of former calls of this function (or the
    initialization function update the context for the next LEN bytes
    starting at BUFFER.
    It is necessary that LEN is a multiple of 64!!! */
-SPARROW_API void sha1_process_block(struct sha1_ctx *ctx, const void *buffer, size_t len);
+void sha1_process_block(struct sha1_ctx *ctx, const void *buffer, size_t len);
 
 /* Starting with the result of former calls of this function (or the
    initialization function update the context for the next LEN bytes
    starting at BUFFER.
    It is NOT required that LEN is a multiple of 64.  */
-SPARROW_API void sha1_process_bytes(struct sha1_ctx *ctx, const void *buffer, size_t len);
+void sha1_process_bytes(struct sha1_ctx *ctx, const void *buffer, size_t len);
 
 /* Process the remaining bytes in the buffer and put result from CTX
    in first 20 bytes following RESBUF.  The result is always in little
    endian byte order, so that a byte-wise output yields to the wanted
    ASCII representation of the message digest.  */
-SPARROW_API void *sha1_finish_ctx(struct sha1_ctx *ctx, void *resbuf);
+void *sha1_finish_ctx(struct sha1_ctx *ctx, void *resbuf);
 
 /* Put result from CTX in first 20 bytes following RESBUF.  The result is
    always in little endian byte order, so that a byte-wise output yields
    to the wanted ASCII representation of the message digest.  */
-SPARROW_API void *sha1_read_ctx(const struct sha1_ctx *ctx, void *resbuf);
+void *sha1_read_ctx(const struct sha1_ctx *ctx, void *resbuf);
 
 /* Compute SHA1 message digest for LEN bytes beginning at BUFFER.  The
    result is always in little endian byte order, so that a byte-wise
    output yields to the wanted ASCII representation of the message
    digest.  */
-SPARROW_API void *sha1_buffer(const char *buffer, size_t len, void *resblock);
+void *sha1_buffer(const char *buffer, size_t len, void *resblock);
 
 #ifdef __cplusplus
 }

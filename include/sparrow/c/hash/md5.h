@@ -27,7 +27,6 @@ extern "C" {
 #include <stddef.h>
 #include <stdint.h>
 
-#include "sparrow/c/export.h"
 
 #define MD5_DIGEST_SIZE 16
 #define MD5_BLOCK_SIZE  64
@@ -51,36 +50,36 @@ struct md5_ctx {
 
 /* Initialize structure containing state of computation.
    (RFC 1321, 3.3: Step 3)  */
-SPARROW_API void md5_init_ctx(struct md5_ctx *ctx);
+void md5_init_ctx(struct md5_ctx *ctx);
 
 /* Starting with the result of former calls of this function (or the
    initialization function update the context for the next LEN bytes
    starting at BUFFER.
    It is necessary that LEN is a multiple of 64!!! */
-SPARROW_API void md5_process_block(struct md5_ctx *ctx, const void *buffer, size_t len);
+void md5_process_block(struct md5_ctx *ctx, const void *buffer, size_t len);
 
 /* Starting with the result of former calls of this function (or the
    initialization function update the context for the next LEN bytes
    starting at BUFFER.
    It is NOT required that LEN is a multiple of 64.  */
-SPARROW_API void md5_process_bytes(struct md5_ctx *ctx, const void *buffer, size_t len);
+void md5_process_bytes(struct md5_ctx *ctx, const void *buffer, size_t len);
 
 /* Process the remaining bytes in the buffer and put result from CTX
    in first 16 bytes following RESBUF.  The result is always in little
    endian byte order, so that a byte-wise output yields to the wanted
    ASCII representation of the message digest.  */
-SPARROW_API void *md5_finish_ctx(struct md5_ctx *ctx, void *resbuf);
+void *md5_finish_ctx(struct md5_ctx *ctx, void *resbuf);
 
 /* Put result from CTX in first 16 bytes following RESBUF.  The result is
    always in little endian byte order, so that a byte-wise output yields
    to the wanted ASCII representation of the message digest.  */
-SPARROW_API void *md5_read_ctx(const struct md5_ctx *ctx, void *resbuf);
+void *md5_read_ctx(const struct md5_ctx *ctx, void *resbuf);
 
 /* Compute MD5 message digest for LEN bytes beginning at BUFFER.  The
    result is always in little endian byte order, so that a byte-wise
    output yields to the wanted ASCII representation of the message
    digest.  */
-SPARROW_API void *md5_buffer(const char *buffer, size_t len, void *resblock);
+void *md5_buffer(const char *buffer, size_t len, void *resblock);
 
 #ifdef __cplusplus
 }

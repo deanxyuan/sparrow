@@ -21,10 +21,9 @@
 extern "C" {
 #endif
 
-#include "sparrow/c/export.h"
 #include "sparrow/c/types.h"
 
-SPARROW_API struct FlexibleArray *sp_printf(const char *format, ...);
+struct FlexibleArray *sp_printf(const char *format, ...);
 
 /**
  * @brief split string
@@ -35,10 +34,10 @@ SPARROW_API struct FlexibleArray *sp_printf(const char *format, ...);
  * @param usr pass to callback function
  * @return If it fails, return -1, otherwise return the number of characters after split
  */
-SPARROW_API int sp_string_split(const char *target, const char *delimiters,
+int sp_string_split(const char *target, const char *delimiters,
                                 void (*callback)(const char *str, void *usr), void *usr);
 
-SPARROW_API int sp_string_trim(const char *input, int input_size, char *output);
+int sp_string_trim(const char *input, int input_size, char *output);
 
 /**
  * @brief Convert a sequence of bytes to a sequence of characters in hexadecimal
@@ -52,7 +51,7 @@ SPARROW_API int sp_string_trim(const char *input, int input_size, char *output);
  *
  * @Example: 0x23 -> '2','3' return 2
  */
-SPARROW_API int sp_hex_encode(const char *input, int input_size, char *output, int upper_case);
+int sp_hex_encode(const char *input, int input_size, char *output, int upper_case);
 
 /**
  * @brief Convert a sequence of characters in hexadecimal to a sequence of bytes
@@ -65,7 +64,7 @@ SPARROW_API int sp_hex_encode(const char *input, int input_size, char *output, i
  *
  * @Example: "23" -> 0x23 return 1
  */
-SPARROW_API int sp_hex_decode(const char *input, int input_size, char *output);
+int sp_hex_decode(const char *input, int input_size, char *output);
 
 #ifdef __cplusplus
 } /* end extern "C" */

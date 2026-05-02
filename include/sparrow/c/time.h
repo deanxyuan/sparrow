@@ -21,16 +21,15 @@ extern "C" {
 #endif
 #include <stdint.h>
 
-#include "sparrow/c/export.h"
 
 struct sp_time_sepc_t {
     int64_t tv_sec;
     int64_t tv_nsec;
 };
 
-SPARROW_API void sp_time_init();
-SPARROW_API void sp_system_clock(struct sp_time_sepc_t *ts);
-SPARROW_API void sp_steady_clock(struct sp_time_sepc_t *ts);
+void sp_time_init();
+void sp_system_clock(struct sp_time_sepc_t *ts);
+void sp_steady_clock(struct sp_time_sepc_t *ts);
 
 #define SP_TIMESPEC_MILLI(ts) (int64_t)(ts.tv_sec * 1000 + ts.tv_nsec / 1000000)
 #define SP_TIMESPEC_MICRO(ts) (int64_t)(ts.tv_sec * 1000000 + ts.tv_nsec / 1000)
@@ -55,7 +54,7 @@ SPARROW_API void sp_steady_clock(struct sp_time_sepc_t *ts);
  * int len = sp_format_time("%F %T", buff);
  * "%F %T" -> 2020-05-10 01:43:06
  */
-SPARROW_API int sp_format_time(const char *fmt, char buff[32]);
+int sp_format_time(const char *fmt, char buff[32]);
 
 #ifdef __cplusplus
 } /* end extern "C" */

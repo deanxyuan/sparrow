@@ -24,7 +24,6 @@ extern "C" {
 #include <stddef.h>
 #include <stdint.h>
 
-#include "sparrow/c/export.h"
 
 #define SHA256_DIGEST_SIZE 32
 
@@ -40,9 +39,9 @@ struct sha256_ctx {
  *         by call sha256_done/sha256_free
  *
  */
-SPARROW_API void sha256_init(struct sha256_ctx *ctx);
+void sha256_init(struct sha256_ctx *ctx);
 
-SPARROW_API void sha256_process(struct sha256_ctx *ctx, const void *data, size_t size);
+void sha256_process(struct sha256_ctx *ctx, const void *data, size_t size);
 
 /**
  * @brief Obtain the final sha256 result
@@ -52,7 +51,7 @@ SPARROW_API void sha256_process(struct sha256_ctx *ctx, const void *data, size_t
  *
  * @note the ctx pointer will be released and must not be reused.
  */
-SPARROW_API uint8_t *sha256_done(struct sha256_ctx *ctx, uint8_t *digest);
+uint8_t *sha256_done(struct sha256_ctx *ctx, uint8_t *digest);
 
 #ifdef __cplusplus
 } /* end extern "C" */

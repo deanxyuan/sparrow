@@ -23,9 +23,8 @@ extern "C" {
 
 #include <stdint.h>
 
-#include "sparrow/c/export.h"
 
-SPARROW_API uint16_t crc16(const void *buf, int32_t len, uint16_t init);
+uint16_t crc16(const void *buf, int32_t len, uint16_t init);
 
 #ifdef __cplusplus
 } /* end extern "C" */

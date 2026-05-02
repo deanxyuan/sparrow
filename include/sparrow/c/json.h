@@ -27,9 +27,8 @@
 extern "C" {
 #endif
 
-#include "sparrow/c/export.h"
 
-#define CJSON_PUBLIC(type) SPARROW_API type
+#define CJSON_PUBLIC(type) type
 
 /* project version */
 #define CJSON_VERSION_MAJOR 1
