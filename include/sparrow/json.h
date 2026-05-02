@@ -14,7 +14,7 @@ namespace sp {
 
 class Json {
 public:
-    // ---- 构造 / 析构 ----
+    // ---- Construction / Destruction ----
 
     Json() : root_(sp_json_null_new()) {}
 
@@ -43,7 +43,7 @@ public:
         return *this;
     }
 
-    // ---- 解析 ----
+    // ---- Parsing ----
 
     static Json Parse(const char* str) {
         Json j;
@@ -55,7 +55,7 @@ public:
 
     static Json Parse(const std::string& str) { return Parse(str.c_str()); }
 
-    // ---- 序列化 ----
+    // ---- Serialization ----
 
     std::string Dump() const {
         char* s = sp_json_print_unformatted(root_);
@@ -71,7 +71,7 @@ public:
         return result;
     }
 
-    // ---- 类型查询 ----
+    // ---- Type queries ----
 
     bool IsNull() const   { return sp_json_is_null(root_); }
     bool IsBool() const   { return sp_json_is_bool(root_); }
@@ -81,7 +81,7 @@ public:
     bool IsArray() const  { return sp_json_is_array(root_); }
     bool IsObject() const { return sp_json_is_object(root_); }
 
-    // ---- 值访问 ----
+    // ---- Value accessors ----
 
     bool AsBool(bool def = false) const {
         if (IsBool()) return root_->valueint != 0;
@@ -107,7 +107,7 @@ public:
         return s ? std::string(s) : def;
     }
 
-    // ---- 数组操作 ----
+    // ---- Array operations ----
 
     size_t Size() const {
         return IsArray() || IsObject() ? static_cast<size_t>(sp_json_array_size(root_)) : 0;
@@ -125,11 +125,11 @@ public:
     void Push(Json value) {
         if (!IsArray()) return;
         sp_json_t* item = value.root_;
-        value.root_ = sp_json_null_new();  // 转移所有权
+        value.root_ = sp_json_null_new();  // transfer ownership
         sp_json_array_add(root_, item);
     }
 
-    // ---- 对象操作 ----
+    // ---- Object operations ----
 
     bool Has(const std::string& key) const {
         return sp_json_object_has(root_, key.c_str()) != 0;
@@ -149,11 +149,11 @@ public:
         // Remove existing key first (cJSON appends, not replaces)
         sp_json_object_delete_item(root_, key.c_str());
         sp_json_t* item = value.root_;
-        value.root_ = sp_json_null_new();  // 转移所有权
+        value.root_ = sp_json_null_new();  // transfer ownership
         sp_json_object_add(root_, key.c_str(), item);
     }
 
-    // ---- 静态工厂 ----
+    // ---- Static factories ----
 
     static Json Null() {
         Json j;
@@ -204,7 +204,7 @@ public:
         return j;
     }
 
-    // ---- 迭代器 ----
+    // ---- Iterators ----
 
     class iterator {
     public:
