@@ -121,7 +121,7 @@ TEST(FormatTest, HexEncode) {
     input.resize(3);
     input[0] = 0x23;
     input[1] = 0x4E;
-    input[2] = 0xAC;
+    input[2] = static_cast<char>(0xAC);
 
     std::string output = hex(input);
     ASSERT_EQ(output, "234EAC");
@@ -132,7 +132,7 @@ TEST(FormatTest, HexDecode) {
     input.resize(3);
     input[0] = 0x23;
     input[1] = 0x4E;
-    input[2] = 0xAC;
+    input[2] = static_cast<char>(0xAC);
 
     std::string encoded = hex(input);
     std::string decoded = unhex(encoded);

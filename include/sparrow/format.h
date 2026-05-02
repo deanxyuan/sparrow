@@ -296,7 +296,7 @@ inline bool ConsumeSuffix(std::string *input, const std::string &suffix) {
 // trailing spaces from the input.
 inline std::string StringTrim(const std::string &input) {
     std::string text(input.size(), '\0');
-    int len = ::sp_string_trim(input.c_str(), input.size(), const_cast<char *>(text.data()));
+    int len = ::sp_string_trim(input.c_str(), static_cast<int>(input.size()), const_cast<char *>(text.data()));
     text.resize(len);
     return text;
 }
@@ -317,7 +317,7 @@ inline std::string hex(const std::string &input) {
     std::string output;
     output.resize(input.size() * 2);
 
-    int bytes = ::sp_hex_encode(input.data(), input.size(), const_cast<char *>(output.data()),
+    int bytes = ::sp_hex_encode(input.data(), static_cast<int>(input.size()), const_cast<char *>(output.data()),
                                 uppercase ? 1 : 0);
 
     output.resize(bytes);
@@ -329,7 +329,7 @@ inline std::string unhex(const std::string &input) {
     std::string output;
     output.resize(input.size() / 2);
 
-    int bytes = ::sp_hex_decode(input.data(), input.size(), const_cast<char *>(output.data()));
+    int bytes = ::sp_hex_decode(input.data(), static_cast<int>(input.size()), const_cast<char *>(output.data()));
 
     output.resize(bytes);
     return output;

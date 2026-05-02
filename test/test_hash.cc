@@ -51,7 +51,7 @@ TEST(hash, md5_streaming) {
     md5.Finish(result);
 
     // MD5("HelloWorld") = 68E109F0F40CA72A15E05CC22786F8E6
-    ASSERT_EQ(Hex(result, sp::MD5::DigestSize()),
+    ASSERT_EQ(Hex(result, static_cast<int32_t>(sp::MD5::DigestSize())),
               "68E109F0F40CA72A15E05CC22786F8E6");
 }
 
@@ -59,7 +59,7 @@ TEST(hash, md5_oneshot) {
     unsigned char result[sp::MD5::DigestSize()];
     sp::MD5::Compute("HelloWorld", 10, result);
 
-    ASSERT_EQ(Hex(result, sp::MD5::DigestSize()),
+    ASSERT_EQ(Hex(result, static_cast<int32_t>(sp::MD5::DigestSize())),
               "68E109F0F40CA72A15E05CC22786F8E6");
 }
 
@@ -73,7 +73,7 @@ TEST(hash, sha1_streaming) {
     sha1.Finish(result);
 
     // SHA1("HelloWorld") = DB8AC1C259EB89D4A131B253BACFCA5F319D54F2
-    ASSERT_EQ(Hex(result, sp::SHA1::DigestSize()),
+    ASSERT_EQ(Hex(result, static_cast<int32_t>(sp::SHA1::DigestSize())),
               "DB8AC1C259EB89D4A131B253BACFCA5F319D54F2");
 }
 
@@ -81,7 +81,7 @@ TEST(hash, sha1_oneshot) {
     unsigned char result[sp::SHA1::DigestSize()];
     sp::SHA1::Compute("HelloWorld", 10, result);
 
-    ASSERT_EQ(Hex(result, sp::SHA1::DigestSize()),
+    ASSERT_EQ(Hex(result, static_cast<int32_t>(sp::SHA1::DigestSize())),
               "DB8AC1C259EB89D4A131B253BACFCA5F319D54F2");
 }
 
@@ -96,7 +96,7 @@ TEST(hash, sha256_streaming) {
 
     // SHA256("HelloWorld") =
     // 872E4E50CE9990D8B041330C47C9DDD11BEC6B503AE9386A99DA8584E9BB12C4
-    ASSERT_EQ(Hex(result, sp::SHA256::DigestSize()),
+    ASSERT_EQ(Hex(result, static_cast<int32_t>(sp::SHA256::DigestSize())),
               "872E4E50CE9990D8B041330C47C9DDD11BEC6B503AE9386A99DA8584E9BB12C4");
 }
 
@@ -104,7 +104,7 @@ TEST(hash, sha256_oneshot) {
     unsigned char result[sp::SHA256::DigestSize()];
     sp::SHA256::Compute("HelloWorld", 10, result);
 
-    ASSERT_EQ(Hex(result, sp::SHA256::DigestSize()),
+    ASSERT_EQ(Hex(result, static_cast<int32_t>(sp::SHA256::DigestSize())),
               "872E4E50CE9990D8B041330C47C9DDD11BEC6B503AE9386A99DA8584E9BB12C4");
 }
 

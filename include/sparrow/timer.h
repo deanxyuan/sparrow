@@ -7,6 +7,7 @@
 #define SPARROW_TIMER_H_
 
 #include <chrono>
+#include <cinttypes>
 #include <cstdio>
 #include <string>
 
@@ -65,7 +66,7 @@ public:
     ScopedTimer(const std::string& name)
         : name_(name) {}
     ~ScopedTimer() {
-        fprintf(stderr, "[TIMER] %s: %ld ms\n", name_.c_str(), sw_.ElapsedMs());
+        fprintf(stderr, "[TIMER] %s: %" PRId64 " ms\n", name_.c_str(), sw_.ElapsedMs());
     }
 
 private:

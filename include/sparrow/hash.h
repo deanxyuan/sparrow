@@ -27,7 +27,7 @@ inline uint32_t hash32(const void *key, int32_t len, uint32_t seed = 0) {
     return murmur_hash_32(key, len, seed);
 }
 inline uint32_t hash32(const std::string &s, uint32_t seed = 0) {
-    return murmur_hash_32(s.data(), s.size(), seed);
+    return murmur_hash_32(s.data(), static_cast<int32_t>(s.size()), seed);
 }
 template <size_t SIZE>
 inline uint32_t hash32(const char (&buff)[SIZE], uint32_t seed = 0) {
@@ -42,7 +42,7 @@ inline uint64_t hash64(const void *key, int32_t len, uint64_t seed = 0) {
     return murmur_hash_64(key, len, seed);
 }
 inline uint64_t hash64(const std::string &s, uint64_t seed = 0) {
-    return murmur_hash_64(s.data(), s.size(), seed);
+    return murmur_hash_64(s.data(), static_cast<int32_t>(s.size()), seed);
 }
 
 // ---- CRC ----

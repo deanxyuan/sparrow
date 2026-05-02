@@ -121,7 +121,7 @@ void md5_process_bytes(struct md5_ctx *ctx, const void *buffer, size_t len) {
         size_t add = 128 - left_over > len ? len : 128 - left_over;
 
         memcpy(&((char *)ctx->buffer)[left_over], buffer, add);
-        ctx->buflen += add;
+        ctx->buflen += (uint32_t)add;
 
         if (ctx->buflen > 64) {
             md5_process_block(ctx, ctx->buffer, ctx->buflen & ~63);
@@ -161,7 +161,7 @@ void md5_process_bytes(struct md5_ctx *ctx, const void *buffer, size_t len) {
             left_over -= 64;
             memcpy(ctx->buffer, &ctx->buffer[16], left_over);
         }
-        ctx->buflen = left_over;
+        ctx->buflen = (uint32_t)left_over;
     }
 }
 
@@ -186,13 +186,13 @@ void md5_process_block(struct md5_ctx *ctx, const void *buffer, size_t len) {
     uint32_t B = ctx->B;
     uint32_t C = ctx->C;
     uint32_t D = ctx->D;
-    uint32_t lolen = len;
+    uint32_t lolen = (uint32_t)len;
 
     /* First increment the byte count.  RFC 1321 specifies the possible
        length of the file up to 2^64 bits.  Here we only compute the
        number of bytes.  Do a double word increment.  */
     ctx->total[0] += lolen;
-    ctx->total[1] += (len >> 31 >> 1) + (ctx->total[0] < lolen);
+    ctx->total[1] += (uint32_t)(len >> 31 >> 1) + (ctx->total[0] < lolen);
 
     /* Process all bytes in the buffer with 64 bytes in each round of
        the loop.  */

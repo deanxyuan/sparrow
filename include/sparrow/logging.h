@@ -24,7 +24,7 @@ void WriteLog(Level level, const char* file, int line, const std::string& messag
 class LogStream {
 public:
     LogStream(Level level, const char* file, int line)
-        : level_(level), file_(file), line_(line) {}
+        : file_(file), level_(level), line_(line) {}
     ~LogStream() { WriteLog(level_, file_, line_, ss_.str()); }
 
     LogStream(const LogStream&) = delete;

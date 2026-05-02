@@ -17,6 +17,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 option(ENABLE_COMPRESSION "Enable zlib compression module" OFF)
+option(BUILD_TESTS "Build unit tests" OFF)
 
 if(WIN32)
     set(BUILD_SHARED_LIBRARY OFF)
@@ -148,24 +149,26 @@ install(EXPORT sparrow-targets
 # Tests
 # ============================================================================
 
-enable_testing()
+if(BUILD_TESTS)
+    enable_testing()
 
-function(sparrow_add_test test_file)
-    get_filename_component(target_name "${test_file}" NAME_WE)
-    add_executable("${target_name}"
-        "${test_file}"
-        "${PROJECT_SOURCE_DIR}/test/util/testutil.cc"
-    )
-    target_include_directories("${target_name}" PRIVATE
-        "${PROJECT_SOURCE_DIR}"
-        "${PROJECT_SOURCE_DIR}/include"
-    )
-    find_package(Threads REQUIRED)
-    target_link_libraries("${target_name}" PRIVATE sparrow Threads::Threads)
-    add_test(NAME "${target_name}" COMMAND "${target_name}")
-endfunction()
+    function(sparrow_add_test test_file)
+        get_filename_component(target_name "${test_file}" NAME_WE)
+        add_executable("${target_name}"
+            "${test_file}"
+            "${PROJECT_SOURCE_DIR}/test/util/testutil.cc"
+        )
+        target_include_directories("${target_name}" PRIVATE
+            "${PROJECT_SOURCE_DIR}"
+            "${PROJECT_SOURCE_DIR}/include"
+        )
+        find_package(Threads REQUIRED)
+        target_link_libraries("${target_name}" PRIVATE sparrow Threads::Threads)
+        add_test(NAME "${target_name}" COMMAND "${target_name}")
+    endfunction()
 
-file(GLOB SPARROW_TEST_SOURCES "${PROJECT_SOURCE_DIR}/test/test_*.cc")
-foreach(test_file ${SPARROW_TEST_SOURCES})
-    sparrow_add_test("${test_file}")
-endforeach()
+    file(GLOB SPARROW_TEST_SOURCES "${PROJECT_SOURCE_DIR}/test/test_*.cc")
+    foreach(test_file ${SPARROW_TEST_SOURCES})
+        sparrow_add_test("${test_file}")
+    endforeach()
+endif()

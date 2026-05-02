@@ -136,7 +136,7 @@ TEST(Json, IterateArray) {
     auto arr = sp::Json::Parse("[10, 20, 30]");
     int sum = 0;
     for (const auto& item : arr) {
-        sum += item.AsInt();
+        sum += static_cast<int>(item.AsInt());
     }
     ASSERT_EQ(sum, 60);
 }
@@ -146,7 +146,7 @@ TEST(Json, IterateObject) {
     int sum = 0;
     int count = 0;
     for (const auto& item : obj) {
-        sum += item.AsInt();
+        sum += static_cast<int>(item.AsInt());
         ++count;
     }
     ASSERT_EQ(count, 3);

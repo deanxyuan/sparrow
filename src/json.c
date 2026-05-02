@@ -306,7 +306,7 @@ char *sp_json_set_valuestring(sp_json_t *object, const char *valuestring) {
         return NULL;
     }
     if (strlen(valuestring) <= strlen(object->valuestring)) {
-        strcpy(object->valuestring, valuestring);
+        memcpy(object->valuestring, valuestring, strlen(valuestring) + 1);
         return object->valuestring;
     }
     copy = (char *)sp_json_strdup((const unsigned char *)valuestring, &global_hooks);
@@ -429,7 +429,7 @@ static sp_json_bool_t print_integer(const sp_json_t *const item, sp_print_buf_t 
         return false;
     }
 
-    length = snprintf((char *)number_buffer, sizeof(number_buffer), "%" PRId64, item->valueint);
+    length = snprintf((char *)number_buffer, sizeof(number_buffer), "%lld", item->valueint);
     if (length < 0 || length > (int)(sizeof(number_buffer) - 1)) {
         return false;
     }
@@ -468,22 +468,22 @@ static sp_json_bool_t print_number(const sp_json_t *const item, sp_print_buf_t *
     /* This checks for NaN and Infinity */
     if (isnan(d) || isinf(d)) {
 
-        length = sprintf((char *)number_buffer, "null");
+        length = snprintf((char *)number_buffer, sizeof(number_buffer), "null");
 
     } else if (d == (double)item->valueint) {
 
-        length = sprintf((char *)number_buffer, "%" PRId64, item->valueint);
+        length = snprintf((char *)number_buffer, sizeof(number_buffer), "%lld", item->valueint);
 
     } else {
 
         /* Try 15 decimal places of precision to avoid nonsignificant nonzero digits */
-        length = sprintf((char *)number_buffer, "%1.15g", d);
+        length = snprintf((char *)number_buffer, sizeof(number_buffer), "%1.15g", d);
 
         /* Check whether the original double can be recovered */
-        if ((sscanf((char *)number_buffer, "%lg", &test) != 1) ||
-            !compare_double((double)test, d)) {
+        test = strtod((char *)number_buffer, NULL);
+        if (!compare_double((double)test, d)) {
             /* If not, print with 17 decimal places of precision */
-            length = sprintf((char *)number_buffer, "%1.17g", d);
+            length = snprintf((char *)number_buffer, sizeof(number_buffer), "%1.17g", d);
         }
     }
 
@@ -779,7 +779,7 @@ static sp_json_bool_t print_string_ptr(const unsigned char *const input,
         if (output == NULL) {
             return false;
         }
-        strcpy((char *)output, "\"\"");
+        memcpy((char *)output, "\"\"", 3);
 
         return true;
     }
@@ -856,7 +856,7 @@ static sp_json_bool_t print_string_ptr(const unsigned char *const input,
                 break;
             default:
                 /* escape and print as unicode codepoint */
-                sprintf((char *)output_pointer, "u%04x", *input_pointer);
+                snprintf((char *)output_pointer, 6, "u%04x", *input_pointer);
                 output_pointer += 4;
                 break;
             }
@@ -1188,7 +1188,7 @@ static sp_json_bool_t print_value(const sp_json_t *const item, sp_print_buf_t *c
         if (output == NULL) {
             return false;
         }
-        strcpy((char *)output, "null");
+        memcpy((char *)output, "null", 5);
         return true;
 
     case SP_JSON_BOOL:
@@ -1197,13 +1197,13 @@ static sp_json_bool_t print_value(const sp_json_t *const item, sp_print_buf_t *c
             if (output == NULL) {
                 return false;
             }
-            strcpy((char *)output, "true");
+            memcpy((char *)output, "true", 5);
         } else {
             output = ensure(output_buffer, 6);
             if (output == NULL) {
                 return false;
             }
-            strcpy((char *)output, "false");
+            memcpy((char *)output, "false", 6);
         }
 
         return true;

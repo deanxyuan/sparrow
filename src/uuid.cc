@@ -81,9 +81,9 @@ UUID UUID::FromString(const std::string& str) {
     uint8_t data[16];
     const char* p = str.c_str();
     for (int i = 0; i < 16; ++i) {
-        unsigned int byte;
-        std::sscanf(p, "%2x", &byte);
-        data[i] = static_cast<uint8_t>(byte);
+        int hi = p[0] >= 'a' ? p[0] - 'a' + 10 : p[0] >= 'A' ? p[0] - 'A' + 10 : p[0] - '0';
+        int lo = p[1] >= 'a' ? p[1] - 'a' + 10 : p[1] >= 'A' ? p[1] - 'A' + 10 : p[1] - '0';
+        data[i] = static_cast<uint8_t>((hi << 4) | lo);
         p += 2;
         if (i == 3 || i == 5 || i == 7 || i == 9) ++p;  // skip hyphens
     }
