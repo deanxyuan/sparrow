@@ -1,1 +1,0 @@
-/usr/bin/c++ CMakeFiles/test_timer.dir/test/test_timer.cc.o CMakeFiles/test_timer.dir/test/util/testutil.cc.o -o test_timer  -Wl,-rpath,/home/shadow/projects/sparrow/build libsparrow.so -lm -lpthread -lpthread 

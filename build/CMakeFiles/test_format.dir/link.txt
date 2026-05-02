@@ -1,1 +1,0 @@
-/usr/bin/c++ CMakeFiles/test_format.dir/test/test_format.cc.o CMakeFiles/test_format.dir/test/util/testutil.cc.o -o test_format  -Wl,-rpath,/home/shadow/projects/sparrow/build libsparrow.so -lm -lpthread -lpthread 

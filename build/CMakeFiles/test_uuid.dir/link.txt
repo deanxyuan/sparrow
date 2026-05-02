@@ -1,1 +1,0 @@
-/usr/bin/c++ CMakeFiles/test_uuid.dir/test/test_uuid.cc.o CMakeFiles/test_uuid.dir/test/util/testutil.cc.o -o test_uuid  -Wl,-rpath,/home/shadow/projects/sparrow/build libsparrow.so -lm -lpthread -lpthread 
