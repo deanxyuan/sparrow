@@ -52,11 +52,23 @@ private:
          _sp_log_cond_; _sp_log_cond_ = false) \
         ::sp::logging::LogStream(level, __FILE__, __LINE__)
 
+#ifndef SP_LOG_TRACE
 #define SP_LOG_TRACE SP_LOG(::sp::logging::TRACE)
+#endif
+#ifndef SP_LOG_DEBUG
 #define SP_LOG_DEBUG SP_LOG(::sp::logging::DEBUG)
+#endif
+#ifndef SP_LOG_INFO
 #define SP_LOG_INFO  SP_LOG(::sp::logging::INFO)
+#endif
+#ifndef SP_LOG_WARN
 #define SP_LOG_WARN  SP_LOG(::sp::logging::WARN)
+#endif
+#ifndef SP_LOG_ERROR
 #define SP_LOG_ERROR SP_LOG(::sp::logging::ERROR)
+#endif
+#ifndef SP_LOG_FATAL
 #define SP_LOG_FATAL SP_LOG(::sp::logging::FATAL)
+#endif
 
 #endif  // SPARROW_LOGGING_H_
