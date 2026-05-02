@@ -63,6 +63,17 @@ PRIVATE
     SPARROW_COMPILE_LIBRARY=1
 )
 
+target_sources(sparrow PRIVATE
+    ${PROJECT_SOURCE_DIR}/src/logging.cc
+)
+
+if(WIN32)
+    set(BASE_LIBRARIES wsock32 ws2_32)
+else()
+    set(BASE_LIBRARIES m pthread)
+endif()
+target_link_libraries(sparrow PUBLIC ${BASE_LIBRARIES})
+
 target_compile_options(sparrow
 PRIVATE
     -Wall
@@ -85,7 +96,8 @@ function(sparrow_add_test test_file)
         "${PROJECT_SOURCE_DIR}"
         "${PROJECT_SOURCE_DIR}/include"
     )
-    target_link_libraries("${target_name}" PRIVATE sparrow)
+    find_package(Threads REQUIRED)
+    target_link_libraries("${target_name}" PRIVATE sparrow Threads::Threads)
     add_test(NAME "${target_name}" COMMAND "${target_name}")
 endfunction()
 
